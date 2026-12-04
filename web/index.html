@@ -7,8 +7,9 @@
 <!--
   skeleton26 — интерактивный скелет человека.
   Программа: CC0 1.0 или MIT (на выбор). Суставы и пределы: CC0 1.0.
-  Сетки костей: BodyParts3D, © The Database Center for Life Science, CC BY 4.0
+  Сетки костей и слой мягких тканей BodyParts3D: © The Database Center for Life Science, CC BY 4.0
   (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html).
+/*ZA_NOTE*/
   Three.js: MIT License, © 2010-2024 three.js authors.
   Исходники: https://github.com/diakin/skeleton26
 -->
@@ -23,10 +24,12 @@
   #viewport canvas { display: block; }
   #status { position: absolute; left: 10px; bottom: 8px; right: 10px; color: var(--muted); font-size: 12px; pointer-events: none; text-shadow: 0 1px 2px #000; }
   #hint { position: absolute; left: 10px; top: 8px; color: var(--muted); font-size: 12px; pointer-events: none; }
+  #stats { position: absolute; right: 10px; top: 28px; display: none; color: #cfd6de; background: #0008; padding: 3px 7px; border-radius: 4px; font-size: 11px; pointer-events: none; }
   #tooltip { position: fixed; display: none; background: #000c; color: #fff; padding: 3px 7px; border-radius: 4px; pointer-events: none; font-size: 12px; z-index: 5; }
   h3 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
   .brand { font-size: 16px; margin-bottom: 8px; }
   .muted { color: var(--muted); }
+  .source-mark { color: var(--accent); font-size: 10px; font-weight: 600; }
   .small { font-size: 12px; }
   .search, select { width: 100%; padding: 6px 8px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
   .tree { margin-top: 8px; max-height: 46vh; overflow-y: auto; }
@@ -60,6 +63,7 @@
   <div id="viewport">
     <div id="hint">Левая кнопка — вращать, правая — сдвигать, колесо — приближать. Щелчок — выбрать кость, двойной щелчок по ползунку — ноль.</div>
     <div id="status"></div>
+    <div id="stats"></div>
   </div>
   <div id="right"></div>
 </div>
