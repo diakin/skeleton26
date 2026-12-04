@@ -10,7 +10,12 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 
 ## Состояние
 
-Этап 0 (решения, лицензии) — сделан. Этап 1 (импорт костей BodyParts3D) — в работе.
+- Этап 0 (решения, лицензии) — сделан.
+- Этап 1 (импорт костей BodyParts3D) — сделан: 203 кости, латинские названия, таблица
+  [data/bones.csv](data/bones.csv), рисунок [docs/stage1_skeleton.png](docs/stage1_skeleton.png),
+  отчёт [docs/STAGE1.md](docs/STAGE1.md).
+- Этап 2 (сегменты и центры суставов) — следующий.
+
 План и этапы — [docs/PLAN.md](docs/PLAN.md).
 
 ## Решения (04.12.2026)

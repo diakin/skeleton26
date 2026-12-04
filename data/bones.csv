@@ -1,0 +1,206 @@
+latin,bone,english,fma,side,region,group,meshes,vertices,triangles
+Os ethmoidale,Os ethmoidale,ethmoid,FMA52740,,cranium,neurocranium,FJ3199,12484,22276
+Os frontale,Os frontale,frontal bone,FMA52734,,cranium,neurocranium,FJ3200,8472,14510
+Os occipitale,Os occipitale,occipital bone,FMA52735,,cranium,neurocranium,FJ3309,6995,12450
+Os sphenoidale,Os sphenoidale,sphenoid bone,FMA52736,,cranium,neurocranium,FJ3394,4957,8154
+Os parietale sinistrum,Os parietale sinistrum,left parietal bone,FMA52789,left,cranium,neurocranium,FJ3274,8367,13210
+Os temporale sinistrum,Os temporale sinistrum,left temporal bone,FMA52739,left,cranium,neurocranium,FJ3281,3013,4936
+Os parietale dextrum,Os parietale dextrum,right parietal bone,FMA52788,right,cranium,neurocranium,FJ3380,8028,13002
+Os temporale dextrum,Os temporale dextrum,right temporal bone,FMA52738,right,cranium,neurocranium,FJ3386,3102,4928
+Os hyoideum,Os hyoideum,hyoid bone,FMA52749,,cranium,os hyoideum,FJ2772,687,1196
+Mandibula,Mandibula,mandible,FMA52748,,cranium,viscerocranium,FJ3289,2845,5576
+Vomer,Vomer,vomer,FMA9710,,cranium,viscerocranium,FJ3395,3660,7218
+Concha nasalis inferior sinistra,Concha nasalis inferior sinistra,left inferior nasal concha,FMA54738,left,cranium,viscerocranium,FJ3263,482,738
+Maxilla sinistra,Maxilla sinistra,left maxilla,FMA53650,left,cranium,viscerocranium,FJ3269,3577,5198
+Os lacrimale sinistrum,Os lacrimale sinistrum,left lacrimal bone,FMA53646,left,cranium,viscerocranium,FJ3265,366,640
+Os nasale sinistrum,Os nasale sinistrum,left nasal bone,FMA53648,left,cranium,viscerocranium,FJ3272,263,438
+Os palatinum sinistrum,Os palatinum sinistrum,left palatine bone,FMA53656,left,cranium,viscerocranium,FJ3273,1164,1938
+Os zygomaticum sinistrum,Os zygomaticum sinistrum,left zygomatic bone,FMA52893,left,cranium,viscerocranium,FJ3287,929,1434
+Concha nasalis inferior dextra,Concha nasalis inferior dextra,right inferior nasal concha,FMA54737,right,cranium,viscerocranium,FJ3369,572,714
+Maxilla dextra,Maxilla dextra,right maxilla,FMA53649,right,cranium,viscerocranium,FJ3375,3513,5324
+Os lacrimale dextrum,Os lacrimale dextrum,right lacrimal bone,FMA53645,right,cranium,viscerocranium,FJ3371,401,702
+Os nasale dextrum,Os nasale dextrum,right nasal bone,FMA53647,right,cranium,viscerocranium,FJ3378,265,416
+Os palatinum dextrum,Os palatinum dextrum,right palatine bone,FMA53655,right,cranium,viscerocranium,FJ3379,1132,1736
+Os zygomaticum dextrum,Os zygomaticum dextrum,right zygomatic bone,FMA52892,right,cranium,viscerocranium,FJ3392,934,1556
+Os sacrum,Os sacrum,sacrum,FMA16202,,columna vertebralis,os sacrum,FJ3393,5293,9922
+Atlas,Atlas,atlas,FMA12519,,columna vertebralis,vertebrae cervicales,FJ3176,1433,2094
+Axis,Axis,axis,FMA12520,,columna vertebralis,vertebrae cervicales,FJ3177,1540,2288
+Vertebra cervicalis III,Vertebra cervicalis III,third cervical vertebra,FMA12521,,columna vertebralis,vertebrae cervicales,FJ3161,1323,2030
+Vertebra cervicalis IV,Vertebra cervicalis IV,fourth cervical vertebra,FMA12522,,columna vertebralis,vertebrae cervicales,FJ3164,1469,2410
+Vertebra cervicalis V,Vertebra cervicalis V,fifth cervical vertebra,FMA12523,,columna vertebralis,vertebrae cervicales,FJ3167,1539,2196
+Vertebra cervicalis VI,Vertebra cervicalis VI,sixth cervical vertebra,FMA12524,,columna vertebralis,vertebrae cervicales,FJ3170,1498,2374
+Vertebra cervicalis VII,Vertebra cervicalis VII,seventh cervical vertebra,FMA12525,,columna vertebralis,vertebrae cervicales,FJ3172,1324,1820
+Vertebra lumbalis I,Vertebra lumbalis I,first lumbar vertebra,FMA13072,,columna vertebralis,vertebrae lumbales,FJ3157,1682,2972
+Vertebra lumbalis II,Vertebra lumbalis II,second lumbar vertebra,FMA13073,,columna vertebralis,vertebrae lumbales,FJ3159,1875,3214
+Vertebra lumbalis III,Vertebra lumbalis III,third lumbar vertebra,FMA13074,,columna vertebralis,vertebrae lumbales,FJ3162,1849,3272
+Vertebra lumbalis IV,Vertebra lumbalis IV,fourth lumbar vertebra,FMA13075,,columna vertebralis,vertebrae lumbales,FJ3165,1968,3512
+Vertebra lumbalis V,Vertebra lumbalis V,fifth lumbar vertebra,FMA13076,,columna vertebralis,vertebrae lumbales,FJ3168,2115,3892
+Vertebra thoracica I,Vertebra thoracica I,first thoracic vertebra,FMA9165,,columna vertebralis,vertebrae thoracicae,FJ3158,1078,1700
+Vertebra thoracica II,Vertebra thoracica II,second thoracic vertebra,FMA9187,,columna vertebralis,vertebrae thoracicae,FJ3160,1161,1938
+Vertebra thoracica III,Vertebra thoracica III,third thoracic vertebra,FMA9209,,columna vertebralis,vertebrae thoracicae,FJ3163,1175,2038
+Vertebra thoracica IV,Vertebra thoracica IV,fourth thoracic vertebra,FMA9248,,columna vertebralis,vertebrae thoracicae,FJ3166,1210,2066
+Vertebra thoracica IX,Vertebra thoracica IX,ninth thoracic vertebra,FMA10014,,columna vertebralis,vertebrae thoracicae,FJ3175,1443,2586
+Vertebra thoracica V,Vertebra thoracica V,fifth thoracic vertebra,FMA9922,,columna vertebralis,vertebrae thoracicae,FJ3169,1321,2280
+Vertebra thoracica VI,Vertebra thoracica VI,sixth thoracic vertebra,FMA9945,,columna vertebralis,vertebrae thoracicae,FJ3171,1353,2248
+Vertebra thoracica VII,Vertebra thoracica VII,seventh thoracic vertebra,FMA9968,,columna vertebralis,vertebrae thoracicae,FJ3173,1478,2574
+Vertebra thoracica VIII,Vertebra thoracica VIII,eighth thoracic vertebra,FMA9991,,columna vertebralis,vertebrae thoracicae,FJ3174,1392,2424
+Vertebra thoracica X,Vertebra thoracica X,tenth thoracic vertebra,FMA10037,,columna vertebralis,vertebrae thoracicae,FJ3154,1584,2790
+Vertebra thoracica XI,Vertebra thoracica XI,eleventh thoracic vertebra,FMA10059,,columna vertebralis,vertebrae thoracicae,FJ3155,1593,2674
+Vertebra thoracica XII,Vertebra thoracica XII,twelfth thoracic vertebra,FMA10081,,columna vertebralis,vertebrae thoracicae,FJ3156,1593,2772
+Costa I sinistra,Costa I sinistra,left first rib,FMA7987,left,thorax,costae,FJ3228,1641,3276
+Costa II sinistra,Costa II sinistra,left second rib,FMA8012,left,thorax,costae,FJ3229,2862,5594
+Costa III sinistra,Costa III sinistra,left third rib,FMA8039,left,thorax,costae,FJ3230,3637,7254
+Costa IV sinistra,Costa IV sinistra,left fourth rib,FMA8148,left,thorax,costae,FJ3231,4445,8850
+Costa IX sinistra,Costa IX sinistra,left ninth rib,FMA8391,left,thorax,costae,FJ3236,3805,7576
+Costa V sinistra,Costa V sinistra,left fifth rib,FMA8093,left,thorax,costae,FJ3232,4912,9710
+Costa VI sinistra,Costa VI sinistra,left sixth rib,FMA8202,left,thorax,costae,FJ3233,5172,10264
+Costa VII sinistra,Costa VII sinistra,left seventh rib,FMA8256,left,thorax,costae,FJ3234,5054,10032
+Costa VIII sinistra,Costa VIII sinistra,left eighth rib,FMA8310,left,thorax,costae,FJ3235,4211,8336
+Costa X sinistra,Costa X sinistra,left tenth rib,FMA8472,left,thorax,costae,FJ3225,3419,6826
+Costa XI sinistra,Costa XI sinistra,left eleventh rib,FMA8532,left,thorax,costae,FJ3226,2435,4866
+Costa XII sinistra,Costa XII sinistra,left twelfth rib,FMA8534,left,thorax,costae,FJ3227,1411,2818
+Costa I dextra,Costa I dextra,right first rib,FMA7857,right,thorax,costae,FJ3334,1642,3276
+Costa II dextra,Costa II dextra,right second rib,FMA7882,right,thorax,costae,FJ3336,2861,5594
+Costa III dextra,Costa III dextra,right third rib,FMA7909,right,thorax,costae,FJ3338,3634,7254
+Costa IV dextra,Costa IV dextra,right fourth rib,FMA7957,right,thorax,costae,FJ3340,4435,8832
+Costa IX dextra,Costa IX dextra,right ninth rib,FMA8364,right,thorax,costae,FJ3348,3808,7576
+Costa V dextra,Costa V dextra,right fifth rib,FMA8066,right,thorax,costae,FJ3342,4910,9710
+Costa VI dextra,Costa VI dextra,right sixth rib,FMA8175,right,thorax,costae,FJ3344,5168,10246
+Costa VII dextra,Costa VII dextra,right seventh rib,FMA8229,right,thorax,costae,FJ3346,5058,10032
+Costa VIII dextra,Costa VIII dextra,right eighth rib,FMA8283,right,thorax,costae,FJ3347,4199,8336
+Costa X dextra,Costa X dextra,right tenth rib,FMA8445,right,thorax,costae,FJ3330,3415,6820
+Costa XI dextra,Costa XI dextra,right eleventh rib,FMA8531,right,thorax,costae,FJ3331,2437,4866
+Costa XII dextra,Costa XII dextra,right twelfth rib,FMA8533,right,thorax,costae,FJ3332,1412,2818
+Corpus sterni,Sternum,body of sternum,FMA7487,,thorax,sternum,FJ3178,3691,4646
+Manubrium sterni,Sternum,manubrium,FMA7486,,thorax,sternum,FJ3290,1446,2546
+Processus xiphoideus,Sternum,xiphoid process,FMA7488,,thorax,sternum,FJ3153,495,922
+Radius sinister,Radius sinister,left radius,FMA23465,left,membrum superius,antebrachium,FJ3277,368,632
+Ulna sinistra,Ulna sinistra,left ulna,FMA23468,left,membrum superius,antebrachium,FJ3286,496,824
+Radius dexter,Radius dexter,right radius,FMA23464,right,membrum superius,antebrachium,FJ3349,388,672
+Ulna dextra,Ulna dextra,right ulna,FMA23467,right,membrum superius,antebrachium,FJ3391,500,834
+Humerus sinister,Humerus sinister,left humerus,FMA23131,left,membrum superius,brachium,FJ3262,2073,3844
+Humerus dexter,Humerus dexter,right humerus,FMA23130,right,membrum superius,brachium,FJ3368,2233,3784
+Clavicula sinistra,Clavicula sinistra,left clavicle,FMA13323,left,membrum superius,cingulum pectorale,FJ3237,602,1176
+Scapula sinistra,Scapula sinistra,left scapula,FMA13396,left,membrum superius,cingulum pectorale,FJ3279,14068,28106
+Clavicula dextra,Clavicula dextra,right clavicle,FMA13322,right,membrum superius,cingulum pectorale,FJ3362,583,1146
+Scapula dextra,Scapula dextra,right scapula,FMA13395,right,membrum superius,cingulum pectorale,FJ3384,13118,26172
+Os capitatum sinistrum,Os capitatum sinistrum,left capitate,FMA24447,left,membrum superius,ossa carpi,FJ3257,237,402
+Os hamatum sinistrum,Os hamatum sinistrum,left hamate,FMA24449,left,membrum superius,ossa carpi,FJ3261,280,452
+Os lunatum sinistrum,Os lunatum sinistrum,left lunate,FMA24438,left,membrum superius,ossa carpi,FJ3268,187,314
+Os pisiforme sinistrum,Os pisiforme sinistrum,left pisiform,FMA24442,left,membrum superius,ossa carpi,FJ3276,116,210
+Os scaphoideum sinistrum,Os scaphoideum sinistrum,left scaphoid,FMA24436,left,membrum superius,ossa carpi,FJ3278,176,312
+Os trapezium sinistrum,Os trapezium sinistrum,left trapezium,FMA24444,left,membrum superius,ossa carpi,FJ3283,226,356
+Os trapezoideum sinistrum,Os trapezoideum sinistrum,left trapezoid,FMA24445,left,membrum superius,ossa carpi,FJ3284,279,398
+Os triquetrum sinistrum,Os triquetrum sinistrum,left triquetral,FMA24440,left,membrum superius,ossa carpi,FJ3285,180,304
+Os capitatum dextrum,Os capitatum dextrum,right capitate,FMA24446,right,membrum superius,ossa carpi,FJ3361,256,428
+Os hamatum dextrum,Os hamatum dextrum,right hamate,FMA24448,right,membrum superius,ossa carpi,FJ3367,335,522
+Os lunatum dextrum,Os lunatum dextrum,right lunate,FMA24437,right,membrum superius,ossa carpi,FJ3374,196,332
+Os pisiforme dextrum,Os pisiforme dextrum,right pisiform,FMA24441,right,membrum superius,ossa carpi,FJ3382,110,190
+Os scaphoideum dextrum,Os scaphoideum dextrum,right scaphoid,FMA24435,right,membrum superius,ossa carpi,FJ3383,195,322
+Os trapezium dextrum,Os trapezium dextrum,right trapezium,FMA24443,right,membrum superius,ossa carpi,FJ3388,277,434
+Os trapezoideum dextrum,Os trapezoideum dextrum,right trapezoid,FMA23725,right,membrum superius,ossa carpi,FJ3389,271,360
+Os triquetrum dextrum,Os triquetrum dextrum,right triquetral,FMA24439,right,membrum superius,ossa carpi,FJ3390,139,170
+Phalanx distalis digiti anularis manus sinistrae,Phalanx distalis digiti anularis manus sinistrae,distal phalanx of left ring finger,FMA23957,left,membrum superius,ossa digitorum manus,FJ3187,140,196
+Phalanx distalis digiti medii manus sinistrae,Phalanx distalis digiti medii manus sinistrae,distal phalanx of left middle finger,FMA23955,left,membrum superius,ossa digitorum manus,FJ3186,173,266
+Phalanx distalis digiti minimi manus sinistrae,Phalanx distalis digiti minimi manus sinistrae,distal phalanx of left little finger,FMA23959,left,membrum superius,ossa digitorum manus,FJ3184,154,198
+Phalanx distalis indicis manus sinistrae,Phalanx distalis indicis manus sinistrae,distal phalanx of left index finger,FMA23953,left,membrum superius,ossa digitorum manus,FJ3183,204,328
+Phalanx distalis pollicis manus sinistrae,Phalanx distalis pollicis manus sinistrae,distal phalanx of left thumb,FMA23951,left,membrum superius,ossa digitorum manus,FJ3188,189,270
+Phalanx media digiti anularis manus sinistrae,Phalanx media digiti anularis manus sinistrae,middle phalanx of left ring finger,FMA23942,left,membrum superius,ossa digitorum manus,FJ3291,216,340
+Phalanx media digiti medii manus sinistrae,Phalanx media digiti medii manus sinistrae,middle phalanx of left middle finger,FMA23940,left,membrum superius,ossa digitorum manus,FJ3299,229,384
+Phalanx media digiti minimi manus sinistrae,Phalanx media digiti minimi manus sinistrae,middle phalanx of left little finger,FMA23944,left,membrum superius,ossa digitorum manus,FJ3297,192,254
+Phalanx media indicis manus sinistrae,Phalanx media indicis manus sinistrae,middle phalanx of left index finger,FMA23938,left,membrum superius,ossa digitorum manus,FJ3296,188,306
+Phalanx proximalis digiti anularis manus sinistrae,Phalanx proximalis digiti anularis manus sinistrae,proximal phalanx of left ring finger,FMA71916,left,membrum superius,ossa digitorum manus,FJ3317,205,376
+Phalanx proximalis digiti medii manus sinistrae,Phalanx proximalis digiti medii manus sinistrae,proximal phalanx of left middle finger,FMA71908,left,membrum superius,ossa digitorum manus,FJ3316,264,460
+Phalanx proximalis digiti minimi manus sinistrae,Phalanx proximalis digiti minimi manus sinistrae,proximal phalanx of left little finger,FMA66791,left,membrum superius,ossa digitorum manus,FJ3314,164,274
+Phalanx proximalis indicis manus sinistrae,Phalanx proximalis indicis manus sinistrae,proximal phalanx of left index finger,FMA71915,left,membrum superius,ossa digitorum manus,FJ3313,222,392
+Phalanx proximalis pollicis manus sinistrae,Phalanx proximalis pollicis manus sinistrae,proximal phalanx of left thumb,FMA65470,left,membrum superius,ossa digitorum manus,FJ3318,202,346
+Phalanx distalis digiti anularis manus dextrae,Phalanx distalis digiti anularis manus dextrae,distal phalanx of right ring finger,FMA24462,right,membrum superius,ossa digitorum manus,FJ3197,114,112
+Phalanx distalis digiti medii manus dextrae,Phalanx distalis digiti medii manus dextrae,distal phalanx of right middle finger,FMA24461,right,membrum superius,ossa digitorum manus,FJ3196,143,174
+Phalanx distalis digiti minimi manus dextrae,Phalanx distalis digiti minimi manus dextrae,distal phalanx of right little finger,FMA24463,right,membrum superius,ossa digitorum manus,FJ3194,140,188
+Phalanx distalis indicis manus dextrae,Phalanx distalis indicis manus dextrae,distal phalanx of right index finger,FMA24460,right,membrum superius,ossa digitorum manus,FJ3193,188,210
+Phalanx distalis pollicis manus dextrae,Phalanx distalis pollicis manus dextrae,distal phalanx of right thumb,FMA24459,right,membrum superius,ossa digitorum manus,FJ3198,187,240
+Phalanx media digiti anularis manus dextrae,Phalanx media digiti anularis manus dextrae,middle phalanx of right ring finger,FMA24457,right,membrum superius,ossa digitorum manus,FJ3292,219,316
+Phalanx media digiti medii manus dextrae,Phalanx media digiti medii manus dextrae,middle phalanx of right middle finger,FMA24456,right,membrum superius,ossa digitorum manus,FJ3306,227,342
+Phalanx media digiti minimi manus dextrae,Phalanx media digiti minimi manus dextrae,middle phalanx of right little finger,FMA24458,right,membrum superius,ossa digitorum manus,FJ3304,169,208
+Phalanx media indicis manus dextrae,Phalanx media indicis manus dextrae,middle phalanx of right index finger,FMA24455,right,membrum superius,ossa digitorum manus,FJ3303,190,264
+Phalanx proximalis digiti anularis manus dextrae,Phalanx proximalis digiti anularis manus dextrae,proximal phalanx of right ring finger,FMA24453,right,membrum superius,ossa digitorum manus,FJ3326,209,376
+Phalanx proximalis digiti medii manus dextrae,Phalanx proximalis digiti medii manus dextrae,proximal phalanx of right middle finger,FMA24452,right,membrum superius,ossa digitorum manus,FJ3325,271,458
+Phalanx proximalis digiti minimi manus dextrae,Phalanx proximalis digiti minimi manus dextrae,proximal phalanx of right little finger,FMA24454,right,membrum superius,ossa digitorum manus,FJ3323,187,314
+Phalanx proximalis indicis manus dextrae,Phalanx proximalis indicis manus dextrae,proximal phalanx of right index finger,FMA24451,right,membrum superius,ossa digitorum manus,FJ3322,226,386
+Phalanx proximalis pollicis manus dextrae,Phalanx proximalis pollicis manus dextrae,proximal phalanx of right thumb,FMA24450,right,membrum superius,ossa digitorum manus,FJ3327,197,318
+Os metacarpi I manus sinistrae,Os metacarpi I manus sinistrae,left first metacarpal bone,FMA24465,left,membrum superius,ossa metacarpi,FJ3240,304,578
+Os metacarpi II manus sinistrae,Os metacarpi II manus sinistrae,left second metacarpal bone,FMA24467,left,membrum superius,ossa metacarpi,FJ3243,420,774
+Os metacarpi III manus sinistrae,Os metacarpi III manus sinistrae,left third metacarpal bone,FMA24469,left,membrum superius,ossa metacarpi,FJ3246,392,708
+Os metacarpi IV manus sinistrae,Os metacarpi IV manus sinistrae,left fourth metacarpal bone,FMA24471,left,membrum superius,ossa metacarpi,FJ3249,316,528
+Os metacarpi V manus sinistrae,Os metacarpi V manus sinistrae,left fifth metacarpal bone,FMA24473,left,membrum superius,ossa metacarpi,FJ3252,282,500
+Os metacarpi I manus dextrae,Os metacarpi I manus dextrae,right first metacarpal bone,FMA24464,right,membrum superius,ossa metacarpi,FJ3350,307,566
+Os metacarpi II manus dextrae,Os metacarpi II manus dextrae,right second metacarpal bone,FMA24466,right,membrum superius,ossa metacarpi,FJ3352,418,748
+Os metacarpi III manus dextrae,Os metacarpi III manus dextrae,right third metacarpal bone,FMA24468,right,membrum superius,ossa metacarpi,FJ3354,404,702
+Os metacarpi IV manus dextrae,Os metacarpi IV manus dextrae,right fourth metacarpal bone,FMA24470,right,membrum superius,ossa metacarpi,FJ3356,340,536
+Os metacarpi V manus dextrae,Os metacarpi V manus dextrae,right fifth metacarpal bone,FMA24472,right,membrum superius,ossa metacarpi,FJ3358,279,506
+Os coxae sinistrum,Os coxae sinistrum,left hip bone,FMA16587,left,membrum inferius,cingulum pelvicum,FJ3288,1257,2332
+Os coxae dextrum,Os coxae dextrum,right hip bone,FMA16586,right,membrum inferius,cingulum pelvicum,FJ3152,1282,2374
+Fibula sinistra,Fibula sinistra,left fibula,FMA24481,left,membrum inferius,crus,FJ3260,577,1124
+Tibia sinistra,Tibia sinistra,left tibia,FMA24478,left,membrum inferius,crus,FJ3282,880,1692
+Fibula dextra,Fibula dextra,right fibula,FMA24480,right,membrum inferius,crus,FJ3366,593,1142
+Tibia dextra,Tibia dextra,right tibia,FMA24477,right,membrum inferius,crus,FJ3387,857,1664
+Femur sinistrum,Femur sinistrum,left femur,FMA24475,left,membrum inferius,femur,FJ3259,1623,3204
+Femur dextrum,Femur dextrum,right femur,FMA24474,right,membrum inferius,femur,FJ3365,1574,3102
+Patella sinistra,Patella sinistra,left patella,FMA24487,left,membrum inferius,genu,FJ3275,180,310
+Patella dextra,Patella dextra,right patella,FMA24486,right,membrum inferius,genu,FJ3381,178,306
+Phalanx distalis digiti minimi pedis sinistri,Phalanx distalis digiti minimi pedis sinistri,distal phalanx of left little toe,FMA32659,left,membrum inferius,ossa digitorum pedis,FJ3185,160,220
+Phalanx distalis digiti quarti pedis sinistri,Phalanx distalis digiti quarti pedis sinistri,distal phalanx of left fourth toe,FMA32657,left,membrum inferius,ossa digitorum pedis,FJ3181,146,226
+Phalanx distalis digiti secundi pedis sinistri,Phalanx distalis digiti secundi pedis sinistri,distal phalanx of left second toe,FMA32653,left,membrum inferius,ossa digitorum pedis,FJ3179,169,240
+Phalanx distalis digiti tertii pedis sinistri,Phalanx distalis digiti tertii pedis sinistri,distal phalanx of left third toe,FMA32655,left,membrum inferius,ossa digitorum pedis,FJ3180,188,336
+Phalanx distalis hallucis pedis sinistri,Phalanx distalis hallucis pedis sinistri,distal phalanx of left big toe,FMA32651,left,membrum inferius,ossa digitorum pedis,FJ3182,256,378
+Phalanx media digiti minimi pedis sinistri,Phalanx media digiti minimi pedis sinistri,middle phalanx of left little toe,FMA230988,left,membrum inferius,ossa digitorum pedis,FJ3298,143,226
+Phalanx media digiti quarti pedis sinistri,Phalanx media digiti quarti pedis sinistri,middle phalanx of left fourth toe,FMA32647,left,membrum inferius,ossa digitorum pedis,FJ3295,183,284
+Phalanx media digiti secundi pedis sinistri,Phalanx media digiti secundi pedis sinistri,middle phalanx of left second toe,FMA32643,left,membrum inferius,ossa digitorum pedis,FJ3293,197,324
+Phalanx media digiti tertii pedis sinistri,Phalanx media digiti tertii pedis sinistri,middle phalanx of left third toe,FMA32645,left,membrum inferius,ossa digitorum pedis,FJ3294,185,294
+Phalanx proximalis digiti minimi pedis sinistri,Phalanx proximalis digiti minimi pedis sinistri,proximal phalanx of left little toe,FMA32641,left,membrum inferius,ossa digitorum pedis,FJ3315,231,396
+Phalanx proximalis digiti quarti pedis sinistri,Phalanx proximalis digiti quarti pedis sinistri,proximal phalanx of left fourth toe,FMA32639,left,membrum inferius,ossa digitorum pedis,FJ3312,255,438
+Phalanx proximalis digiti secundi pedis sinistri,Phalanx proximalis digiti secundi pedis sinistri,proximal phalanx of left second toe,FMA32635,left,membrum inferius,ossa digitorum pedis,FJ3328,233,380
+Phalanx proximalis digiti tertii pedis sinistri,Phalanx proximalis digiti tertii pedis sinistri,proximal phalanx of left third toe,FMA32637,left,membrum inferius,ossa digitorum pedis,FJ3311,248,408
+Phalanx proximalis hallucis pedis sinistri,Phalanx proximalis hallucis pedis sinistri,proximal phalanx of left big toe,FMA43254,left,membrum inferius,ossa digitorum pedis,FJ3329,318,516
+Phalanx distalis digiti minimi pedis dextri,Phalanx distalis digiti minimi pedis dextri,distal phalanx of right little toe,FMA32658,right,membrum inferius,ossa digitorum pedis,FJ3195,178,210
+Phalanx distalis digiti quarti pedis dextri,Phalanx distalis digiti quarti pedis dextri,distal phalanx of right fourth toe,FMA32656,right,membrum inferius,ossa digitorum pedis,FJ3191,144,244
+Phalanx distalis digiti secundi pedis dextri,Phalanx distalis digiti secundi pedis dextri,distal phalanx of right second toe,FMA32652,right,membrum inferius,ossa digitorum pedis,FJ3189,170,200
+Phalanx distalis digiti tertii pedis dextri,Phalanx distalis digiti tertii pedis dextri,distal phalanx of right third toe,FMA32654,right,membrum inferius,ossa digitorum pedis,FJ3190,162,260
+Phalanx distalis hallucis pedis dextri,Phalanx distalis hallucis pedis dextri,distal phalanx of right big toe,FMA32650,right,membrum inferius,ossa digitorum pedis,FJ3192,289,440
+Phalanx media digiti minimi pedis dextri,Phalanx media digiti minimi pedis dextri,middle phalanx of right little toe,FMA230986,right,membrum inferius,ossa digitorum pedis,FJ3305,102,136
+Phalanx media digiti quarti pedis dextri,Phalanx media digiti quarti pedis dextri,middle phalanx of right fourth toe,FMA32646,right,membrum inferius,ossa digitorum pedis,FJ3302,220,350
+Phalanx media digiti secundi pedis dextri,Phalanx media digiti secundi pedis dextri,middle phalanx of right second toe,FMA32642,right,membrum inferius,ossa digitorum pedis,FJ3300,192,264
+Phalanx media digiti tertii pedis dextri,Phalanx media digiti tertii pedis dextri,middle phalanx of right third toe,FMA32644,right,membrum inferius,ossa digitorum pedis,FJ3301,190,292
+Phalanx proximalis digiti minimi pedis dextri,Phalanx proximalis digiti minimi pedis dextri,proximal phalanx of right little toe,FMA32640,right,membrum inferius,ossa digitorum pedis,FJ3324,238,406
+Phalanx proximalis digiti quarti pedis dextri,Phalanx proximalis digiti quarti pedis dextri,proximal phalanx of right fourth toe,FMA32638,right,membrum inferius,ossa digitorum pedis,FJ3321,254,438
+Phalanx proximalis digiti secundi pedis dextri,Phalanx proximalis digiti secundi pedis dextri,proximal phalanx of right second toe,FMA32634,right,membrum inferius,ossa digitorum pedis,FJ3319,236,414
+Phalanx proximalis digiti tertii pedis dextri,Phalanx proximalis digiti tertii pedis dextri,proximal phalanx of right third toe,FMA32636,right,membrum inferius,ossa digitorum pedis,FJ3320,276,422
+Phalanx proximalis hallucis pedis dextri,Phalanx proximalis hallucis pedis dextri,proximal phalanx of right big toe,FMA43253,right,membrum inferius,ossa digitorum pedis,FJ3310,281,486
+Os metatarsi I pedis sinistri,Os metatarsi I pedis sinistri,left first metatarsal bone,FMA24508,left,membrum inferius,ossa metatarsi,FJ3241,614,1172
+Os metatarsi II pedis sinistri,Os metatarsi II pedis sinistri,left second metatarsal bone,FMA24510,left,membrum inferius,ossa metatarsi,FJ3244,487,774
+Os metatarsi III pedis sinistri,Os metatarsi III pedis sinistri,left third metatarsal bone,FMA24512,left,membrum inferius,ossa metatarsi,FJ3247,429,742
+Os metatarsi IV pedis sinistri,Os metatarsi IV pedis sinistri,left fourth metatarsal bone,FMA24514,left,membrum inferius,ossa metatarsi,FJ3250,437,772
+Os metatarsi V pedis sinistri,Os metatarsi V pedis sinistri,left fifth metatarsal bone,FMA24516,left,membrum inferius,ossa metatarsi,FJ3253,447,864
+Os metatarsi I pedis dextri,Os metatarsi I pedis dextri,right first metatarsal bone,FMA24507,right,membrum inferius,ossa metatarsi,FJ3351,602,1122
+Os metatarsi II pedis dextri,Os metatarsi II pedis dextri,right second metatarsal bone,FMA24509,right,membrum inferius,ossa metatarsi,FJ3353,515,752
+Os metatarsi III pedis dextri,Os metatarsi III pedis dextri,right third metatarsal bone,FMA24511,right,membrum inferius,ossa metatarsi,FJ3355,423,700
+Os metatarsi IV pedis dextri,Os metatarsi IV pedis dextri,right fourth metatarsal bone,FMA24513,right,membrum inferius,ossa metatarsi,FJ3357,397,674
+Os metatarsi V pedis dextri,Os metatarsi V pedis dextri,right fifth metatarsal bone,FMA24515,right,membrum inferius,ossa metatarsi,FJ3359,436,794
+Os sesamoideum laterale pedis sinistri,Os sesamoideum laterale pedis sinistri,sesamoid bone of left foot (lateral),FMA45098,left,membrum inferius,ossa sesamoidea pedis,FJ3270,96,144
+Os sesamoideum mediale pedis sinistri,Os sesamoideum mediale pedis sinistri,sesamoid bone of left foot (medial),FMA45098,left,membrum inferius,ossa sesamoidea pedis,FJ3266,78,100
+Os sesamoideum laterale pedis dextri,Os sesamoideum laterale pedis dextri,sesamoid bone of right foot (lateral),FMA45097,right,membrum inferius,ossa sesamoidea pedis,FJ3376,104,158
+Os sesamoideum mediale pedis dextri,Os sesamoideum mediale pedis dextri,sesamoid bone of right foot (medial),FMA45097,right,membrum inferius,ossa sesamoidea pedis,FJ3372,73,80
+Calcaneus sinister,Calcaneus sinister,left calcaneus,FMA24498,left,membrum inferius,ossa tarsi,FJ3256,719,1288
+Os cuboideum sinistrum,Os cuboideum sinistrum,left cuboid bone,FMA24529,left,membrum inferius,ossa tarsi,FJ3258,494,886
+Os cuneiforme intermedium sinistrum,Os cuneiforme intermedium sinistrum,left intermediate cuneiform bone,FMA24524,left,membrum inferius,ossa tarsi,FJ3264,305,466
+Os cuneiforme laterale sinistrum,Os cuneiforme laterale sinistrum,left lateral cuneiform bone,FMA24526,left,membrum inferius,ossa tarsi,FJ3267,405,680
+Os cuneiforme mediale sinistrum,Os cuneiforme mediale sinistrum,left medial cuneiform bone,FMA24522,left,membrum inferius,ossa tarsi,FJ3271,582,996
+Os naviculare sinistrum,Os naviculare sinistrum,navicular bone of left foot,FMA24501,left,membrum inferius,ossa tarsi,FJ3307,459,744
+Talus sinister,Talus sinister,left talus,FMA24483,left,membrum inferius,ossa tarsi,FJ3280,776,1356
+Calcaneus dexter,Calcaneus dexter,right calcaneus,FMA24497,right,membrum inferius,ossa tarsi,FJ3360,739,1262
+Os cuboideum dextrum,Os cuboideum dextrum,right cuboid bone,FMA24528,right,membrum inferius,ossa tarsi,FJ3364,543,932
+Os cuneiforme intermedium dextrum,Os cuneiforme intermedium dextrum,right intermediate cuneiform bone,FMA24523,right,membrum inferius,ossa tarsi,FJ3370,288,450
+Os cuneiforme laterale dextrum,Os cuneiforme laterale dextrum,right lateral cuneiform bone,FMA24525,right,membrum inferius,ossa tarsi,FJ3373,395,626
+Os cuneiforme mediale dextrum,Os cuneiforme mediale dextrum,right medial cuneiform bone,FMA24521,right,membrum inferius,ossa tarsi,FJ3377,615,952
+Os naviculare dextrum,Os naviculare dextrum,navicular bone of right foot,FMA24500,right,membrum inferius,ossa tarsi,FJ3308,455,716
+Talus dexter,Talus dexter,right talus,FMA24482,right,membrum inferius,ossa tarsi,FJ3385,812,1380
