@@ -51,7 +51,12 @@ def main():
     script = open(bundle, encoding='utf-8').read()
     if '</script' in script or '</script' in data:
         sys.exit('script contains </script>')
-    page = template.replace('/*DATA*/', data).replace('/*BUNDLE*/', script)
+    note = ''
+    if 'za' in payload:
+        note = ('  Слой мягких тканей Z-Anatomy (структуры с пометкой «Z»): Z-Anatomy — The libre 3D atlas of anatomy,\n'
+                '  CC BY-SA 4.0 (https://github.com/Z-Anatomy/The-blend, https://creativecommons.org/licenses/by-sa/4.0/);\n'
+                '  эти сетки перенесены, упрощены и привязаны к костям в skeleton26 и распространяются под CC BY-SA 4.0.\n')
+    page = template.replace('/*ZA_NOTE*/\n', note).replace('/*DATA*/', data).replace('/*BUNDLE*/', script)
     output = os.path.join(WEB, 'dist', 'skeleton26.html')
     with open(output, 'w', encoding='utf-8') as target:
         target.write(page)
