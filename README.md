@@ -14,7 +14,17 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 - Этап 1 (импорт костей BodyParts3D) — сделан: 203 кости, латинские названия, таблица
   [data/bones.csv](data/bones.csv), рисунок [docs/stage1_skeleton.png](docs/stage1_skeleton.png),
   отчёт [docs/STAGE1.md](docs/STAGE1.md).
-- Этап 2 (сегменты и центры суставов) — следующий.
+- Этап 2 (сегменты, центры и оси суставов) — сделан: 206 костей, отчёт [docs/STAGE2.md](docs/STAGE2.md).
+- Этап 3 (кинематика, пределы, связи) — сделан: 250 степеней свободы, 23 органа управления,
+  [docs/STAGE3.md](docs/STAGE3.md).
+- Этапы 4–7 (страница, позы и перетаскивание, пересечения, вывод в glTF/BVH/PNG) — сделаны,
+  [docs/VIEWER.md](docs/VIEWER.md).
+- Этап 8 (хрящи, связки, мышцы) — по желанию, позже.
+
+**Открыть:** скачать [web/dist/skeleton26.html](web/dist/skeleton26.html) и открыть двойным
+щелчком — без сервера и без интернета.
+
+![skeleton26](docs/viewer_main.png)
 
 План и этапы — [docs/PLAN.md](docs/PLAN.md).
 
@@ -32,7 +42,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 
 | Часть | Лицензия |
 |---|---|
-| код (`tools/`, `web/`) | CC0 1.0 (общественное достояние) или MIT — на выбор, [LICENSE](LICENSE) |
+| код (`tools/`, `web/src/`) | CC0 1.0 (общественное достояние) или MIT — на выбор, [LICENSE](LICENSE) |
+| собранная страница `web/dist/skeleton26.html` | наш код (CC0 / MIT) + Three.js (MIT, © three.js authors) + данные и сетки (см. ниже) |
 | свои данные (`data/`): таблицы костей, суставов, пределов, позы | CC0 1.0, [data/LICENSE](data/LICENSE) |
 | сетки костей (`meshes/`) — производные BodyParts3D | CC BY 4.0, [meshes/LICENSE](meshes/LICENSE), авторство — [ATTRIBUTION.md](ATTRIBUTION.md) |
 

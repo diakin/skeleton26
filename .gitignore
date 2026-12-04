@@ -1,3 +1,5 @@
 # исходные данные BodyParts3D скачиваются tools/fetch_bp3d.sh, в репозиторий не входят
 bp3d/
 __pycache__/
+web/node_modules/
+web/dist/bundle.js

@@ -1,0 +1,659 @@
+// skeleton26 — страница просмотра (CC0 1.0 или MIT). Сетки костей — BodyParts3D, CC BY 4.0.
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { Skeleton } from './kinematics.js';
+import { buildChain, solveIK } from './ik.js';
+import { Collisions } from './collision.js';
+import { exportBVH } from './bvh.js';
+import { POSES } from './poses.js';
+
+const REGIONS = [
+  ['cranium', 'Cranium', 'череп'],
+  ['columna vertebralis', 'Columna vertebralis', 'позвоночник'],
+  ['thorax', 'Thorax', 'грудная клетка'],
+  ['membrum superius', 'Membrum superius', 'верхняя конечность'],
+  ['membrum inferius', 'Membrum inferius', 'нижняя конечность'],
+];
+const BONE_COLOR = new THREE.Color(0xe9e1cf);
+const SELECTED_EMISSIVE = new THREE.Color(0x7a4200);
+const HOVER_EMISSIVE = new THREE.Color(0x2a2a2a);
+const COLLISION_COLOR = new THREE.Color(0xd8433a);
+const AXIS_COLORS = [0xd8433a, 0x2f9e44, 0x1f6fd1];
+
+// ---------------------------------------------------------------------------- данные
+
+function decodeData() {
+  const embedded = window.SKELETON26_DATA;
+  const binary = atob(embedded.mesh);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  return { data: embedded.skeleton, buffer: bytes.buffer };
+}
+
+function el(tag, attributes = {}, children = []) {
+  const element = document.createElement(tag);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key === 'class') element.className = value;
+    else if (key === 'text') element.textContent = value;
+    else if (key.startsWith('on')) element.addEventListener(key.slice(2), value);
+    else element.setAttribute(key, value);
+  }
+  for (const child of [].concat(children)) if (child) element.append(child);
+  return element;
+}
+
+function download(name, content, type) {
+  const blob = content instanceof Blob ? content : new Blob([content], { type });
+  const link = el('a', { href: URL.createObjectURL(blob), download: name });
+  document.body.append(link);
+  link.click();
+  setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
+}
+
+// ---------------------------------------------------------------------------- приложение
+
+const app = {
+  language: 'latin',
+  selected: null,
+  hovered: null,
+  explode: 0,
+  opacity: 1,
+  ikMode: false,
+  collisionsOn: false,
+  colliding: new Set(),
+  refreshers: [],
+  dirty: true,
+};
+
+function boneName(bone) {
+  return app.language === 'latin' ? bone.latin : bone.english;
+}
+
+function start() {
+  const { data, buffer } = decodeData();
+  const skeleton = new Skeleton(data, buffer);
+  app.skeleton = skeleton;
+  skeleton.root.userData = { copyright: 'Bone meshes: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Joints: skeleton26, CC0.' };
+
+  const viewport = document.getElementById('viewport');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  viewport.append(renderer.domElement);
+  app.renderer = renderer;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1d2126);
+  app.scene = scene;
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+  camera.position.set(0.0, 1.0, 3.6);
+  app.camera = camera;
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.88, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.12;
+  controls.addEventListener('change', () => { app.dirty = true; });
+  app.orbit = controls;
+
+  scene.add(new THREE.HemisphereLight(0xf3f0ea, 0x40444a, 1.6));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+  keyLight.position.set(1.5, 3, 2.5);
+  scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight(0xdfe8ff, 0.8);
+  fillLight.position.set(-2, 1.5, -2);
+  scene.add(fillLight);
+  const grid = new THREE.GridHelper(4, 40, 0x4a525c, 0x30363d);
+  scene.add(grid);
+
+  for (const [id, mesh] of skeleton.meshes) {
+    mesh.material = new THREE.MeshStandardMaterial({ color: BONE_COLOR.clone(), roughness: 0.62, metalness: 0.0 });
+  }
+  scene.add(skeleton.root);
+
+  // центры для разнесённого вида: по группам (череп — одна группа)
+  app.explodeGroup = new Map();
+  const groups = new Map();
+  for (const bone of skeleton.bones) {
+    const group = bone.region === 'cranium' ? 'cranium' : `${bone.side}|${bone.group}`;
+    app.explodeGroup.set(bone.id, group);
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(bone.id);
+  }
+  app.groups = groups;
+  app.centroidLocal = new Map(skeleton.bones.map((bone) => [bone.id,
+    new THREE.Vector3(...bone.centroid).sub(new THREE.Vector3(...bone.pivot))]));
+
+  app.axisHelpers = new THREE.Group();
+  scene.add(app.axisHelpers);
+
+  buildUI();
+  skeleton.update();
+  app.collisions = new Collisions(skeleton);
+  bindPointer();
+  window.addEventListener('resize', resize);
+  resize();
+  applyQuery();
+  animate();
+  window.skeleton26 = { app, skeleton, setPose, select, applyChange, POSES, buildChain, solveIK, Vector3: THREE.Vector3 };
+}
+
+function resize() {
+  const viewport = document.getElementById('viewport');
+  const width = viewport.clientWidth;
+  const height = viewport.clientHeight;
+  app.renderer.setSize(width, height);
+  app.camera.aspect = width / height;
+  app.camera.updateProjectionMatrix();
+  app.dirty = true;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  app.orbit.update();
+  if (app.dirty) {
+    app.renderer.render(app.scene, app.camera);
+    app.dirty = false;
+  }
+}
+
+// ---------------------------------------------------------------------------- поза и вид
+
+function applyChange({ refresh = true } = {}) {
+  const skeleton = app.skeleton;
+  skeleton.update();
+  applyExplode();
+  if (app.collisionsOn) {
+    const result = app.collisions.check();
+    app.colliding = result.colliding;
+    showCollisions(result.pairs);
+  } else {
+    app.colliding = new Set();
+  }
+  paint();
+  drawAxes();
+  if (refresh) for (const refresher of app.refreshers) refresher();
+  app.dirty = true;
+}
+
+function applyExplode() {
+  const skeleton = app.skeleton;
+  const world = new Map();
+  for (const bone of skeleton.bones) {
+    const node = skeleton.nodes.get(bone.id);
+    world.set(bone.id, app.centroidLocal.get(bone.id).clone().applyMatrix4(node.matrixWorld));
+  }
+  const inverse = new THREE.Quaternion();
+  for (const [group, ids] of app.groups) {
+    const center = new THREE.Vector3();
+    for (const id of ids) center.add(world.get(id));
+    center.divideScalar(ids.length);
+    for (const id of ids) {
+      const mesh = skeleton.meshes.get(id);
+      if (app.explode === 0 || ids.length === 1) { mesh.position.set(0, 0, 0); continue; }
+      const offset = world.get(id).clone().sub(center).multiplyScalar(app.explode * 1.2);
+      skeleton.nodes.get(id).getWorldQuaternion(inverse);
+      mesh.position.copy(offset.applyQuaternion(inverse.invert()));
+    }
+  }
+}
+
+function paint() {
+  for (const [id, mesh] of app.skeleton.meshes) {
+    const material = mesh.material;
+    material.color.copy(app.colliding.has(id) ? COLLISION_COLOR : BONE_COLOR);
+    material.emissive.copy(id === app.selected ? SELECTED_EMISSIVE : id === app.hovered ? HOVER_EMISSIVE : new THREE.Color(0));
+    const transparent = app.opacity < 1 && id !== app.selected;
+    material.transparent = transparent;
+    material.opacity = transparent ? app.opacity : 1;
+    material.depthWrite = !transparent;
+  }
+}
+
+function drawAxes() {
+  const group = app.axisHelpers;
+  group.clear();
+  if (!app.selected || !document.getElementById('show-axes').checked) return;
+  const skeleton = app.skeleton;
+  const bone = skeleton.byId.get(app.selected);
+  const node = skeleton.nodes.get(bone.id);
+  const pivot = new THREE.Vector3().setFromMatrixPosition(node.matrixWorld);
+  const parentRotation = new THREE.Quaternion();
+  (bone.parent ? skeleton.nodes.get(bone.parent) : skeleton.root).getWorldQuaternion(parentRotation);
+  const size = Math.min(0.07, Math.max(0.015, skeleton.meshes.get(bone.id).geometry.boundingSphere.radius * 1.4));
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(size * 0.05, 16, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffd23f, depthTest: false }));
+  marker.position.copy(pivot);
+  marker.renderOrder = 10;
+  group.add(marker);
+  bone.joint.dofs.forEach((dof, index) => {
+    const axis = new THREE.Vector3(...dof.axis).applyQuaternion(parentRotation);
+    const arrow = new THREE.ArrowHelper(axis, pivot, size, AXIS_COLORS[index % 3], size * 0.2, size * 0.1);
+    arrow.traverse((part) => { if (part.material) { part.material.depthTest = false; part.renderOrder = 10; } });
+    group.add(arrow);
+  });
+}
+
+function setPose(pose) {
+  app.skeleton.restore({ options: app.skeleton.options, ...pose });
+  document.getElementById('opt-all').checked = app.skeleton.options.allCoordinates;
+  document.getElementById('opt-rhythm').checked = app.skeleton.options.rhythm;
+  applyChange();
+}
+
+function select(id, { focus = false } = {}) {
+  app.selected = id;
+  updateInfo();
+  for (const item of document.querySelectorAll('.tree .bone')) item.classList.toggle('active', item.dataset.id === id);
+  const active = document.querySelector(`.tree .bone[data-id="${id}"]`);
+  if (active) {
+    let parent = active.parentElement;
+    while (parent && parent.tagName) {
+      if (parent.tagName === 'DETAILS') parent.open = true;
+      parent = parent.parentElement;
+    }
+    active.scrollIntoView({ block: 'nearest' });
+  }
+  if (focus && id) focusOn(id);
+  applyChange({ refresh: false });
+}
+
+function focusOn(id) {
+  const mesh = app.skeleton.meshes.get(id);
+  const sphere = mesh.geometry.boundingSphere.clone().applyMatrix4(mesh.matrixWorld);
+  const direction = app.camera.position.clone().sub(app.orbit.target).normalize();
+  const distance = Math.max(0.3, sphere.radius * 5.5);
+  app.orbit.target.copy(sphere.center);
+  app.camera.position.copy(sphere.center).addScaledVector(direction, distance);
+  app.dirty = true;
+}
+
+// ---------------------------------------------------------------------------- интерфейс
+
+function slider({ label, min, max, step = 1, get, set, unit = '°', note }) {
+  const input = el('input', { type: 'range', min, max, step });
+  const output = el('span', { class: 'value' });
+  const row = el('div', { class: 'slider' }, [
+    el('div', { class: 'slider-label' }, [el('span', { text: label }), output]),
+    input,
+    note ? el('div', { class: 'note', text: note }) : null,
+  ]);
+  const refresh = () => {
+    const value = get();
+    input.value = value;
+    output.textContent = `${unit === 'mm' ? (value * 1000).toFixed(1) : Number(value).toFixed(step < 1 ? 2 : 0)}${unit === 'mm' ? ' mm' : unit}`;
+  };
+  input.addEventListener('input', () => { set(Number(input.value)); applyChange(); });
+  input.addEventListener('dblclick', () => { set(0); applyChange(); });
+  refresh();
+  app.refreshers.push(refresh);
+  row.refresh = refresh;
+  return row;
+}
+
+function controlSlider(controlId, label) {
+  const skeleton = app.skeleton;
+  const control = skeleton.controlById.get(controlId);
+  const step = control.max - control.min <= 3 ? 0.05 : 1;
+  return slider({
+    label: label || control.label, min: control.min, max: control.max, step, unit: step < 1 ? '' : '°',
+    get: () => skeleton.state.controls.get(controlId) || 0,
+    set: (value) => skeleton.setControl(controlId, value),
+  });
+}
+
+function dofSlider(boneId, dofId, label) {
+  const skeleton = app.skeleton;
+  const bone = skeleton.byId.get(boneId);
+  const dof = bone.joint.dofs.find((item) => item.id === dofId);
+  return slider({
+    label: label || dof.label, min: dof.min, max: dof.max, step: dof.kind === 'translate' ? 0.0005 : 1,
+    unit: dof.kind === 'translate' ? 'mm' : '°',
+    get: () => skeleton.value(bone, dof),
+    set: (value) => skeleton.setDof(boneId, dofId, value),
+  });
+}
+
+function buildUI() {
+  const skeleton = app.skeleton;
+  const left = document.getElementById('left');
+  const right = document.getElementById('right');
+
+  // --- дерево костей и поиск
+  const search = el('input', { type: 'search', placeholder: 'поиск: os, costa, femur…', class: 'search' });
+  const tree = el('div', { class: 'tree' });
+  const fillTree = () => {
+    tree.innerHTML = '';
+    const query = search.value.trim().toLowerCase();
+    for (const [region, latin, russian] of REGIONS) {
+      const regionBones = skeleton.bones.filter((bone) => bone.region === region &&
+        (!query || bone.latin.toLowerCase().includes(query) || bone.english.toLowerCase().includes(query)));
+      if (!regionBones.length) continue;
+      const regionNode = el('details', query ? { open: '' } : {}, [el('summary', {}, [
+        el('b', { text: latin }), el('span', { class: 'muted', text: ` ${russian} · ${regionBones.length}` })])]);
+      const groupNames = [...new Set(regionBones.map((bone) => bone.group))];
+      for (const group of groupNames) {
+        const groupBones = regionBones.filter((bone) => bone.group === group)
+          .sort((one, other) => boneName(one).localeCompare(boneName(other)));
+        const groupNode = el('details', query ? { open: '' } : {}, [el('summary', { text: `${group} · ${groupBones.length}` })]);
+        for (const bone of groupBones) {
+          groupNode.append(el('div', {
+            class: `bone${bone.id === app.selected ? ' active' : ''}`, 'data-id': bone.id, text: boneName(bone),
+            onclick: () => select(bone.id, { focus: true }),
+          }));
+        }
+        regionNode.append(groupNode);
+      }
+      tree.append(regionNode);
+    }
+  };
+  search.addEventListener('input', fillTree);
+  app.fillTree = fillTree;
+
+  // --- слои
+  const layers = el('div', { class: 'layers' });
+  for (const [region, latin] of REGIONS) {
+    const box = el('input', { type: 'checkbox', checked: '' });
+    box.addEventListener('change', () => {
+      for (const bone of skeleton.bones) if (bone.region === region) skeleton.meshes.get(bone.id).visible = box.checked;
+      app.dirty = true;
+    });
+    layers.append(el('label', {}, [box, ` ${latin}`]));
+  }
+  const view = el('div', { class: 'section' }, [
+    slider({ label: 'Прозрачность остальных костей', min: 0.1, max: 1, step: 0.05, unit: '',
+      get: () => app.opacity, set: (value) => { app.opacity = value; } }),
+    slider({ label: 'Разнесённый вид', min: 0, max: 1, step: 0.02, unit: '',
+      get: () => app.explode, set: (value) => { app.explode = value; } }),
+  ]);
+  const viewButtons = el('div', { class: 'buttons' }, [
+    ['Спереди', [0, 0.95, 3.6]], ['Сбоку', [3.6, 0.95, 0]], ['Сзади', [0, 0.95, -3.6]], ['Сверху', [0, 4.2, 0.01]],
+  ].map(([label, position]) => el('button', { text: label, onclick: () => {
+    app.orbit.target.set(0, 0.88, 0);
+    app.camera.position.set(...position);
+    app.dirty = true;
+  } })));
+
+  left.append(
+    el('div', { class: 'brand' }, [el('b', { text: 'skeleton26' }), el('span', { class: 'muted', text: ' · sceleton humanum' })]),
+    search, tree,
+    el('h3', { text: 'Strata (слои)' }), layers,
+    el('h3', { text: 'Visus (вид)' }), viewButtons, view,
+  );
+  fillTree();
+
+  // --- правая панель
+  const info = el('div', { id: 'info', class: 'section' });
+  right.append(el('h3', { text: 'Os electum (выбранная кость)' }), info);
+
+  const motus = el('div', { class: 'section' });
+  const group = (title, rows, open = false) => el('details', open ? { open: '' } : {}, [el('summary', { text: title }), ...rows]);
+  const spine = [];
+  for (const region of ['caput', 'columna_cervicalis', 'columna_thoracica', 'columna_lumbalis']) {
+    for (const dofName of ['flexio', 'inclinatio', 'rotatio']) spine.push(controlSlider(`${region}.${dofName}`));
+  }
+  motus.append(group('Columna vertebralis et caput', spine, true));
+  motus.append(group('Thorax et mandibula', [controlSlider('thorax.respiratio'),
+    dofSlider('mandible', 'depressio', 'mandibula: depressio'), dofSlider('mandible', 'laterotrusio', 'mandibula: motus lateralis')]));
+  for (const side of ['right', 'left']) {
+    const word = side === 'right' ? 'dextrum' : 'sinistrum';
+    motus.append(group(`Membrum superius ${word}`, [
+      dofSlider(`${side}_humerus`, 'flexio', 'humerus: flexio / extensio'),
+      dofSlider(`${side}_humerus`, 'abductio', 'humerus: abductio / adductio'),
+      dofSlider(`${side}_humerus`, 'rotatio', 'humerus: rotatio interna / externa'),
+      dofSlider(`${side}_ulna`, 'flexio', 'cubitus: flexio / extensio'),
+      dofSlider(`${side}_radius`, 'pronatio', 'antebrachium: pronatio (0 — supinatio)'),
+      controlSlider(`${side}.carpus.flexio`, 'carpus: flexio / extensio'),
+      controlSlider(`${side}.carpus.abductio`, 'carpus: abductio radialis / ulnaris'),
+      controlSlider(`${side}.palma.cavum`, 'palma: cavum'),
+    ]));
+  }
+  for (const side of ['right', 'left']) {
+    const word = side === 'right' ? 'dextrum' : 'sinistrum';
+    motus.append(group(`Membrum inferius ${word}`, [
+      dofSlider(`${side}_femur`, 'flexio', 'coxa: flexio / extensio'),
+      dofSlider(`${side}_femur`, 'abductio', 'coxa: abductio / adductio'),
+      dofSlider(`${side}_femur`, 'rotatio', 'coxa: rotatio interna / externa'),
+      dofSlider(`${side}_tibia`, 'flexio', 'genu: flexio / extensio'),
+      dofSlider(`${side}_tibia`, 'rotatio', 'genu: rotatio (genu flexum)'),
+      dofSlider(`${side}_talus`, 'dorsiflexio', 'articulatio talocruralis: dorsiflexio / plantarflexio'),
+      controlSlider(`${side}.pes.inversio`, 'pes: inversio / eversio'),
+      controlSlider(`${side}.pes.arcus`, 'pes: arcus'),
+    ]));
+  }
+  right.append(el('h3', { text: 'Motus (движения)' }), motus);
+
+  // --- позы
+  const poseSelect = el('select', {}, POSES.map((pose) => el('option', { value: pose.id, text: pose.label })));
+  const fileInput = el('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    try {
+      const pose = JSON.parse(await file.text());
+      if (pose.format !== 'skeleton26-pose') throw new Error('не поза skeleton26');
+      setPose(pose);
+      status(`Поза загружена: ${file.name}`);
+    } catch (error) {
+      status(`Не удалось загрузить позу: ${error.message}`);
+    }
+    fileInput.value = '';
+  });
+  const poses = el('div', { class: 'section' }, [
+    el('div', { class: 'row' }, [poseSelect, el('button', { text: 'Применить', onclick: () => {
+      const pose = POSES.find((item) => item.id === poseSelect.value).build();
+      setPose(pose);
+    } })]),
+    el('div', { class: 'buttons' }, [
+      el('button', { text: 'Зеркально', onclick: () => { app.skeleton.mirror(); applyChange(); } }),
+      el('button', { text: 'Сброс', onclick: () => setPose({}) }),
+      el('button', { text: 'Сохранить позу', onclick: () =>
+        download('skeleton26_pose.json', JSON.stringify(app.skeleton.snapshot(), null, 1), 'application/json') }),
+      el('button', { text: 'Загрузить позу', onclick: () => fileInput.click() }),
+    ]),
+    fileInput,
+  ]);
+  right.append(el('h3', { text: 'Positurae (позы)' }), poses);
+
+  // --- режимы
+  const option = (id, label, checked, onchange, title) => {
+    const box = el('input', { type: 'checkbox', id });
+    box.checked = checked;
+    box.addEventListener('change', () => onchange(box.checked));
+    return el('label', { class: 'option', title: title || '' }, [box, ` ${label}`]);
+  };
+  const options = el('div', { class: 'section options' }, [
+    option('opt-ik', 'Перетаскивать кости (обратная кинематика)', false, (value) => { app.ikMode = value; },
+      'Тяните кость мышью: суставы до плеча или бедра подстроятся в своих пределах'),
+    option('opt-all', 'Все координаты (связи отключены)', false, (value) => { app.skeleton.setAllCoordinates(value); updateInfo(); applyChange(); },
+      'Каждую кость запястья, предплюсны и позвоночника можно двигать отдельно'),
+    option('opt-rhythm', 'Ритм лопатки (2:1)', true, (value) => { app.skeleton.options.rhythm = value; applyChange(); }),
+    option('opt-collide', 'Показывать пересечения костей', false, (value) => { app.collisionsOn = value; applyChange(); }),
+    option('show-axes', 'Оси сустава выбранной кости', true, () => applyChange({ refresh: false })),
+    option('opt-english', 'English names', false, (value) => { app.language = value ? 'english' : 'latin'; app.fillTree(); updateInfo(); }),
+  ]);
+  right.append(el('h3', { text: 'Optiones (режимы)' }), options);
+
+  // --- вывод
+  const exports = el('div', { class: 'buttons' }, [
+    el('button', { text: 'Снимок PNG', onclick: () => {
+      app.renderer.render(app.scene, app.camera);
+      app.renderer.domElement.toBlob((blob) => download('skeleton26.png', blob));
+    } }),
+    el('button', { text: 'Поза в glTF (.glb)', onclick: () => {
+      new GLTFExporter().parse(app.skeleton.root, (result) => download('skeleton26_pose.glb', new Blob([result], { type: 'model/gltf-binary' })),
+        (error) => status(`glTF: ${error.message}`), { binary: true });
+    } }),
+    el('button', { text: 'Поза в BVH', onclick: () => download('skeleton26_pose.bvh', exportBVH(app.skeleton), 'text/plain') }),
+  ]);
+  right.append(el('h3', { text: 'Exportatio (вывод)' }), exports,
+    el('p', { class: 'muted small', text: 'Сетки костей: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. ' +
+      'Суставы и программа: skeleton26, CC0. Three.js — MIT.' }));
+  updateInfo();
+}
+
+function updateInfo() {
+  const info = document.getElementById('info');
+  if (!info) return;
+  info.innerHTML = '';
+  app.refreshers = app.refreshers.filter((refresher) => !refresher.info);
+  const skeleton = app.skeleton;
+  if (!app.selected) {
+    info.append(el('p', { class: 'muted', text: 'Щёлкните кость на рисунке или в списке слева.' }));
+    return;
+  }
+  const bone = skeleton.byId.get(app.selected);
+  const other = app.language === 'latin' ? bone.english : bone.latin;
+  const parent = bone.parent ? skeleton.byId.get(bone.parent) : null;
+  const children = skeleton.bones.filter((item) => item.parent === bone.id);
+  const link = (item) => el('a', { href: '#', text: boneName(item), onclick: (event) => { event.preventDefault(); select(item.id, { focus: true }); } });
+  info.append(
+    el('div', { class: 'bone-title', text: boneName(bone) }),
+    el('div', { class: 'muted', text: other }),
+    el('div', { class: 'meta', text: `${bone.region} · ${bone.group}${bone.bone !== bone.latin ? ` · pars: ${bone.bone}` : ''} · ${bone.fma}` }),
+    el('div', { class: 'joint', text: bone.joint.latin }),
+  );
+  if (parent) info.append(el('div', { class: 'small' }, ['cum: ', link(parent)]));
+  if (children.length) {
+    const list = el('div', { class: 'small' }, ['distaliter: ']);
+    children.forEach((child, index) => { if (index) list.append(', '); list.append(link(child)); });
+    info.append(list);
+  }
+  const seenControls = new Set();
+  const rows = [];
+  for (const dof of bone.joint.dofs) {
+    if (dof.follow) {
+      const target = skeleton.byId.get(dof.follow.bone);
+      rows.push(el('div', { class: 'note', text: `${dof.label}: следует за «${target.joint.latin}» (× ${dof.follow.share})` }));
+    } else if (dof.control && !skeleton.options.allCoordinates) {
+      if (!seenControls.has(dof.control)) {
+        seenControls.add(dof.control);
+        const row = controlSlider(dof.control);
+        rows.push(row);
+        rows.push(el('div', { class: 'note', text: `связь: доля этой кости ${dof.share}; «Все координаты» — двигать отдельно` }));
+      }
+    } else {
+      rows.push(dofSlider(bone.id, dof.id));
+    }
+  }
+  if (!bone.joint.dofs.length) rows.push(el('div', { class: 'note', text: 'Неподвижна относительно соседней кости.' }));
+  for (const row of rows) {
+    if (row.refresh) row.refresh.info = true;		// slider() уже добавил обновление в список
+    info.append(row);
+  }
+  info.append(el('div', { class: 'buttons' }, [
+    el('button', { text: 'Показать', onclick: () => focusOn(bone.id) }),
+    el('button', { text: 'Снять выбор', onclick: () => select(null) }),
+  ]));
+}
+
+function status(text) {
+  document.getElementById('status').textContent = text;
+}
+
+function showCollisions(pairs) {
+  if (!app.collisionsOn) return;
+  if (!pairs.length) { status('Пересечений нет.'); return; }
+  const names = pairs.slice(0, 4).map(([one, other, depth]) =>
+    `${boneName(app.skeleton.byId.get(one))} — ${boneName(app.skeleton.byId.get(other))} (${(depth * 1000).toFixed(0)} мм)`);
+  status(`Пересечения: ${pairs.length}. ${names.join('; ')}${pairs.length > 4 ? '…' : ''}`);
+}
+
+// ---------------------------------------------------------------------------- мышь
+
+function bindPointer() {
+  const canvas = app.renderer.domElement;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const tooltip = document.getElementById('tooltip');
+  let down = null;
+  let drag = null;
+  const pick = (event) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    raycaster.setFromCamera(pointer, app.camera);
+    const meshes = [...app.skeleton.meshes.values()].filter((mesh) => mesh.visible);
+    return raycaster.intersectObjects(meshes, false)[0] || null;
+  };
+  canvas.addEventListener('pointerdown', (event) => {
+    down = { x: event.clientX, y: event.clientY };
+    if (!app.ikMode || event.button !== 0) return;
+    const hit = pick(event);
+    if (!hit) return;
+    const id = hit.object.userData.boneId;
+    const chain = buildChain(app.skeleton, id);
+    if (!chain.length) { status('У этой кости нет подвижных суставов для перетаскивания.'); return; }
+    app.orbit.enabled = false;
+    const node = app.skeleton.nodes.get(id);
+    drag = {
+      id, chain,
+      local: node.worldToLocal(hit.point.clone()),
+      plane: new THREE.Plane().setFromNormalAndCoplanarPoint(app.camera.getWorldDirection(new THREE.Vector3()), hit.point),
+    };
+    select(id);
+    status(`Перетаскивание: ${chain.length} степеней свободы, до «${chain[chain.length - 1].bone.joint.latin}».`);
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (drag) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+      raycaster.setFromCamera(pointer, app.camera);
+      const target = raycaster.ray.intersectPlane(drag.plane, new THREE.Vector3());
+      if (target) {
+        solveIK(app.skeleton, drag.chain, drag.id, drag.local, target);
+        applyChange();
+      }
+      return;
+    }
+    if (event.buttons) return;
+    const hit = pick(event);
+    const id = hit ? hit.object.userData.boneId : null;
+    if (id !== app.hovered) {
+      app.hovered = id;
+      paint();
+      app.dirty = true;
+    }
+    if (id) {
+      tooltip.textContent = boneName(app.skeleton.byId.get(id));
+      tooltip.style.left = `${event.clientX + 14}px`;
+      tooltip.style.top = `${event.clientY + 10}px`;
+      tooltip.style.display = 'block';
+    } else {
+      tooltip.style.display = 'none';
+    }
+  });
+  canvas.addEventListener('pointerleave', () => { tooltip.style.display = 'none'; });
+  canvas.addEventListener('pointerup', (event) => {
+    if (drag) {
+      drag = null;
+      app.orbit.enabled = true;
+      return;
+    }
+    if (down && Math.hypot(event.clientX - down.x, event.clientY - down.y) < 4 && event.button === 0) {
+      const hit = pick(event);
+      select(hit ? hit.object.userData.boneId : null);
+    }
+    down = null;
+  });
+}
+
+// ---------------------------------------------------------------------------- адресная строка
+// ?pose=pugnus&select=left_femur&view=side&explode=0.5&collide=1 — для проверки и ссылок
+
+function applyQuery() {
+  const query = new URLSearchParams(location.search);
+  if (query.get('pose')) {
+    const pose = POSES.find((item) => item.id === query.get('pose'));
+    if (pose) setPose(pose.build());
+  }
+  if (query.get('explode')) app.explode = Number(query.get('explode'));
+  if (query.get('collide') === '1') { app.collisionsOn = true; document.getElementById('opt-collide').checked = true; }
+  if (query.get('english') === '1') { app.language = 'english'; document.getElementById('opt-english').checked = true; app.fillTree(); }
+  const views = { front: [0, 0.95, 3.6], side: [3.6, 0.95, 0], back: [0, 0.95, -3.6], top: [0, 4.2, 0.01] };
+  if (views[query.get('view')]) app.camera.position.set(...views[query.get('view')]);
+  if (query.get('select')) select(query.get('select'), { focus: query.get('focus') === '1' });
+  applyChange();
+}
+
+start();
