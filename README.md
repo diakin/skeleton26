@@ -22,6 +22,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
   [docs/VIEWER.md](docs/VIEWER.md).
 - Этап 8 (хрящи, связки, мышцы) — сделан: 383 мышцы и их части, 49 хрящей и дисков, 20 связок
   из BodyParts3D, идут за позой, [docs/STAGE8.md](docs/STAGE8.md).
+- Недостающие мышцы, связки и диски: проверены другие открытые источники,
+  [docs/SOURCES.md](docs/SOURCES.md). Z-Anatomy (CC BY-SA 4.0) закрывает почти все пропуски; перенос не начат.
 
 ![мышцы](docs/viewer_muscles.png)
 
