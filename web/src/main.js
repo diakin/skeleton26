@@ -175,6 +175,7 @@ function start() {
   window.addEventListener('resize', resize);
   resize();
   applyQuery();
+  warnSoftwareRendering();
   animate();
   window.skeleton26 = { app, skeleton, soft: app.soft, setPose, select, applyChange, POSES, buildChain, solveIK, Vector3: THREE.Vector3 };
 }
@@ -238,6 +239,22 @@ function showStats() {
   line.textContent = `кадр ${frame ? frame.toFixed(1) : '—'} мс${frame ? ` (${(1000 / frame).toFixed(0)} к/с)` : ''} при вращении · ` +
     `подготовка ${stats.cpu.toFixed(1)} мс · вызовов ${stats.calls} · треугольников ${(stats.triangles / 1000).toFixed(0)} тыс. · ` +
     `пикселей ×${app.renderer.getPixelRatio().toFixed(2)} · ${gpuName()}`;
+}
+
+// браузер рисует без видеокарты (SwiftShader, llvmpipe …): каждый кадр считается на процессоре,
+// страница будет медленной при любых сетках — сказать об этом сразу
+function warnSoftwareRendering() {
+  if (!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpuName())) return;
+  const close = el('button', { text: 'Закрыть', onclick: () => notice.remove() });
+  const notice = el('div', { id: 'notice' }, [
+    el('b', { text: 'Браузер рисует без видеокарты' }),
+    el('div', { text: `Отрисовка идёт на процессоре (${gpuName()}), поэтому модель вращается медленно.` }),
+    el('div', { text: 'Включите в настройках браузера «Использовать аппаратное ускорение (при наличии)» ' +
+      '(адрес chrome://settings/system) и перезапустите браузер. Причину, по которой видеокарта не используется, ' +
+      'Chrome показывает по адресу chrome://gpu, раздел «Problems Detected».' }),
+    close,
+  ]);
+  document.getElementById('viewport').append(notice);
 }
 
 // чем рисует браузер: видеокарта (ANGLE …) или программная отрисовка (SwiftShader)
