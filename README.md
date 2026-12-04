@@ -22,8 +22,9 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
   [docs/VIEWER.md](docs/VIEWER.md).
 - Этап 8 (хрящи, связки, мышцы) — сделан: 383 мышцы и их части, 49 хрящей и дисков, 20 связок
   из BodyParts3D, идут за позой, [docs/STAGE8.md](docs/STAGE8.md).
-- Недостающие мышцы, связки и диски: проверены другие открытые источники,
-  [docs/SOURCES.md](docs/SOURCES.md). Z-Anatomy (CC BY-SA 4.0) закрывает почти все пропуски; перенос не начат.
+- Этап 9 (ветка `z-anatomy`): недостающие мышцы, связки и хрящи из Z-Anatomy — 481 структура
+  (мышцы живота и спины, жевательные, мимические, капсулы и связки суставов, мениски), отдельным
+  слоем под CC BY-SA 4.0, [docs/STAGE9.md](docs/STAGE9.md); выбор источника — [docs/SOURCES.md](docs/SOURCES.md).
 
 ![мышцы](docs/viewer_muscles.png)
 
@@ -49,12 +50,15 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 | Часть | Лицензия |
 |---|---|
 | код (`tools/`, `web/src/`) | CC0 1.0 (общественное достояние) или MIT — на выбор, [LICENSE](LICENSE) |
-| собранная страница `web/dist/skeleton26.html` | наш код (CC0 / MIT) + Three.js (MIT, © three.js authors) + данные и сетки (см. ниже) |
+| собранная страница `web/dist/skeleton26.html` | наш код (CC0 / MIT) + Three.js (MIT, © three.js authors) + данные и сетки (см. ниже), в ветке `z-anatomy` — и слой Z-Anatomy (CC BY-SA 4.0) |
 | свои данные (`data/`): таблицы костей, суставов, пределов, позы | CC0 1.0, [data/LICENSE](data/LICENSE) |
-| сетки костей (`meshes/`) — производные BodyParts3D | CC BY 4.0, [meshes/LICENSE](meshes/LICENSE), авторство — [ATTRIBUTION.md](ATTRIBUTION.md) |
+| сетки костей и слой мягких тканей BodyParts3D (`meshes/`) | CC BY 4.0, [meshes/LICENSE](meshes/LICENSE), авторство — [ATTRIBUTION.md](ATTRIBUTION.md) |
+| слой мягких тканей Z-Anatomy (`meshes/z-anatomy/`, ветка `z-anatomy`) | CC BY-SA 4.0, [meshes/z-anatomy/LICENSE](meshes/z-anatomy/LICENSE), [README](meshes/z-anatomy/README.md) |
 
-Не используются (иначе пришлось бы менять лицензию проекта): сетки и тексты Z-Anatomy и
-Open3DModel (CC BY-SA), сетки OpenSim и MyoSuite, некоммерческие модели SKEL и SMS-Human.
+Сетки Z-Anatomy (CC BY-SA) лежат только в `meshes/z-anatomy/` и на лицензию остальных файлов не
+влияют; собранная страница содержит этот слой, поэтому при её распространении слой Z-Anatomy
+подчиняется CC BY-SA 4.0. Не используются: Open3DModel (исходники недоступны), сетки OpenSim и
+MyoSuite, некоммерческие модели SKEL и SMS-Human и модели с ограничением NC.
 
 ## Каталоги
 

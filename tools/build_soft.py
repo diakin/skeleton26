@@ -309,6 +309,80 @@ def with_paths(bones, parentIndex):
     return sorted(result)
 
 
+class Skinner:
+    """Привязка вершин мягкой ткани к костям skeleton26 в нулевой позе."""
+
+    def __init__(self, skeleton, binary):
+        bonePoints, boneLabels = [], []
+        for index, bone in enumerate(skeleton['bones']):
+            for part in bone['mesh']:
+                local = numpy.frombuffer(binary, '<i2', part['vertexCount'] * 3, part['vertexOffset']).reshape(-1, 3)
+                points = local * skeleton['meshUnit'] + numpy.array(bone['pivot'])
+                bonePoints.append(points)
+                boneLabels.append(numpy.full(len(points), index))
+        self.bonePoints = numpy.vstack(bonePoints)
+        self.boneLabels = numpy.concatenate(boneLabels)
+        self.tree = cKDTree(self.bonePoints)
+        self.boneTrees = [cKDTree(self.bonePoints[self.boneLabels == index]) for index in range(len(skeleton['bones']))]
+        indexOf = {bone['id']: index for index, bone in enumerate(skeleton['bones'])}
+        self.parentIndex = [indexOf.get(bone['parent']) for bone in skeleton['bones']]
+
+    def skin(self, vertices, minShare=0.01):
+        """(first, second, weight, used, share, main) для вершин структуры. Кость считается местом
+        прикрепления, если ближе 5 мм к ней не меньше доли minShare вершин (и не меньше трёх)."""
+        tree, boneLabels, boneTrees, parentIndex = self.tree, self.boneLabels, self.boneTrees, self.parentIndex
+        # привязка к костям. Допустимы только кости, которых структура касается (не меньше 1 %
+        # вершин ближе 5 мм — места прикрепления): иначе бока туловища привязались бы к плечу,
+        # лежащему рядом в анатомической позе. Вершина — к двум ближайшим допустимым костям.
+        distances, indices = tree.query(vertices, k=48, distance_upper_bound=CONTACT)
+        touching = collections.Counter()
+        for rowLabels, rowDistances in zip(boneLabels[numpy.minimum(indices, len(boneLabels) - 1)], distances):
+            for bone in set(rowLabels[numpy.isfinite(rowDistances)].tolist()):
+                touching[bone] += 1
+        allowed = [bone for bone, count in touching.items() if count >= max(3, minShare * len(vertices))]
+        if not allowed:
+            _, nearest = tree.query(vertices, k=1)
+            allowed = [collections.Counter(boneLabels[nearest].tolist()).most_common(1)[0][0]]
+        # одно прикрепление (второе — через сухожилие или тракт, которых нет в базе: портняжная,
+        # напрягатель широкой фасции, малая приводящая): добавить кости, ближайшие хотя бы к 8 % вершин
+        if len(allowed) < 2:
+            _, nearest = tree.query(vertices, k=1)
+            for bone, count in collections.Counter(boneLabels[nearest].tolist()).items():
+                if count >= 0.08 * len(vertices) and bone not in allowed:
+                    allowed.append(bone)
+        # и кости на пути между местами прикрепления по дереву скелета: портняжная мышца (таз →
+        # большеберцовая) лежит над бедренной, её середина должна идти с бедром
+        allowed = with_paths(allowed, parentIndex)
+        boneDistance = numpy.stack([boneTrees[bone].query(vertices)[0] for bone in allowed], axis=1)
+        order = numpy.argsort(boneDistance, axis=1)
+        rows = numpy.arange(len(vertices))
+        first = numpy.array(allowed)[order[:, 0]]
+        firstDistance = boneDistance[rows, order[:, 0]]
+        if len(allowed) > 1:
+            second = numpy.array(allowed)[order[:, 1]]
+            secondDistance = boneDistance[rows, order[:, 1]]
+        else:
+            second = first.copy()
+            secondDistance = numpy.full(len(vertices), numpy.inf)
+        near = numpy.isfinite(secondDistance) & (secondDistance < firstDistance * 3 + 0.01)
+        weight = numpy.ones(len(vertices))
+        inverseFirst = 1 / numpy.maximum(firstDistance, 1e-4) ** 2
+        inverseSecond = 1 / numpy.maximum(secondDistance, 1e-4) ** 2
+        weight[near] = inverseFirst[near] / (inverseFirst[near] + inverseSecond[near])
+        second[~near] = first[~near]
+        # кости привязки структуры
+        used = sorted(set(first.tolist()) | set(second.tolist()))
+        if len(used) > 255:
+            raise ValueError('too many bones')
+        share = collections.Counter()
+        for bone, value in zip(first, weight):
+            share[int(bone)] += value
+        for bone, value in zip(second, 1 - weight):
+            share[int(bone)] += value
+        main = max(share, key=share.get)
+        return first, second, weight, used, share, main
+
+
 def main():
     root = sys.argv[1]
     objDir = os.path.join(root, 'isa_BP3D_4.0_obj_99')
@@ -318,20 +392,8 @@ def main():
     shift = numpy.array(transform['shift_m'])
 
     # точки костей в нулевой позе (для привязки)
-    bonePoints, boneLabels = [], []
+    skinner = Skinner(skeleton, binary)
     boneMeshes = []
-    for index, bone in enumerate(skeleton['bones']):
-        for part in bone['mesh']:
-            local = numpy.frombuffer(binary, '<i2', part['vertexCount'] * 3, part['vertexOffset']).reshape(-1, 3)
-            points = local * skeleton['meshUnit'] + numpy.array(bone['pivot'])
-            bonePoints.append(points)
-            boneLabels.append(numpy.full(len(points), index))
-    bonePoints = numpy.vstack(bonePoints)
-    boneLabels = numpy.concatenate(boneLabels)
-    tree = cKDTree(bonePoints)
-    boneTrees = [cKDTree(bonePoints[boneLabels == index]) for index in range(len(skeleton['bones']))]
-    indexOf = {bone['id']: index for index, bone in enumerate(skeleton['bones'])}
-    parentIndex = [indexOf.get(bone['parent']) for bone in skeleton['bones']]
     entries = json.load(open(os.path.join(REPO, 'data', 'bones.json')))['bones']
     for entry in entries:
         boneMeshes.extend(entry['meshes'])
@@ -369,56 +431,8 @@ def main():
         faces = numpy.vstack(faceList).astype(numpy.int64)
         if len(vertices) > 65535:
             raise ValueError(f'too many vertices: {english}')
-        # привязка к костям. Допустимы только кости, которых структура касается (не меньше 1 %
-        # вершин ближе 5 мм — места прикрепления): иначе бока туловища привязались бы к плечу,
-        # лежащему рядом в анатомической позе. Вершина — к двум ближайшим допустимым костям.
-        distances, indices = tree.query(vertices, k=48, distance_upper_bound=CONTACT)
-        touching = collections.Counter()
-        for rowLabels, rowDistances in zip(boneLabels[numpy.minimum(indices, len(boneLabels) - 1)], distances):
-            for bone in set(rowLabels[numpy.isfinite(rowDistances)].tolist()):
-                touching[bone] += 1
-        allowed = [bone for bone, count in touching.items() if count >= max(3, 0.01 * len(vertices))]
-        if not allowed:
-            _, nearest = tree.query(vertices, k=1)
-            allowed = [collections.Counter(boneLabels[nearest].tolist()).most_common(1)[0][0]]
-        # одно прикрепление (второе — через сухожилие или тракт, которых нет в базе: портняжная,
-        # напрягатель широкой фасции, малая приводящая): добавить кости, ближайшие хотя бы к 8 % вершин
-        if len(allowed) < 2:
-            _, nearest = tree.query(vertices, k=1)
-            for bone, count in collections.Counter(boneLabels[nearest].tolist()).items():
-                if count >= 0.08 * len(vertices) and bone not in allowed:
-                    allowed.append(bone)
-        # и кости на пути между местами прикрепления по дереву скелета: портняжная мышца (таз →
-        # большеберцовая) лежит над бедренной, её середина должна идти с бедром
-        allowed = with_paths(allowed, parentIndex)
-        boneDistance = numpy.stack([boneTrees[bone].query(vertices)[0] for bone in allowed], axis=1)
-        order = numpy.argsort(boneDistance, axis=1)
-        rows = numpy.arange(len(vertices))
-        first = numpy.array(allowed)[order[:, 0]]
-        firstDistance = boneDistance[rows, order[:, 0]]
-        if len(allowed) > 1:
-            second = numpy.array(allowed)[order[:, 1]]
-            secondDistance = boneDistance[rows, order[:, 1]]
-        else:
-            second = first.copy()
-            secondDistance = numpy.full(len(vertices), numpy.inf)
-        near = numpy.isfinite(secondDistance) & (secondDistance < firstDistance * 3 + 0.01)
-        weight = numpy.ones(len(vertices))
-        inverseFirst = 1 / numpy.maximum(firstDistance, 1e-4) ** 2
-        inverseSecond = 1 / numpy.maximum(secondDistance, 1e-4) ** 2
-        weight[near] = inverseFirst[near] / (inverseFirst[near] + inverseSecond[near])
-        second[~near] = first[~near]
-        # кости привязки структуры
-        used = sorted(set(first.tolist()) | set(second.tolist()))
-        if len(used) > 255:
-            raise ValueError(f'too many bones: {english}')
+        first, second, weight, used, share, main = skinner.skin(vertices)
         localIndex = {bone: position for position, bone in enumerate(used)}
-        share = collections.Counter()
-        for bone, value in zip(first, weight):
-            share[int(bone)] += value
-        for bone, value in zip(second, 1 - weight):
-            share[int(bone)] += value
-        main = max(share, key=share.get)
         center = vertices.mean(axis=0)
         local = numpy.round((vertices - center) / UNIT).astype(numpy.int64)
         if numpy.abs(local).max() > 32767:

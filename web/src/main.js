@@ -8,7 +8,7 @@ import { buildChain, solveIK } from './ik.js';
 import { Collisions } from './collision.js';
 import { exportBVH } from './bvh.js';
 import { POSES } from './poses.js';
-import { SoftTissues, SYSTEMS } from './soft.js';
+import { SoftTissues, SYSTEMS, SOURCES } from './soft.js';
 
 const REGIONS = [
   ['cranium', 'Cranium', 'череп'],
@@ -37,6 +37,7 @@ function decodeData() {
   return {
     data: embedded.skeleton, buffer: decodeBase64(embedded.mesh),
     soft: embedded.soft, softBuffer: embedded.softMesh ? decodeBase64(embedded.softMesh) : null,
+    za: embedded.za, zaBuffer: embedded.zaMesh ? decodeBase64(embedded.zaMesh) : null,
   };
 }
 
@@ -72,6 +73,7 @@ const app = {
   collisionsOn: false,
   colliding: new Set(),
   systems: { ossa: true, cartilago: false, ligamentum: false, musculus: false },
+  sources: { bp3d: true, za: true },
   regions: { cranium: true, 'columna vertebralis': true, thorax: true, 'membrum superius': true, 'membrum inferius': true },
   refreshers: [],
   dirty: true,
@@ -96,10 +98,11 @@ function allMeshes() {
 }
 
 function start() {
-  const { data, buffer, soft, softBuffer } = decodeData();
+  const { data, buffer, soft, softBuffer, za, zaBuffer } = decodeData();
   const skeleton = new Skeleton(data, buffer);
   app.skeleton = skeleton;
-  app.soft = new SoftTissues(skeleton, soft || { structures: [], unit: 1 }, softBuffer);
+  app.soft = new SoftTissues(skeleton, [{ layer: 'bp3d', data: soft, buffer: softBuffer }, { layer: 'za', data: za, buffer: zaBuffer }]);
+  app.hasZa = app.soft.structures.some((structure) => structure.layer === 'za');
   skeleton.root.userData = { copyright: 'Bone meshes: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Joints: skeleton26, CC0.' };
 
   const viewport = document.getElementById('viewport');
@@ -233,7 +236,7 @@ function updateVisibility() {
   }
   for (const structure of app.soft.structures) {
     app.soft.meshes.get(structure.uid).visible = app.systems[structure.system] && app.regions[structure.region] &&
-      app.explode === 0;
+      app.sources[structure.layer] && app.explode === 0;
   }
 }
 
@@ -411,10 +414,15 @@ function buildUI() {
         if (!regionItems.length) continue;
         const regionNode = el('details', query ? { open: '' } : {}, [el('summary', { text: `${regionLatin} · ${regionItems.length}` })]);
         for (const structure of regionItems) {
-          regionNode.append(el('div', {
+          const row = el('div', {
             class: `bone soft-${system}${structure.uid === app.selected ? ' active' : ''}`, 'data-id': structure.uid,
             text: boneName(structure), onclick: () => select(structure.uid, { focus: true }),
-          }));
+          });
+          if (structure.layer === 'za') {
+            row.title = SOURCES.za.credit;
+            row.append(el('span', { class: 'source-mark', text: ' Z' }));
+          }
+          regionNode.append(row);
         }
         systemNode.append(regionNode);
       }
@@ -431,6 +439,15 @@ function buildUI() {
     box.checked = app.systems[system];
     box.addEventListener('change', () => { app.systems[system] = box.checked; applyChange({ refresh: false }); });
     layers.append(el('label', {}, [box, ` ${latin}`, el('span', { class: 'muted', text: ` ${russian}` })]));
+  }
+  if (app.hasZa) {
+    layers.append(el('div', { class: 'note', text: 'Источник мягких тканей:' }));
+    for (const [source, info] of Object.entries(SOURCES)) {
+      const box = el('input', { type: 'checkbox', id: `src-${source}` });
+      box.checked = app.sources[source];
+      box.addEventListener('change', () => { app.sources[source] = box.checked; applyChange({ refresh: false }); });
+      layers.append(el('label', { title: info.credit }, [box, ` ${info.label}`, el('span', { class: 'muted', text: ` ${info.license}` })]));
+    }
   }
   layers.append(el('div', { class: 'note', text: 'Области:' }));
   for (const [region, latin] of REGIONS) {
@@ -566,7 +583,8 @@ function buildUI() {
     el('button', { text: 'Поза в BVH', onclick: () => download('skeleton26_pose.bvh', exportBVH(app.skeleton), 'text/plain') }),
   ]);
   right.append(el('h3', { text: 'Exportatio (вывод)' }), exports,
-    el('p', { class: 'muted small', text: 'Сетки костей: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. ' +
+    el('p', { class: 'muted small', text: 'Сетки костей и слой мягких тканей BodyParts3D: © The Database Center for Life Science, CC BY 4.0. ' +
+      (app.hasZa ? 'Слой мягких тканей Z-Anatomy (отмечен «Z»): Z-Anatomy, CC BY-SA 4.0; при распространении этих сеток — та же лицензия. ' : '') +
       'Суставы и программа: skeleton26, CC0. Three.js — MIT.' }));
   updateInfo();
 }
@@ -588,7 +606,8 @@ function updateInfo() {
     info.append(
       el('div', { class: 'bone-title', text: boneName(structure) }),
       el('div', { class: 'muted', text: app.language === 'latin' ? structure.english : structure.latin }),
-      el('div', { class: 'meta', text: `${systemLabel[1]} · ${structure.region} · ${structure.fma}` }),
+      el('div', { class: 'meta', text: `${systemLabel[1]} · ${structure.region}` + (structure.fma ? ` · ${structure.fma}` : '') }),
+      el('div', { class: 'meta', text: `Сетка: ${SOURCES[structure.layer].label}, ${SOURCES[structure.layer].license}` }),
     );
     const list = el('div', { class: 'small' }, ['Привязана к костям: ']);
     structure.attached.forEach((id, index) => { if (index) list.append(', '); list.append(softLink(id)); });
@@ -748,6 +767,14 @@ function applyQuery() {
   if (query.get('collide') === '1') { app.collisionsOn = true; document.getElementById('opt-collide').checked = true; }
   for (const system of (query.get('systems') || '').split(',').filter(Boolean)) {
     if (system in app.systems) { app.systems[system] = true; const box = document.getElementById(`sys-${system}`); if (box) box.checked = true; }
+  }
+  if (query.get('sources')) {		// только перечисленные источники мягких тканей: sources=za
+    const wanted = query.get('sources').split(',');
+    for (const source of Object.keys(app.sources)) {
+      app.sources[source] = wanted.includes(source);
+      const box = document.getElementById(`src-${source}`);
+      if (box) box.checked = app.sources[source];
+    }
   }
   if (query.get('english') === '1') { app.language = 'english'; document.getElementById('opt-english').checked = true; app.fillTree(); }
   const views = { front: [0, 0.95, 3.6], side: [3.6, 0.95, 0], back: [0, 0.95, -3.6], top: [0, 4.2, 0.01] };

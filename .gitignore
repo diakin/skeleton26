@@ -3,3 +3,4 @@ bp3d/
 __pycache__/
 web/node_modules/
 web/dist/bundle.js
+/z-anatomy/

@@ -8,8 +8,10 @@ The code of the project (tools/, web/ and every program in the repository) is de
 public domain under CC0 1.0 Universal. Alternatively, at your option, you may use it under the
 MIT License.
 
-Данные (data/) — CC0 1.0, см. data/LICENSE. Сетки костей (meshes/) — производные BodyParts3D,
-CC BY 4.0, см. meshes/LICENSE и ATTRIBUTION.md.
+Данные (data/) — CC0 1.0, см. data/LICENSE. Сетки костей и слой мягких тканей BodyParts3D
+(meshes/) — производные BodyParts3D, CC BY 4.0, см. meshes/LICENSE и ATTRIBUTION.md.
+Исключение: каталог meshes/z-anatomy/ — производные Z-Anatomy, CC BY-SA 4.0, см.
+meshes/z-anatomy/LICENSE и meshes/z-anatomy/README.md.
 
 ================================================================================
 CC0 1.0 Universal

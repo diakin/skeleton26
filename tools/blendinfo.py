@@ -21,6 +21,7 @@ class BlendFile:
         self.version = header[9:12].decode()
         self.blocks = []
         self.by_address = {}
+        self.all_by_address = {}
         self.read_blocks()
         self.read_sdna()
 
@@ -33,8 +34,10 @@ class BlendFile:
             code = code.rstrip(b'\0').decode('latin1')
             block = {'code': code, 'length': length, 'address': address,
                      'sdna': sdna_index, 'count': count, 'offset': pos + head_size}
+            block['index'] = len(self.blocks)
             self.blocks.append(block)
             self.by_address[address] = block
+            self.all_by_address.setdefault(address, []).append(block)
             pos += head_size + length
             if code == 'ENDB':
                 break
@@ -113,6 +116,13 @@ class BlendFile:
                 return type_name, name, offset, size
         return None
 
+    def block_after(self, address, owner):
+        """Блок данных с адресом address, записанный после блока owner (адреса в файле повторяются)."""
+        candidates = [block for block in self.all_by_address.get(address, []) if block['index'] > owner['index']]
+        if not candidates:
+            return self.by_address.get(address)
+        return min(candidates, key=lambda block: block['index'])
+
     def read_pointer(self, pos):
         fmt = self.endian + ('Q' if self.ptr_size == 8 else 'I')
         return struct.unpack_from(fmt, self.data, pos)[0]
@@ -140,8 +150,9 @@ def main():
         data_ptr = blend.read_pointer(block['offset'] + obj_data[2])
         verts = polys = 0
         mesh_name = ''
-        if type_code == 1 and data_ptr in blend.by_address:
-            mesh_block = blend.by_address[data_ptr]
+        mesh_blocks = [item for item in blend.all_by_address.get(data_ptr, []) if item['code'] == 'ME']
+        if type_code == 1 and mesh_blocks:
+            mesh_block = mesh_blocks[0]
             mesh_name = blend.read_name(mesh_block)[2:]
             (verts,) = struct.unpack_from(blend.endian + 'i', blend.data, mesh_block['offset'] + mesh_vert[2])
             (polys,) = struct.unpack_from(blend.endian + 'i', blend.data, mesh_block['offset'] + mesh_poly[2])
