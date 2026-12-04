@@ -77,7 +77,8 @@ const app = {
   sources: { bp3d: true, za: true },
   fast: false,
   showStats: false,
-  stats: { last: -1e9, frames: [], cpu: 0, calls: 0, triangles: 0 },
+  stats: { last: 0, lastNumber: -10, frames: [], cpu: 0, calls: 0, triangles: 0 },
+  frameNumber: 0,
   regions: { cranium: true, 'columna vertebralis': true, thorax: true, 'membrum superius': true, 'membrum inferius': true },
   refreshers: [],
   dirty: true,
@@ -200,6 +201,7 @@ function resize() {
 
 function animate() {
   requestAnimationFrame(animate);
+  app.frameNumber += 1;
   app.orbit.update();
   if (app.pendingHover) {		// наведение мыши — не чаще одного раза за кадр
     const event = app.pendingHover;
@@ -212,11 +214,13 @@ function animate() {
     app.dirty = false;
     if (app.showStats) {
       // при непрерывном вращении промежуток между кадрами — настоящее время кадра
+      // кадр считается, если и предыдущий кадр рисовался (вращение без пауз), какой бы долгий он ни был
       const stats = app.stats;
-      if (begin - stats.last < 100) stats.frames.push(begin - stats.last);
+      if (app.frameNumber - stats.lastNumber === 1) stats.frames.push(begin - stats.last);
       if (stats.frames.length > 30) stats.frames.shift();
       stats.cpu = performance.now() - begin;
       stats.last = begin;
+      stats.lastNumber = app.frameNumber;
       stats.calls = app.renderer.info.render.calls;
       stats.triangles = app.renderer.info.render.triangles;
       showStats();
@@ -233,7 +237,20 @@ function showStats() {
   const frame = stats.frames.length ? stats.frames.reduce((sum, value) => sum + value, 0) / stats.frames.length : 0;
   line.textContent = `кадр ${frame ? frame.toFixed(1) : '—'} мс${frame ? ` (${(1000 / frame).toFixed(0)} к/с)` : ''} при вращении · ` +
     `подготовка ${stats.cpu.toFixed(1)} мс · вызовов ${stats.calls} · треугольников ${(stats.triangles / 1000).toFixed(0)} тыс. · ` +
-    `пикселей ×${app.renderer.getPixelRatio().toFixed(2)}`;
+    `пикселей ×${app.renderer.getPixelRatio().toFixed(2)} · ${gpuName()}`;
+}
+
+// чем рисует браузер: видеокарта (ANGLE …) или программная отрисовка (SwiftShader)
+function gpuName() {
+  if (app.gpu === undefined) {
+    app.gpu = 'видеокарта не названа';
+    try {
+      const gl = app.renderer.getContext();
+      const extension = gl.getExtension('WEBGL_debug_renderer_info');
+      if (extension) app.gpu = gl.getParameter(extension.UNMASKED_RENDERER_WEBGL);
+    } catch (error) { /* браузер не сообщает */ }
+  }
+  return app.gpu;
 }
 
 // ---------------------------------------------------------------------------- поза и вид
