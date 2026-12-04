@@ -55,6 +55,10 @@ SYNONYMS = [(r'\bcolli\b', 'cervicis'), (r'\bhead\b', 'part'), (r'\bscapular spi
 # группы, которые в BodyParts3D есть отдельными мышцами (вращатели, червеобразные и подошвенные
 # межкостные стопы), — дубли
 DUPLICATE_GROUPS = {'Rotatores', 'Lumbrical muscles of foot', 'Plantar interossei muscles'}
+# не дубли, хотя по геометрии похожи: мышца века прилегает к мышце, поднимающей верхнее веко,
+# и к глазодвигательным мышцам BodyParts3D; шилонижнечелюстная связка (к углу нижней челюсти)
+# начинается рядом с шилоподъязычной (к малому рогу подъязычной кости)
+NOT_DUPLICATE = {'Palpebral part of orbicularis oculi', 'Stylomandibular ligament'}
 # исправления латыни TA2.csv Z-Anatomy (опечатки в капсулах и менисково-большеберцовых связках)
 LATIN_FIX = {
     'Articular capsule of acromioclavicular joint': 'Capsula articularis articulationis acromioclavicularis',
@@ -201,11 +205,14 @@ def main():
         labels = existing_labels[index]
         same = numpy.array([existing_systems[label] == system for label in labels])
         counts = collections.Counter(labels[(distance < NEAR) & same].tolist())
-        # часть мышцы (головка, брюшко) целиком внутри одной имеющейся структуры
-        inside = collections.Counter(labels[(distance < INSIDE) & same].tolist())
-        for label, count in inside.items():
-            if count >= 0.8 * len(vertices):
-                return [soft['structures'][label]['english']]
+        # часть мышцы (головка, брюшко, сухожилие) или хряща целиком внутри одной имеющейся структуры.
+        # Не для связок: короткая связка лежит вплотную к соседней (подошвенная пяточно-кубовидная
+        # под длинной подошвенной, шилонижнечелюстная у шилоподъязычной), но это другая структура
+        if system != 'ligamentum':
+            inside = collections.Counter(labels[(distance < INSIDE) & same].tolist())
+            for label, count in inside.items():
+                if count >= 0.8 * len(vertices):
+                    return [soft['structures'][label]['english']]
         # та же структура или группа: 60 % вершин у структур, которые сами на 40 % лежат у неё,
         # и площади сравнимы (вращатели под многораздельной мышцей — не дубль)
         own_tree = cKDTree(vertices)
@@ -246,16 +253,25 @@ def main():
                 skipped['уже есть в слое BodyParts3D (название)'].append(name)
                 continue
             vertices = warp(vertices)
-            same = duplicate_of(vertices, triangles, system)
-            if same:
-                skipped['уже есть в слое BodyParts3D (геометрия)'].append(f"{name} = {'; '.join(same)}")
-                continue
+            same = [] if base in NOT_DUPLICATE else duplicate_of(vertices, triangles, system)
             latin = latin_name(base, side, ta2, system)
-            if latin is None:
+            if latin is None and not same:
                 skipped['нет латинского названия в TA2'].append(name)
                 continue
             candidates.append({'name': name, 'base': base, 'side': side, 'system': system, 'latin': latin,
-                               'vertices': vertices, 'triangles': triangles})
+                               'vertices': vertices, 'triangles': triangles, 'same': same})
+    # дубль по геометрии — решение общее для левой и правой: правая и левая сетки BodyParts3D
+    # различаются, и порог срабатывает то с одной стороны, то с обеих
+    duplicate_bases = {item['base'] for item in candidates if item['same']}
+    kept = []
+    for item in candidates:
+        if item['base'] not in duplicate_bases:
+            kept.append(item)
+        elif item['same']:
+            skipped['уже есть в слое BodyParts3D (геометрия)'].append(f"{item['name']} = {'; '.join(item['same'])}")
+        else:
+            skipped['уже есть в слое BodyParts3D (геометрия)'].append(f"{item['name']} = как сетка другой стороны")
+    candidates = kept
     total = sum(len(item['triangles']) for item in candidates)
     keep = min(1.0, TRIANGLE_BUDGET / max(total, 1))
     print(f'candidates {len(candidates)}, triangles {total}, keep {keep:.3f}')

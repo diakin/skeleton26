@@ -22,7 +22,7 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
   [docs/VIEWER.md](docs/VIEWER.md).
 - Этап 8 (хрящи, связки, мышцы) — сделан: 383 мышцы и их части, 49 хрящей и дисков, 20 связок
   из BodyParts3D, идут за позой, [docs/STAGE8.md](docs/STAGE8.md).
-- Этап 9 (ветка `z-anatomy`): недостающие мышцы, связки и хрящи из Z-Anatomy — 481 структура
+- Этап 9 (ветка `z-anatomy`): недостающие мышцы, связки и хрящи из Z-Anatomy — 477 структур
   (мышцы живота и спины, жевательные, мимические, капсулы и связки суставов, мениски), отдельным
   слоем под CC BY-SA 4.0, [docs/STAGE9.md](docs/STAGE9.md); выбор источника — [docs/SOURCES.md](docs/SOURCES.md).
 
