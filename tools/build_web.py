@@ -6,7 +6,8 @@ skeleton26, этап 4: сборка страницы просмотра в од
     python3 tools/build_web.py
 
 Собирает web/src/main.js с Three.js (esbuild из web/node_modules, `npm install` в web/) в
-один скрипт и кладёт его вместе с data/skeleton.json и meshes/skeleton.bin (base64) в
+один скрипт и кладёт его вместе с data/skeleton.json, meshes/skeleton.bin, data/soft.json и
+meshes/soft.bin (base64) в
 web/dist/skeleton26.html. Файл открывается двойным щелчком, без сервера и без интернета.
 """
 import base64
@@ -28,9 +29,15 @@ def main():
                     '--target=chrome109', '--legal-comments=none', f'--outfile={bundle}'], check=True)
     skeleton = json.load(open(os.path.join(REPO, 'data', 'skeleton.json')))
     mesh = open(os.path.join(REPO, skeleton['meshFile']), 'rb').read()
-    data = 'window.SKELETON26_DATA=' + json.dumps(
-        {'skeleton': skeleton, 'mesh': base64.b64encode(mesh).decode('ascii')},
-        ensure_ascii=False, separators=(',', ':')) + ';'
+    payload = {'skeleton': skeleton, 'mesh': base64.b64encode(mesh).decode('ascii')}
+    softPath = os.path.join(REPO, 'data', 'soft.json')
+    if os.path.exists(softPath):		# этап 8: хрящи, связки, мышцы
+        soft = json.load(open(softPath))
+        for structure in soft['structures']:
+            structure.pop('source', None)
+        payload['soft'] = soft
+        payload['softMesh'] = base64.b64encode(open(os.path.join(REPO, soft['meshFile']), 'rb').read()).decode('ascii')
+    data = 'window.SKELETON26_DATA=' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';'
     template = open(os.path.join(WEB, 'index.html'), encoding='utf-8').read()
     script = open(bundle, encoding='utf-8').read()
     if '</script' in script or '</script' in data:

@@ -886,6 +886,8 @@ def main():
         'source': 'BodyParts3D 4.0 (CC BY 4.0) — сетки; суставы — skeleton26 (CC0)',
         'axes': 'X — влево от человека, Y — вверх, Z — вперёд; метры; пол Y = 0',
         'meshUnit': MESH_UNIT,
+        # из BodyParts3D: X = (x − shift_x) / 1000, Y = (z − zMin) / 1000, Z = (−y) / 1000 − shift_z
+        'transform': {'zMin_mm': round(float(zMin), 4), 'shift_m': [round(float(value), 6) for value in shift]},
         'meshFile': 'meshes/skeleton.bin',
         'height': round(float(max(bone.vertices()[:, 1].max() for bone in bones)), 4),
         'bones': records,

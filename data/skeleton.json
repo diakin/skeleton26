@@ -936,6 +936,14 @@
  "source": "BodyParts3D 4.0 (CC BY 4.0) — сетки; суставы — skeleton26 (CC0)",
  "axes": "X — влево от человека, Y — вверх, Z — вперёд; метры; пол Y = 0",
  "meshUnit": 2.5e-05,
+ "transform": {
+  "zMin_mm": -70.4799,
+  "shift_m": [
+   0.000102,
+   0.0,
+   0.07893
+  ]
+ },
  "meshFile": "meshes/skeleton.bin",
  "height": 1.7067,
  "bones": [
