@@ -27,7 +27,7 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 - Минимальная кинематическая схема человекообразного двуногого робота по данным скелета —
   18 степеней свободы, размеры и пределы из skeleton26, URDF: [docs/ROBOT_MINIMAL.md](docs/ROBOT_MINIMAL.md).
 - Динамика этой схемы: человеческие массы и инерция звеньев, требования к приводам для бега 100 м
-  за 12 с, прыжков и лестницы, силы мышц ноги на местах крепления: [docs/ROBOT_DYNAMICS.md](docs/ROBOT_DYNAMICS.md).
+  за 12 с, прыжков и лестницы, силы мышц ноги, плеча и локтя на местах крепления (у руки — с огибанием головки плечевой кости и блока локтя): [docs/ROBOT_DYNAMICS.md](docs/ROBOT_DYNAMICS.md).
 
 ![мышцы](docs/viewer_muscles.png)
 

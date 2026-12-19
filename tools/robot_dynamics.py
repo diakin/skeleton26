@@ -11,7 +11,8 @@
    - подъём по лестнице — измерения Wang et al. 2003;
    - мах руками при беге и груз в руке — расчёт по звеньям схемы (допущения названы в коде).
 2. Мышцы: для каждого требования — мышцы, которые дают момент нужного знака, их плечи относительно
-   оси сустава схемы по местам крепления в слое BodyParts3D (data/soft.json, левая сторона) и силы
+   оси сустава схемы по местам крепления в слое BodyParts3D (data/soft.json, левая сторона; у руки —
+   по изменению длины пути с огибанием головки плечевой кости и блока локтя) и силы
    при одинаковой доле от максимальной изометрической силы (модели OpenSim: Rajagopal 2016 — нога,
    Seth 2019 — плечо, arm26 / Holzbaur 2005 — мышцы, проходящие через локоть).
 
@@ -174,21 +175,19 @@ AXES = {
 }
 DIRECTION_SIGN = {'extension': -1, 'flexion': 1, 'abduction': 1, 'internal': 1, 'plantarflexion': -1,
                   'dorsiflexion': 1, 'inversion': 1}
-# поза, при которой берутся плечи мышц (угол степени свободы, градусы; допущение — типичная поза пика)
+# поза, при которой берутся плечи мышц (угол степени свободы, градусы; допущение — типичная поза пика;
+# у руки — поза задачи: груз на руке, вытянутой вперёд или в сторону, — 90°, конец маха вперёд — 60°)
 POSTURE = {
     ('hip_pitch', 'extension'): 30, ('hip_pitch', 'flexion'): -10, ('knee_pitch', 'extension'): 40,
     ('knee_pitch', 'flexion'): 30, ('ankle_pitch', 'plantarflexion'): 15, ('hip_roll', 'abduction'): 0,
-    ('hip_yaw', 'internal'): 0, ('ankle_roll', 'inversion'): 0, ('shoulder_pitch', 'flexion'): 0,
-    ('shoulder_pitch', 'extension'): 0, ('shoulder_roll', 'abduction'): 0, ('elbow_pitch', 'flexion'): 90,
+    ('hip_yaw', 'internal'): 0, ('ankle_roll', 'inversion'): 0, ('shoulder_pitch', 'flexion'): 90,
+    ('shoulder_pitch', 'extension'): 60, ('shoulder_roll', 'abduction'): 90, ('elbow_pitch', 'flexion'): 90,
     ('elbow_pitch', 'extension'): 90,
 }
-# Где прямые отрезки между местами крепления не годятся, силы мышц не считаются — только момент:
-# - веерные мышцы (средняя и малая ягодичные) одной линией не описать: передние пучки поворачивают
-#   бедро внутрь, задние — наружу; инверсию у робота даёт ось вдоль стопы, а не косая ось подтаранного;
-# - мышцы плеча и локтя огибают головку плечевой кости и локтевой отросток: без поверхностей огибания
-#   плечи выходят в несколько миллиметров и даже с неверным знаком (проверено: короткая головка
-#   двуглавой при локте 90° выходит разгибателем, трёхглавая — с плечом меньше 3 мм)
-SINGLE_LINE_UNRELIABLE = {'hip_yaw', 'ankle_roll', 'shoulder_pitch', 'shoulder_roll', 'elbow_pitch'}
+# Где силы мышц не считаются — только момент: веерные мышцы (средняя и малая ягодичные) одной линией
+# не описать — передние пучки поворачивают бедро внутрь, задние — наружу; инверсию у робота даёт ось
+# вдоль стопы, а не косая ось подтаранного сустава
+SINGLE_LINE_UNRELIABLE = {'hip_yaw', 'ankle_roll'}
 PATELLA_SHARE = 0.7		# надколенник поворачивается на 0,7 угла сгибания колена (skeleton26, этап 3)
 
 
@@ -442,30 +441,122 @@ PATHS = {
     'left_flexor_hallucis_longus': (['left_fibula'], ['medial_malleolus'], ['left_first_metatarsal_bone']),
     'left_fibularis_longus': (['left_fibula'], ['lateral_malleolus'], ['left_cuboid_bone']),
     'left_fibularis_brevis': (['left_fibula'], ['lateral_malleolus'], ['left_fifth_metatarsal_bone']),
-    'clavicular_part_of_left_deltoid': (['left_clavicle'], [], ['left_humerus']),
-    'acromial_part_of_left_deltoid': (['left_scapula'], [], ['left_humerus']),
-    'spinal_part_of_left_deltoid': (['left_scapula'], [], ['left_humerus']),
-    'clavicular_part_of_left_pectoralis_major': (['left_clavicle'], [], ['left_humerus']),
-    'sternocostal_part_of_left_pectoralis_major': (['manubrium', 'body_of_sternum'], [], ['left_humerus']),
-    'abdominal_part_of_left_pectoralis_major': (['body_of_sternum', 'left_fifth_rib', 'left_sixth_rib'], [], ['left_humerus']),
-    'left_teres_major': (['left_scapula'], [], ['left_humerus']),
-    'left_coracobrachialis': (['left_scapula'], [], ['left_humerus']),
-    'left_supraspinatus': (['left_scapula'], [], ['left_humerus']),
-    'left_infraspinatus_muscle': (['left_scapula'], [], ['left_humerus']),
-    'left_subscapularis': (['left_scapula'], [], ['left_humerus']),
-    'left_teres_minor': (['left_scapula'], [], ['left_humerus']),
-    'long_head_of_left_biceps_brachii': (['left_scapula'], [], ['left_radius']),
-    'short_head_of_left_biceps_brachii': (['left_scapula'], [], ['left_radius']),
-    'left_brachialis': (['left_humerus'], [], ['left_ulna']),
-    'long_head_of_left_triceps_brachii': (['left_scapula'], [], ['olecranon']),
-    'lateral_head_of_left_triceps_brachii': (['left_humerus'], [], ['olecranon']),
-    'medial_head_of_left_triceps_brachii': (['left_humerus'], [], ['olecranon']),
+    'clavicular_part_of_left_deltoid': (['left_clavicle'], [], ['left_humerus:shaft']),
+    'acromial_part_of_left_deltoid': (['left_scapula'], [], ['left_humerus:shaft']),
+    'spinal_part_of_left_deltoid': (['left_scapula'], [], ['left_humerus:shaft']),
+    'clavicular_part_of_left_pectoralis_major': (['left_clavicle'], [], ['left_humerus:shaft']),
+    'sternocostal_part_of_left_pectoralis_major': (['manubrium', 'body_of_sternum'], [], ['left_humerus:shaft']),
+    'abdominal_part_of_left_pectoralis_major': (['body_of_sternum', 'left_fifth_rib', 'left_sixth_rib'], [], ['left_humerus:shaft']),
+    'left_teres_major': (['left_scapula'], [], ['left_humerus:shaft']),
+    'left_coracobrachialis': (['coracoid'], [], ['left_humerus:shaft']),
+    'left_supraspinatus': (['left_scapula'], [], ['left_humerus:tubercles']),
+    'left_infraspinatus_muscle': (['left_scapula'], [], ['left_humerus:tubercles']),
+    'left_subscapularis': (['left_scapula'], [], ['left_humerus:tubercles']),
+    'left_teres_minor': (['left_scapula'], [], ['left_humerus:tubercles']),
+    'long_head_of_left_biceps_brachii': (['left_scapula'], [], ['radial_tuberosity']),
+    'short_head_of_left_biceps_brachii': (['coracoid'], [], ['radial_tuberosity']),
+    'left_brachialis': (['left_humerus'], [], ['left_ulna:proximal']),
+    'long_head_of_left_triceps_brachii': (['left_scapula'], [], ['left_ulna:proximal']),
+    'lateral_head_of_left_triceps_brachii': (['left_humerus'], [], ['left_ulna:proximal']),
+    'medial_head_of_left_triceps_brachii': (['left_humerus'], [], ['left_ulna:proximal']),
 }
 # к какому звену относится ориентир
-LANDMARK_BONE = {'iliopubic': 'left_hip_bone', 'aiis': 'left_hip_bone', 'asis': 'left_hip_bone', 'olecranon': 'left_ulna',
+LANDMARK_BONE = {'iliopubic': 'left_hip_bone', 'aiis': 'left_hip_bone', 'asis': 'left_hip_bone', 'coracoid': 'left_scapula',
+                 'radial_tuberosity': 'left_radius',
                  'patella_apex': 'left_patella', 'tibial_tuberosity': 'left_tibia',
                  'calcaneal_tuber': 'left_calcaneus', 'belly_low': 'left_tibia', 'anterior_ankle': 'left_tibia',
                  'medial_malleolus': 'left_tibia', 'lateral_malleolus': 'left_fibula'}
+# огибание у руки: сфера головки плечевой кости и цилиндр по оси локтя (обе — на плечевой кости),
+# как поверхности огибания в моделях OpenSim; какие мышцы их огибают — как в arm26 (Holzbaur 2005)
+# сторона огибания цилиндра у локтя — направление в осях плечевой кости (левая: X наружу, Y вверх,
+# Z вперёд), как квадрант в OpenSim: трёхглавая — сзади, плечевая — спереди. Головку плечевой кости
+# мышцы огибают кратчайшим путём, если отрезок её задевает (направление для неё не используется)
+WRAPS = {
+    'clavicular_part_of_left_deltoid': [('humeral_head', (1, 0, 1))],
+    'acromial_part_of_left_deltoid': [('humeral_head', (1, 0, 0))],
+    'spinal_part_of_left_deltoid': [('humeral_head', (1, 0, -1))],
+    'left_supraspinatus': [('humeral_head', (0, 1, 0))],
+    'left_infraspinatus_muscle': [('humeral_head', (0, 0, -1))],
+    'left_teres_minor': [('humeral_head', (0, 0, -1))],
+    'left_subscapularis': [('humeral_head', (0, 0, 1))],
+    'long_head_of_left_biceps_brachii': [('humeral_head', (0, 0, 1))],
+    'long_head_of_left_triceps_brachii': [('elbow', (0, 0, -1))],
+    'lateral_head_of_left_triceps_brachii': [('elbow', (0, 0, -1))],
+    'medial_head_of_left_triceps_brachii': [('elbow', (0, 0, -1))],
+    'left_brachialis': [('elbow', (0, 0, 1))],
+}
+ARM_DOFS = {'shoulder_pitch', 'shoulder_roll', 'elbow_pitch'}
+
+
+def circle_wrap(first, second, radius, side=None, force=True):
+    """Путь между точками first и second (на плоскости, центр окружности — начало координат) в обход
+    окружности radius: касательные и дуга. side — направление (на плоскости), с которой стороны
+    огибать, как квадрант в OpenSim: если отрезок проходит по этой стороне, не задевая окружность,
+    путь прямой; если задевает окружность или проходит по другой стороне — огибание с этой стороны.
+    Без side — кратчайший обход, только если отрезок задевает окружность. force=False — огибание только
+    если отрезок задевает окружность (side выбирает, с какой стороны). None — путь прямой."""
+    first_distance, second_distance = numpy.linalg.norm(first), numpy.linalg.norm(second)
+    if first_distance <= radius or second_distance <= radius:
+        return None
+    straight = second - first
+    along = numpy.clip(-(first @ straight) / (straight @ straight), 0.0, 1.0)
+    closest = first + along * straight
+    touches = numpy.linalg.norm(closest) < radius
+    if side is None or not force:
+        if not touches:
+            return None
+    elif not touches and closest @ side >= 0:
+        return None
+    first_angle = math.atan2(first[1], first[0])
+    second_angle = math.atan2(second[1], second[0])
+    first_half = math.acos(radius / first_distance)
+    second_half = math.acos(radius / second_distance)
+    tangents = math.sqrt(first_distance ** 2 - radius ** 2) + math.sqrt(second_distance ** 2 - radius ** 2)
+    candidates = []
+    # против часовой стрелки и по часовой: точки касания и середина дуги
+    arc = (second_angle - second_half - (first_angle + first_half)) % (2 * math.pi)
+    candidates.append((tangents + radius * arc, first_angle + first_half + arc / 2))
+    arc = (first_angle - first_half - (second_angle + second_half)) % (2 * math.pi)
+    candidates.append((tangents + radius * arc, first_angle - first_half - arc / 2))
+    if side is None:
+        return min(candidates)[0]
+    for length, middle in candidates:
+        if math.cos(middle) * side[0] + math.sin(middle) * side[1] > 0:
+            return length
+    return min(candidates)[0]
+
+
+def sphere_length(start, end, center, radius, side=None):
+    """Длина пути от start до end в обход сферы (путь лежит в плоскости через центр и обе точки); огибание —
+    только если отрезок задевает сферу, side выбирает сторону."""
+    first, second = start - center, end - center
+    base = first / numpy.linalg.norm(first)
+    rest = second - base * (second @ base)
+    if numpy.linalg.norm(rest) < 1e-12:
+        return float(numpy.linalg.norm(end - start))
+    other = rest / numpy.linalg.norm(rest)
+    planar_side = None if side is None else numpy.array([side @ base, side @ other])
+    if planar_side is not None and numpy.linalg.norm(planar_side) < 1e-6:
+        planar_side = None
+    wrapped = circle_wrap(numpy.array([first @ base, first @ other]), numpy.array([second @ base, second @ other]),
+                          radius, planar_side, force=False)
+    return float(numpy.linalg.norm(end - start)) if wrapped is None else wrapped
+
+
+def cylinder_length(start, end, center, axis, radius, side=None):
+    """Длина пути в обход бесконечного цилиндра: на развёртке — прямая (касательные и винтовая дуга)."""
+    axis = numpy.array(axis, dtype=float) / numpy.linalg.norm(axis)
+    helper = numpy.array([1.0, 0.0, 0.0]) if abs(axis[0]) < 0.9 else numpy.array([0.0, 1.0, 0.0])
+    base = numpy.cross(axis, helper)
+    base /= numpy.linalg.norm(base)
+    other = numpy.cross(axis, base)
+    first, second = start - center, end - center
+    planar_side = None if side is None else numpy.array([side @ base, side @ other])
+    planar = circle_wrap(numpy.array([first @ base, first @ other]), numpy.array([second @ base, second @ other]),
+                         radius, planar_side)
+    if planar is None:
+        return float(numpy.linalg.norm(end - start))
+    return math.sqrt(planar ** 2 + float((second - first) @ axis) ** 2)
 
 
 class MuscleGeometry:
@@ -495,6 +586,27 @@ class MuscleGeometry:
         }
         self.trees = {}
         self.landmarks = self.find_landmarks()
+        self.wraps = self.find_wraps()
+
+    def find_wraps(self):
+        """Сфера головки плечевой кости: центр — центр плечевого сустава, радиус — 90-й процентиль
+        расстояния вершин плечевой кости в 4 см от центра (головка и бугорки). Цилиндр у локтя: ось —
+        ось локтя схемы через центр сустава, радиус — медиана расстояния до оси вершин плечевой
+        кости в полосе ±15 мм вдоль оси — радиус блока и головочки (медиана)."""
+        humerus = self.bone_points('left_humerus')
+        shoulder = self.pivot['left_humerus']
+        distance = numpy.linalg.norm(humerus - shoulder, axis=1)
+        head_radius = float(numpy.percentile(distance[distance < 0.04], 90))
+        elbow = self.pivot['left_ulna']
+        axis = numpy.array(AXES['elbow_pitch'][1], dtype=float)
+        vectors = humerus - elbow
+        along = vectors @ axis
+        radial = numpy.linalg.norm(vectors - numpy.outer(along, axis), axis=1)
+        band = (numpy.abs(along) < 0.015) & (radial < 0.03)
+        elbow_radius = float(numpy.median(radial[band]))
+        return {'humeral_head': {'kind': 'sphere', 'center': shoulder, 'radius': head_radius, 'bone': 'left_humerus'},
+                'elbow': {'kind': 'cylinder', 'center': elbow, 'axis': axis, 'radius': elbow_radius,
+                          'bone': 'left_humerus'}}
 
     def tree(self, bone_id):
         if bone_id not in self.trees:
@@ -523,8 +635,16 @@ class MuscleGeometry:
         upper = above[(above[:, 1] > hip[1] + 0.08) & (above[:, 1] < hip[1] + 0.14)]
         aiis = lower[numpy.argmax(lower[:, 2])]
         asis = upper[numpy.argmax(upper[:, 2])]
-        ulna = self.bone_points('left_ulna')
-        olecranon = ulna[numpy.argmax(ulna[:, 1])]
+        # клювовидный отросток: самая передняя точка лопатки в 6 см от центра головки плечевой кости
+        shoulder = self.pivot['left_humerus']
+        scapula = self.bone_points('left_scapula')
+        near = scapula[numpy.linalg.norm(scapula - shoulder, axis=1) < 0.06]
+        coracoid = near[numpy.argmax(near[:, 2])]
+        # бугристость лучевой кости: самая передняя точка лучевой кости в 2–5 см ниже центра локтя
+        elbow = self.pivot['left_ulna']
+        radius = self.bone_points('left_radius')
+        neck = radius[(radius[:, 1] < elbow[1] - 0.02) & (radius[:, 1] > elbow[1] - 0.05)]
+        radial_tuberosity = neck[numpy.argmax(neck[:, 2])]
         # передняя поверхность голеностопа (под удерживателем разгибателей): 2–5 см над центром сустава
         front = tibia[(tibia[:, 1] > ankle[1] + 0.02) & (tibia[:, 1] < ankle[1] + 0.05)]
         anterior = front[numpy.argmax(front[:, 2])] + [0.0, 0.0, 0.005]
@@ -536,7 +656,8 @@ class MuscleGeometry:
         fibula = self.bone_points('left_fibula')
         near = fibula[numpy.linalg.norm(fibula - ankle, axis=1) < 0.06]
         lateral = near[numpy.argmin((near - ankle) @ axis)] + [0.0, 0.0, -0.01]
-        return {'iliopubic': iliopubic, 'aiis': aiis, 'asis': asis, 'olecranon': olecranon,
+        return {'iliopubic': iliopubic, 'aiis': aiis, 'asis': asis, 'coracoid': coracoid,
+                'radial_tuberosity': radial_tuberosity,
                 'tibial_tuberosity': tuberosity, 'patella_apex': apex,
                 'calcaneal_tuber': tuber, 'anterior_ankle': anterior, 'medial_malleolus': medial,
                 'lateral_malleolus': lateral}
@@ -546,6 +667,17 @@ class MuscleGeometry:
         не дальше 6 мм сверх ближайшей)."""
         distance = numpy.min([self.tree(bone).query(points)[0] for bone in bone_ids], axis=0)
         return points[distance <= max(self.NEAR, distance.min() + 0.006)].mean(axis=0)
+
+    def restrict(self, points, bone, part):
+        """Часть сетки мышцы у нужного участка кости: тело плечевой кости — ниже 4 см от центра головки;
+        бугорки — в 4 см от него; лучевая и локтевая — в 6 см от центра локтя."""
+        if part == 'shaft':
+            return points[points[:, 1] < self.pivot['left_humerus'][1] - 0.04]
+        if part == 'tubercles':
+            return points[numpy.linalg.norm(points - self.pivot['left_humerus'], axis=1) < 0.04]
+        if part == 'proximal':
+            return points[numpy.linalg.norm(points - self.pivot['left_ulna'], axis=1) < 0.06]
+        return points
 
     def path(self, muscle):
         """Точки пути от начала к прикреплению: [(точка, кость), ...]."""
@@ -561,6 +693,12 @@ class MuscleGeometry:
             else:
                 result.append((self.landmarks[via], LANDMARK_BONE[via]))
         target = insertion[0]
+        if ':' in target:
+            bone, part = target.split(':')
+            near_points = self.restrict(points, bone, part)
+            if bone != 'left_femur':
+                result.append((self.area(near_points, [bone]), bone))
+                return result
         if target in self.landmarks:
             result.append((self.landmarks[target], LANDMARK_BONE[target]))
         elif target == 'left_femur:below_trochanter':
@@ -571,12 +709,45 @@ class MuscleGeometry:
             result.append((self.area(points, insertion), insertion[0]))
         return result
 
+    def length(self, muscle, dof, angle):
+        """Длина пути мышцы при повороте сустава dof на angle градусов (с огибанием)."""
+        joint, axis = AXES[dof]
+        center = self.pivot[JOINTS[joint]['center']]
+        distal = self.distal[joint]
+        points = [rotate(point[None], center, axis, angle)[0] if bone in distal else point
+                  for point, bone in self.path(muscle)]
+        total = 0.0
+        for start, end in zip(points, points[1:]):
+            best = float(numpy.linalg.norm(end - start))
+            for name, side in WRAPS.get(muscle, []):
+                wrap = self.wraps[name]
+                moves = wrap['bone'] in distal
+                side = numpy.array(side, dtype=float) / numpy.linalg.norm(side)
+
+                def carried(vector):
+                    return rotate(vector[None], numpy.zeros(3), axis, angle)[0] if moves else vector
+                wrap_center = rotate(wrap['center'][None], center, axis, angle)[0] if moves else wrap['center']
+                if wrap['kind'] == 'sphere':
+                    # головка: кратчайший обход, если отрезок её задевает (выбор стороны по середине дуги
+                    # уводил путь в длинный обход — проверено на передней части дельтовидной)
+                    best = max(best, sphere_length(start, end, wrap_center, wrap['radius']))
+                else:
+                    best = max(best, cylinder_length(start, end, wrap_center, carried(wrap['axis']), wrap['radius'],
+                                                     carried(side)))
+            total += best
+        return total
+
     def moment_arm(self, muscle, dof, angle):
         """Плечо мышцы, м, со знаком (+ — тянет в положительном направлении степени свободы) и отрезок
-        пути через сустав; None, если мышца через этот сустав не проходит."""
+        пути через сустав; None, если мышца через этот сустав не проходит. У руки — по изменению длины
+        пути с огибанием: плечо = −dL/dθ."""
         joint, axis = AXES[dof]
         if muscle not in JOINTS[joint]['muscles']:
             return None, None
+        if dof in ARM_DOFS:
+            step = 0.5
+            change = (self.length(muscle, dof, angle + step) - self.length(muscle, dof, angle - step)) / math.radians(2 * step)
+            return (-change if abs(change) > 1e-6 else None), ('длина пути' + (' с огибанием' if muscle in WRAPS else ''))
         center = self.pivot[JOINTS[joint]['center']]
         distal = self.distal[joint]
         points = []

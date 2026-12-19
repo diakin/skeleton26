@@ -479,7 +479,38 @@
    "task": "мах руками при беге",
    "source": "расчёт",
    "speedRadS": null,
-   "powerW": null
+   "powerW": null,
+   "muscles": {
+    "postureDeg": 90,
+    "capacityNm": 26.227347394406195,
+    "activation": 0.37441962361963793,
+    "muscles": [
+     {
+      "muscle": "long_head_of_left_triceps_brachii",
+      "momentArmM": 0.012610377973296926,
+      "maxForceN": 798.5,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 298.9740694602809
+     },
+     {
+      "muscle": "lateral_head_of_left_triceps_brachii",
+      "momentArmM": 0.012924869329362666,
+      "maxForceN": 624.3,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 233.75017102573995
+     },
+     {
+      "muscle": "medial_head_of_left_triceps_brachii",
+      "momentArmM": 0.012956855134402508,
+      "maxForceN": 624.3,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 233.75017102573995
+     }
+    ]
+   }
   },
   {
    "dof": "elbow_pitch",
@@ -488,7 +519,38 @@
    "task": "10 кг в кисти, локоть 90°",
    "source": "расчёт",
    "speedRadS": null,
-   "powerW": null
+   "powerW": null,
+   "muscles": {
+    "postureDeg": 90,
+    "capacityNm": 84.21848954690597,
+    "activation": 0.4267758887841566,
+    "muscles": [
+     {
+      "muscle": "left_brachialis",
+      "momentArmM": 0.0339398365612828,
+      "maxForceN": 987.3,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 421.3558349965978
+     },
+     {
+      "muscle": "long_head_of_left_biceps_brachii",
+      "momentArmM": 0.04845574024515368,
+      "maxForceN": 624.3,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 266.43618736794895
+     },
+     {
+      "muscle": "short_head_of_left_biceps_brachii",
+      "momentArmM": 0.04696687390932514,
+      "maxForceN": 435.6,
+      "segment": "длина пути",
+      "source": "Holzbaur2005",
+      "forceN": 185.90357715437864
+     }
+    ]
+   }
   },
   {
    "dof": "hip_pitch",
@@ -1256,7 +1318,54 @@
    "task": "мах руками при беге",
    "source": "расчёт",
    "speedRadS": 12.062829980970891,
-   "powerW": 232.419711266024
+   "powerW": 232.419711266024,
+   "muscles": {
+    "postureDeg": 60,
+    "capacityNm": 108.06407604940091,
+    "activation": 0.295178679644191,
+    "muscles": [
+     {
+      "muscle": "spinal_part_of_left_deltoid",
+      "momentArmM": 0.02029452113572166,
+      "maxForceN": 1324.4,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 390.93464332076655
+     },
+     {
+      "muscle": "left_teres_major",
+      "momentArmM": 0.04046492267766171,
+      "maxForceN": 851.2,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 251.25609211313537
+     },
+     {
+      "muscle": "long_head_of_left_triceps_brachii",
+      "momentArmM": 0.030901985222292986,
+      "maxForceN": 798.5,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 235.7001756958865
+     },
+     {
+      "muscle": "left_teres_minor",
+      "momentArmM": 0.006176181450734849,
+      "maxForceN": 695.8,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 205.38532529642808
+     },
+     {
+      "muscle": "abdominal_part_of_left_pectoralis_major",
+      "momentArmM": 0.031109327417022468,
+      "maxForceN": 571.2,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 168.6060618127619
+     }
+    ]
+   }
   },
   {
    "dof": "shoulder_pitch",
@@ -1265,7 +1374,78 @@
    "task": "5 кг на прямой руке вперёд",
    "source": "расчёт",
    "speedRadS": 12.062829980970891,
-   "powerW": 232.419711266024
+   "powerW": 232.419711266024,
+   "muscles": {
+    "postureDeg": 90,
+    "capacityNm": 123.57041172203664,
+    "activation": 0.31903349209460935,
+    "muscles": [
+     {
+      "muscle": "acromial_part_of_left_deltoid",
+      "momentArmM": 0.025265571297673952,
+      "maxForceN": 2597.8,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 828.7852057633762
+     },
+     {
+      "muscle": "left_subscapularis",
+      "momentArmM": 0.006766091210903484,
+      "maxForceN": 2003.4,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 639.1516980623404
+     },
+     {
+      "muscle": "left_supraspinatus",
+      "momentArmM": 0.005250056580505168,
+      "maxForceN": 869.4000000000001,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 277.3677180270534
+     },
+     {
+      "muscle": "clavicular_part_of_left_deltoid",
+      "momentArmM": 0.025468514985679362,
+      "maxForceN": 707.7,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 225.78000235535504
+     },
+     {
+      "muscle": "left_coracobrachialis",
+      "momentArmM": 0.010874252217758335,
+      "maxForceN": 648.2,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 206.7975095757258
+     },
+     {
+      "muscle": "long_head_of_left_biceps_brachii",
+      "momentArmM": 0.015696341441145147,
+      "maxForceN": 624.3,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 199.1726091146646
+     },
+     {
+      "muscle": "short_head_of_left_biceps_brachii",
+      "momentArmM": 0.007514100896202647,
+      "maxForceN": 435.6,
+      "segment": "длина пути",
+      "source": "Holzbaur2005",
+      "forceN": 138.97098915641183
+     },
+     {
+      "muscle": "clavicular_part_of_left_pectoralis_major",
+      "momentArmM": 0.004087078343725475,
+      "maxForceN": 408.8,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 130.42089156827632
+     }
+    ]
+   }
   },
   {
    "dof": "shoulder_roll",
@@ -1274,7 +1454,102 @@
    "task": "5 кг на прямой руке в сторону",
    "source": "расчёт",
    "speedRadS": null,
-   "powerW": null
+   "powerW": null,
+   "muscles": {
+    "postureDeg": 90,
+    "capacityNm": 211.92617555671393,
+    "activation": 0.18602279717306516,
+    "muscles": [
+     {
+      "muscle": "acromial_part_of_left_deltoid",
+      "momentArmM": 0.029020861182479932,
+      "maxForceN": 2597.8,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 483.2500224961887
+     },
+     {
+      "muscle": "left_infraspinatus_muscle",
+      "momentArmM": 0.019283299017777037,
+      "maxForceN": 2004.8000000000002,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 372.9385037725611
+     },
+     {
+      "muscle": "spinal_part_of_left_deltoid",
+      "momentArmM": 0.011611043869387758,
+      "maxForceN": 1324.4,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 246.36859257600753
+     },
+     {
+      "muscle": "left_supraspinatus",
+      "momentArmM": 0.01592200540392356,
+      "maxForceN": 869.4000000000001,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 161.72821986226288
+     },
+     {
+      "muscle": "clavicular_part_of_left_deltoid",
+      "momentArmM": 0.03478420998355739,
+      "maxForceN": 707.7,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 131.64833355937822
+     },
+     {
+      "muscle": "left_teres_minor",
+      "momentArmM": 0.004033704621924867,
+      "maxForceN": 695.8,
+      "segment": "длина пути с огибанием",
+      "source": "Seth2019",
+      "forceN": 129.43466227301874
+     },
+     {
+      "muscle": "sternocostal_part_of_left_pectoralis_major",
+      "momentArmM": 0.003663808367211992,
+      "maxForceN": 683.2,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 127.09077502863813
+     },
+     {
+      "muscle": "left_coracobrachialis",
+      "momentArmM": 0.010997381177544353,
+      "maxForceN": 648.2,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 120.57997712758085
+     },
+     {
+      "muscle": "long_head_of_left_biceps_brachii",
+      "momentArmM": 0.02689535300156252,
+      "maxForceN": 624.3,
+      "segment": "длина пути с огибанием",
+      "source": "Holzbaur2005",
+      "forceN": 116.13403227514458
+     },
+     {
+      "muscle": "short_head_of_left_biceps_brachii",
+      "momentArmM": 0.013820476226722589,
+      "maxForceN": 435.6,
+      "segment": "длина пути",
+      "source": "Holzbaur2005",
+      "forceN": 81.03153044858719
+     },
+     {
+      "muscle": "clavicular_part_of_left_pectoralis_major",
+      "momentArmM": 0.021502800261598905,
+      "maxForceN": 408.8,
+      "segment": "длина пути",
+      "source": "Seth2019",
+      "forceN": 76.04611948434903
+     }
+    ]
+   }
   }
  ]
 }
