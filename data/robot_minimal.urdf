@@ -2,14 +2,17 @@
 <!-- skeleton26: минимальная кинематическая схема человекообразного двуногого робота.
      Создано tools/robot_minimal.py по data/skeleton.json, CC0 1.0.
      Оси ROS: x вперёд, y влево, z вверх; начало — середина между центрами тазобедренных суставов
-     (высота над полом — в комментарии base_link). Массы, моменты силы и скорости приводов не заданы:
-     это кинематическая схема; effort и velocity = 0 — заглушки. -->
+     (высота над полом — в комментарии base_link). Массы и моменты инерции — человеческие, de Leva (1996),
+     масса тела 70.15 кг. Моменты силы и скорости приводов в URDF не заданы
+     (effort и velocity = 0 — заглушки); требования к ним — docs/ROBOT_DYNAMICS.md. -->
 <robot name="skeleton26_minimal">
   <!-- таз + корпус: одно жёсткое звено; base_link на высоте 0.8819 м над полом -->
   <link name="base_link">
     <visual><origin xyz="0 0 0.06" rpy="0 0 0"/><geometry><box size="0.12 0.235 0.14"/></geometry></visual>
   </link>
+  <!-- корпус: масса и инерция туловища de Leva (таз + позвоночник + грудная клетка) -->
   <link name="torso">
+    <inertial><origin xyz="0.03361 0 0.28247" rpy="0 0 0"/><mass value="30.4880"/><inertia ixx="0.967486" ixy="0.000000" ixz="-0.079886" iyy="1.122838" iyz="0.000000" izz="0.305508"/></inertial>
     <visual><origin xyz="0 0 0.25171" rpy="0 0 0"/><geometry><box size="0.16 0.262 0.403"/></geometry></visual>
   </link>
   <joint name="torso_fixed" type="fixed">
@@ -18,6 +21,7 @@
   </joint>
   <!-- голова — жёсткая -->
   <link name="head">
+    <inertial><origin xyz="0.01978 0 0.04626" rpy="0 0 0"/><mass value="4.8685"/><inertia ixx="0.024052" ixy="0.000000" ixz="0.001074" iyy="0.022439" iyz="0.000000" izz="0.016825"/></inertial>
     <visual><origin xyz="0 0 0.07858" rpy="0 0 0"/><geometry><sphere radius="0.079"/></geometry></visual>
   </link>
   <joint name="neck_fixed" type="fixed">
@@ -40,6 +44,7 @@
     <limit lower="-0.34907" upper="0.78540" effort="0" velocity="0"/>
   </joint>
   <link name="left_thigh">
+    <inertial><origin xyz="0 0 -0.16889" rpy="0 0 0"/><mass value="9.9335"/><inertia ixx="0.182894" ixy="0.000000" ixz="0.000000" iyy="0.182894" iyz="0.000000" izz="0.037513"/></inertial>
     <visual><origin xyz="0 0 -0.20622" rpy="0 0 0"/><geometry><cylinder radius="0.035" length="0.4124"/></geometry></visual>
   </link>
   <joint name="left_hip_pitch" type="revolute">
@@ -49,6 +54,7 @@
     <limit lower="-0.52360" upper="2.09440" effort="0" velocity="0"/>
   </joint>
   <link name="left_shank">
+    <inertial><origin xyz="0 0 -0.18185" rpy="0 0 0"/><mass value="3.0376"/><inertia ixx="0.031322" ixy="0.000000" ixz="0.000000" iyy="0.032850" iyz="0.000000" izz="0.005360"/></inertial>
     <visual><origin xyz="0 0 -0.20436" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.4087"/></geometry></visual>
   </link>
   <joint name="left_knee_pitch" type="revolute">
@@ -65,6 +71,7 @@
     <limit lower="-0.87266" upper="0.34907" effort="0" velocity="0"/>
   </joint>
   <link name="left_foot">
+    <inertial><origin xyz="0.04599 -0.00462 -0.04617" rpy="0 0 0"/><mass value="0.9611"/><inertia ixx="0.000759" ixy="0.000000" ixz="0.000209" iyy="0.003174" iyz="0.000000" izz="0.002864"/></inertial>
     <visual><origin xyz="0.05904 0.02553 -0.05077" rpy="0 0 0"/><geometry><box size="0.2226 0.0820 0.02"/></geometry></visual>
   </link>
   <joint name="left_ankle_roll" type="revolute">
@@ -87,6 +94,7 @@
     <limit lower="-1.04720" upper="3.14159" effort="0" velocity="0"/>
   </joint>
   <link name="left_upper_arm">
+    <inertial><origin xyz="0 0 -0.15459" rpy="0 0 0"/><mass value="1.9011"/><inertia ixx="0.009868" ixy="0.000000" ixz="0.000000" iyy="0.011077" iyz="0.000000" izz="0.003404"/></inertial>
     <visual><origin xyz="0 0 -0.13392" rpy="0 0 0"/><geometry><cylinder radius="0.025" length="0.2678"/></geometry></visual>
   </link>
   <joint name="left_shoulder_roll" type="revolute">
@@ -96,6 +104,7 @@
     <limit lower="-0.52360" upper="3.14159" effort="0" velocity="0"/>
   </joint>
   <link name="left_forearm">
+    <inertial><origin xyz="0 0 -0.17221" rpy="0 0 0"/><mass value="1.5644"/><inertia ixx="0.019528" ixy="0.000000" ixz="0.000000" iyy="0.020424" iyz="0.000000" izz="0.001627"/></inertial>
     <visual><origin xyz="0 0 -0.21359" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.4272"/></geometry></visual>
   </link>
   <joint name="left_elbow_pitch" type="revolute">
@@ -125,6 +134,7 @@
     <limit lower="-0.34907" upper="0.78540" effort="0" velocity="0"/>
   </joint>
   <link name="right_thigh">
+    <inertial><origin xyz="0 0 -0.16889" rpy="0 0 0"/><mass value="9.9335"/><inertia ixx="0.182894" ixy="0.000000" ixz="0.000000" iyy="0.182894" iyz="0.000000" izz="0.037513"/></inertial>
     <visual><origin xyz="0 0 -0.20622" rpy="0 0 0"/><geometry><cylinder radius="0.035" length="0.4124"/></geometry></visual>
   </link>
   <joint name="right_hip_pitch" type="revolute">
@@ -134,6 +144,7 @@
     <limit lower="-0.52360" upper="2.09440" effort="0" velocity="0"/>
   </joint>
   <link name="right_shank">
+    <inertial><origin xyz="0 0 -0.18185" rpy="0 0 0"/><mass value="3.0376"/><inertia ixx="0.031322" ixy="0.000000" ixz="0.000000" iyy="0.032850" iyz="0.000000" izz="0.005360"/></inertial>
     <visual><origin xyz="0 0 -0.20436" rpy="0 0 0"/><geometry><cylinder radius="0.03" length="0.4087"/></geometry></visual>
   </link>
   <joint name="right_knee_pitch" type="revolute">
@@ -150,6 +161,7 @@
     <limit lower="-0.87266" upper="0.34907" effort="0" velocity="0"/>
   </joint>
   <link name="right_foot">
+    <inertial><origin xyz="0.04599 0.00462 -0.04617" rpy="0 0 0"/><mass value="0.9611"/><inertia ixx="0.000759" ixy="0.000000" ixz="0.000209" iyy="0.003174" iyz="0.000000" izz="0.002864"/></inertial>
     <visual><origin xyz="0.05904 -0.02553 -0.05077" rpy="0 0 0"/><geometry><box size="0.2226 0.0820 0.02"/></geometry></visual>
   </link>
   <joint name="right_ankle_roll" type="revolute">
@@ -172,6 +184,7 @@
     <limit lower="-1.04720" upper="3.14159" effort="0" velocity="0"/>
   </joint>
   <link name="right_upper_arm">
+    <inertial><origin xyz="0 0 -0.15459" rpy="0 0 0"/><mass value="1.9011"/><inertia ixx="0.009868" ixy="0.000000" ixz="0.000000" iyy="0.011077" iyz="0.000000" izz="0.003404"/></inertial>
     <visual><origin xyz="0 0 -0.13392" rpy="0 0 0"/><geometry><cylinder radius="0.025" length="0.2678"/></geometry></visual>
   </link>
   <joint name="right_shoulder_roll" type="revolute">
@@ -181,6 +194,7 @@
     <limit lower="-0.52360" upper="3.14159" effort="0" velocity="0"/>
   </joint>
   <link name="right_forearm">
+    <inertial><origin xyz="0 0 -0.17221" rpy="0 0 0"/><mass value="1.5644"/><inertia ixx="0.019528" ixy="0.000000" ixz="0.000000" iyy="0.020424" iyz="0.000000" izz="0.001627"/></inertial>
     <visual><origin xyz="0 0 -0.21359" rpy="0 0 0"/><geometry><cylinder radius="0.02" length="0.4272"/></geometry></visual>
   </link>
   <joint name="right_elbow_pitch" type="revolute">
