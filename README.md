@@ -24,6 +24,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
   из BodyParts3D, идут за позой, [docs/STAGE8.md](docs/STAGE8.md).
 - Недостающие мышцы, связки и диски: проверены другие открытые источники,
   [docs/SOURCES.md](docs/SOURCES.md). Z-Anatomy (CC BY-SA 4.0) закрывает почти все пропуски; перенос не начат.
+- Минимальная кинематическая схема человекообразного двуногого робота по данным скелета —
+  18 степеней свободы, размеры и пределы из skeleton26, URDF: [docs/ROBOT_MINIMAL.md](docs/ROBOT_MINIMAL.md).
 
 ![мышцы](docs/viewer_muscles.png)
 

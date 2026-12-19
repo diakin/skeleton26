@@ -1,0 +1,747 @@
+{
+ "about": "Минимальная кинематическая схема человекообразного двуногого робота по skeleton26 (tools/robot_minimal.py). Оси: X — влево, Y — вверх, Z — вперёд, метры, пол Y = 0. Положительный угол — сгибание, отведение, поворот внутрь, тыльное сгибание, инверсия (одинаково слева и справа). Цепи: таз → бедро → голень → стопа; корпус → плечо → предплечье с кистью; таз и корпус — одно жёсткое звено.",
+ "geometry": {
+  "pelvisHalfWidth": 0.08743,
+  "thigh": 0.41243,
+  "shank": 0.40873,
+  "ankleHeight": 0.06077,
+  "hipHeight": 0.88193,
+  "sole": {
+   "heel": -0.05226,
+   "toe": 0.17033,
+   "medial": -0.01548,
+   "lateral": 0.06653,
+   "length": 0.22258,
+   "width": 0.08201
+  },
+  "shoulder": [
+   0.16113,
+   1.38536,
+   0.0
+  ],
+  "upperArm": 0.26783,
+  "forearm": 0.25171,
+  "hand": 0.17547,
+  "neck": [
+   0.0,
+   1.55001,
+   -0.0075
+  ],
+  "headTop": 1.70718
+ },
+ "human": {
+  "hip": [
+   0.08743,
+   0.88151,
+   -2e-05
+  ],
+  "knee": [
+   0.07872,
+   0.46918,
+   -0.00295
+  ],
+  "ankle": [
+   0.06312,
+   0.06077,
+   0.0011
+  ],
+  "subtalar": [
+   0.07013,
+   0.04624,
+   -0.00993
+  ],
+  "shoulder": [
+   0.16113,
+   1.38494,
+   -0.0033
+  ],
+  "elbow": [
+   0.20671,
+   1.12122,
+   -0.01373
+  ],
+  "wrist": [
+   0.25636,
+   0.87956,
+   0.0362
+  ],
+  "fingertip": [
+   0.27635,
+   0.72384,
+   0.11456
+  ],
+  "heel": [
+   0.06428,
+   0.02427,
+   -0.05473
+  ],
+  "toe": [
+   0.1384,
+   0.00236,
+   0.1551
+  ],
+  "toeOutDeg": 19.45517,
+  "height": 1.7067
+ },
+ "joints": [
+  {
+   "number": 1,
+   "name": "left_hip_yaw",
+   "side": "left",
+   "limb": "leg",
+   "motion": "тазобедренный: поворот внутрь / наружу",
+   "human": "Articulatio coxae — rotatio",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -45,
+    40
+   ],
+   "limitsDeg": [
+    -45,
+    40
+   ],
+   "position": [
+    0.08743,
+    0.88193,
+    0.0
+   ]
+  },
+  {
+   "number": 2,
+   "name": "left_hip_roll",
+   "side": "left",
+   "limb": "leg",
+   "motion": "тазобедренный: отведение / приведение",
+   "human": "Articulatio coxae — abductio",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "humanAxis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -20,
+    45
+   ],
+   "limitsDeg": [
+    -20,
+    45
+   ],
+   "position": [
+    0.08743,
+    0.88193,
+    0.0
+   ]
+  },
+  {
+   "number": 3,
+   "name": "left_hip_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "тазобедренный: сгибание / разгибание",
+   "human": "Articulatio coxae — flexio",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    120
+   ],
+   "limitsDeg": [
+    -30,
+    120
+   ],
+   "position": [
+    0.08743,
+    0.88193,
+    0.0
+   ]
+  },
+  {
+   "number": 4,
+   "name": "left_knee_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "коленный: сгибание",
+   "human": "Articulatio genus — flexio (ось надмыщелков бедра)",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.99078,
+    -0.10632,
+    0.08402
+   ],
+   "axisDeviationDeg": 7.8,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    140
+   ],
+   "limitsDeg": [
+    0,
+    140
+   ],
+   "position": [
+    0.08743,
+    0.4695,
+    0.0
+   ]
+  },
+  {
+   "number": 5,
+   "name": "left_ankle_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "голеностопный: тыльное / подошвенное сгибание",
+   "human": "Articulatio talocruralis — dorsiflexio (ось лодыжек)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.77146,
+    0.34773,
+    0.53285
+   ],
+   "axisDeviationDeg": 39.5,
+   "axisDeviationFootDeg": 25.2,
+   "humanLimitsDeg": [
+    -50,
+    20
+   ],
+   "limitsDeg": [
+    -50,
+    20
+   ],
+   "position": [
+    0.08743,
+    0.06077,
+    0.0
+   ]
+  },
+  {
+   "number": 6,
+   "name": "left_ankle_roll",
+   "side": "left",
+   "limb": "leg",
+   "motion": "голеностопный: инверсия / эверсия",
+   "human": "Articulatio subtalaris + tarsi transversa — inversio (ось Inman)",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.07244,
+    -0.66913,
+    -0.73961
+   ],
+   "axisDeviationDeg": 42.3,
+   "axisDeviationFootDeg": 47.7,
+   "humanLimitsDeg": [
+    -15,
+    35
+   ],
+   "limitsDeg": [
+    -15,
+    35
+   ],
+   "position": [
+    0.08743,
+    0.06077,
+    0.0
+   ]
+  },
+  {
+   "number": 1,
+   "name": "right_hip_yaw",
+   "side": "right",
+   "limb": "leg",
+   "motion": "тазобедренный: поворот внутрь / наружу",
+   "human": "Articulatio coxae — rotatio",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -45,
+    40
+   ],
+   "limitsDeg": [
+    -45,
+    40
+   ],
+   "position": [
+    -0.08743,
+    0.88193,
+    0.0
+   ]
+  },
+  {
+   "number": 2,
+   "name": "right_hip_roll",
+   "side": "right",
+   "limb": "leg",
+   "motion": "тазобедренный: отведение / приведение",
+   "human": "Articulatio coxae — abductio",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -20,
+    45
+   ],
+   "limitsDeg": [
+    -20,
+    45
+   ],
+   "position": [
+    -0.08743,
+    0.88193,
+    0.0
+   ]
+  },
+  {
+   "number": 3,
+   "name": "right_hip_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "тазобедренный: сгибание / разгибание",
+   "human": "Articulatio coxae — flexio",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    120
+   ],
+   "limitsDeg": [
+    -30,
+    120
+   ],
+   "position": [
+    -0.08743,
+    0.88193,
+    0.0
+   ]
+  },
+  {
+   "number": 4,
+   "name": "right_knee_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "коленный: сгибание",
+   "human": "Articulatio genus — flexio (ось надмыщелков бедра)",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.99078,
+    0.10632,
+    -0.08402
+   ],
+   "axisDeviationDeg": 7.8,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    140
+   ],
+   "limitsDeg": [
+    0,
+    140
+   ],
+   "position": [
+    -0.08743,
+    0.4695,
+    0.0
+   ]
+  },
+  {
+   "number": 5,
+   "name": "right_ankle_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "голеностопный: тыльное / подошвенное сгибание",
+   "human": "Articulatio talocruralis — dorsiflexio (ось лодыжек)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.77146,
+    -0.34773,
+    -0.53285
+   ],
+   "axisDeviationDeg": 39.5,
+   "axisDeviationFootDeg": 25.2,
+   "humanLimitsDeg": [
+    -50,
+    20
+   ],
+   "limitsDeg": [
+    -50,
+    20
+   ],
+   "position": [
+    -0.08743,
+    0.06077,
+    0.0
+   ]
+  },
+  {
+   "number": 6,
+   "name": "right_ankle_roll",
+   "side": "right",
+   "limb": "leg",
+   "motion": "голеностопный: инверсия / эверсия",
+   "human": "Articulatio subtalaris + tarsi transversa — inversio (ось Inman)",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "humanAxis": [
+    0.07244,
+    0.66913,
+    0.73961
+   ],
+   "axisDeviationDeg": 42.3,
+   "axisDeviationFootDeg": 47.7,
+   "humanLimitsDeg": [
+    -15,
+    35
+   ],
+   "limitsDeg": [
+    -15,
+    35
+   ],
+   "position": [
+    -0.08743,
+    0.06077,
+    0.0
+   ]
+  },
+  {
+   "number": 7,
+   "name": "left_shoulder_pitch",
+   "side": "left",
+   "limb": "arm",
+   "motion": "плечевой: сгибание / разгибание",
+   "human": "Articulatio humeri — flexio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -60,
+    180
+   ],
+   "limitsDeg": [
+    -60,
+    180
+   ],
+   "position": [
+    0.16113,
+    1.38536,
+    0.0
+   ]
+  },
+  {
+   "number": 8,
+   "name": "left_shoulder_roll",
+   "side": "left",
+   "limb": "arm",
+   "motion": "плечевой: отведение / приведение",
+   "human": "Articulatio humeri — abductio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "humanAxis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    180
+   ],
+   "limitsDeg": [
+    -30,
+    180
+   ],
+   "position": [
+    0.16113,
+    1.38536,
+    0.0
+   ]
+  },
+  {
+   "number": 9,
+   "name": "left_elbow_pitch",
+   "side": "left",
+   "limb": "arm",
+   "motion": "локтевой: сгибание",
+   "human": "Articulatio cubiti — flexio (ось надмыщелков плеча)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.99149,
+    -0.08037,
+    0.10245
+   ],
+   "axisDeviationDeg": 7.5,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    145
+   ],
+   "limitsDeg": [
+    0,
+    145
+   ],
+   "position": [
+    0.16113,
+    1.11753,
+    0.0
+   ]
+  },
+  {
+   "number": 7,
+   "name": "right_shoulder_pitch",
+   "side": "right",
+   "limb": "arm",
+   "motion": "плечевой: сгибание / разгибание",
+   "human": "Articulatio humeri — flexio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -60,
+    180
+   ],
+   "limitsDeg": [
+    -60,
+    180
+   ],
+   "position": [
+    -0.16113,
+    1.38536,
+    0.0
+   ]
+  },
+  {
+   "number": 8,
+   "name": "right_shoulder_roll",
+   "side": "right",
+   "limb": "arm",
+   "motion": "плечевой: отведение / приведение",
+   "human": "Articulatio humeri — abductio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    180
+   ],
+   "limitsDeg": [
+    -30,
+    180
+   ],
+   "position": [
+    -0.16113,
+    1.38536,
+    0.0
+   ]
+  },
+  {
+   "number": 9,
+   "name": "right_elbow_pitch",
+   "side": "right",
+   "limb": "arm",
+   "motion": "локтевой: сгибание",
+   "human": "Articulatio cubiti — flexio (ось надмыщелков плеча)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.99149,
+    0.08037,
+    -0.10245
+   ],
+   "axisDeviationDeg": 7.5,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    145
+   ],
+   "limitsDeg": [
+    0,
+    145
+   ],
+   "position": [
+    -0.16113,
+    1.11753,
+    0.0
+   ]
+  }
+ ],
+ "extensions": [
+  {
+   "name": "waist_yaw",
+   "motion": "поворот туловища (грудной и поясничный отделы, 17 уровней)",
+   "humanLimitsDeg": [
+    -43.5,
+    43.5
+   ],
+   "why": "встречный поворот плеч и таза при ходьбе; поворот корпуса без переступания"
+  },
+  {
+   "name": "neck_yaw",
+   "motion": "поворот головы (атлантозатылочный, атлантоосевой, C2–C3 … C7–T1)",
+   "humanLimitsDeg": [
+    -75.0,
+    75.0
+   ],
+   "why": "обзор камер без поворота корпуса"
+  },
+  {
+   "name": "neck_pitch",
+   "motion": "наклон головы вперёд / назад (те же уровни)",
+   "humanLimitsDeg": [
+    -62.0,
+    56.0
+   ],
+   "why": "смотреть под ноги"
+  },
+  {
+   "name": "shoulder_yaw",
+   "motion": "плечевой: поворот внутрь / наружу",
+   "humanLimitsDeg": [
+    -90,
+    70
+   ],
+   "why": "руки перед собой: брать предметы, опираться"
+  },
+  {
+   "name": "toe_pitch",
+   "motion": "плюснефаланговый I: сгибание / разгибание пальцев",
+   "humanLimitsDeg": [
+    -70,
+    45
+   ],
+   "why": "перекат через носок: длиннее шаг, быстрее ходьба"
+  },
+  {
+   "name": "forearm_roll",
+   "motion": "лучелоктевые: пронация (0 — супинация)",
+   "humanLimitsDeg": [
+    0,
+    160
+   ],
+   "why": "захват: поворот кисти"
+  },
+  {
+   "name": "wrist_pitch",
+   "motion": "лучезапястный + среднезапястный: сгибание / разгибание",
+   "humanLimitsDeg": [
+    -70,
+    80
+   ],
+   "why": "захват"
+  }
+ ]
+}
