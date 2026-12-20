@@ -1,0 +1,232 @@
+{
+ "about": "Оценки для свободного движения (tools/robot_motions.py, docs/ROBOT_MOTIONS.md); масса тела 70.15 кг; моменты — Н·м, скорости — рад/с, мощности — Вт.",
+ "backflip": {
+  "inertiaLayoutArmsUp": 14.040458998894806,
+  "inertiaStanding": 10.86243810902682,
+  "inertiaTuck": 4.049881526621425,
+  "tuckPose": {
+   "trunk": 30,
+   "hip": 120,
+   "knee": 140,
+   "shoulder": 60,
+   "elbow": 60
+  },
+  "flightRotationDeg": 310,
+  "cases": [
+   {
+    "takeoffSpeed": 2.62,
+    "apexRise": 0.3498674821610602,
+    "flightTime": 0.5341488277268094,
+    "angularMomentum": 52.155738120910584,
+    "tuckAngularVelocity": 12.87833675579666,
+    "meanVerticalForceBW": 2.0682976554536188,
+    "meanLeverArm": 0.14657245596979387
+   },
+   {
+    "takeoffSpeed": 3.0,
+    "apexRise": 0.4587155963302752,
+    "flightTime": 0.6116207951070336,
+    "angularMomentum": 45.549344625595246,
+    "tuckAngularVelocity": 11.247080766729084,
+    "meanVerticalForceBW": 2.223241590214067,
+    "meanLeverArm": 0.11908547218192037
+   },
+   {
+    "takeoffSpeed": 3.5,
+    "apexRise": 0.6243628950050968,
+    "flightTime": 0.7135575942915392,
+    "angularMomentum": 39.042295393367354,
+    "tuckAngularVelocity": 9.640354942910644,
+    "meanVerticalForceBW": 2.4271151885830786,
+    "meanLeverArm": 0.09349927935276953
+   }
+  ],
+  "legsInertiaAboutHip": 4.600151903734179,
+  "upperInertiaAboutHip": 6.635635396395803,
+  "reducedInertia": 2.71675940330972,
+  "tucking": [
+   {
+    "duration": 0.2,
+    "peakSpeed": 20.94395102393195,
+    "hipTorquePerSide": 284.4983794336268
+   },
+   {
+    "duration": 0.3,
+    "peakSpeed": 13.962634015954636,
+    "hipTorquePerSide": 126.44372419272305
+   }
+  ]
+ },
+ "armSwing": {
+  "armInertiaAboutShoulder": 0.37985652664794983,
+  "gravityTorque": 9.636261221249997,
+  "cases": [
+   {
+    "duration": 0.4,
+    "peakSpeed": 23.561944901923447,
+    "torque": 54.38705397882504,
+    "peakPower": 1281.4647692270119
+   },
+   {
+    "duration": 0.5,
+    "peakSpeed": 18.84955592153876,
+    "torque": 38.27676858609803,
+    "peakPower": 721.5000899594528
+   },
+   {
+    "duration": 0.6,
+    "peakSpeed": 15.707963267948966,
+    "torque": 29.525502446838914,
+    "peakPower": 463.785507902683
+   }
+  ]
+ },
+ "statics": {
+  "perHandN": 344.08575,
+  "pullUpElbowMaxNm": 92.15499762188935,
+  "pullUpShoulderAdductionNm": {
+   "0.1": 34.408575000000006,
+   "0.2": 68.81715000000001,
+   "0.3": 103.225725
+  },
+  "legsMassBothKg": 27.8644,
+  "legsComFromHip": 0.3098178755688261,
+  "lSitHipFlexionPerSideNm": 42.34432158485999,
+  "comBelowShoulder": 0.43241959945489705,
+  "plancheShoulderFlexionPerSideNm": 148.78942219313785,
+  "frontLeverShoulderExtensionPerSideNm": 148.78942219313785,
+  "pullUpPowerPerArmW": {
+   "rise": 0.5,
+   "time": 0.7,
+   "power": 245.77553571428575
+  }
+ },
+ "trunkYaw": {
+  "inertia": 0.5123436997938999,
+  "peakSpeed": 10.0,
+  "duration": 0.2,
+  "torque": 51.234369979389996,
+  "peakPower": 512.3436997939
+ },
+ "landing": [
+  {
+   "rise": 0.35,
+   "impactSpeed": 2.620496136230695,
+   "travel": 0.3,
+   "meanForceBW": 2.166666666666667,
+   "peakForceBW": 2.8325957145940466,
+   "energyJ": 447.311475,
+   "peakPowerW": 5108.163625661498
+  },
+  {
+   "rise": 0.5,
+   "impactSpeed": 3.132091952673165,
+   "travel": 0.3,
+   "meanForceBW": 2.666666666666667,
+   "peakForceBW": 3.6179938779914944,
+   "energyJ": 550.5372000000001,
+   "peakPowerW": 7798.2834019846
+  },
+  {
+   "rise": 1.0,
+   "impactSpeed": 4.4294469180700204,
+   "travel": 0.3,
+   "meanForceBW": 4.333333333333334,
+   "peakForceBW": 6.235987755982989,
+   "energyJ": 894.6229500000001,
+   "peakPowerW": 19008.657170852613
+  }
+ ],
+ "energetics": [
+  {
+   "activity": "футбол, игра",
+   "met": 10.0,
+   "humanW": 815.8445000000002,
+   "robotW": {
+    "1": 815.8445000000002,
+    "2": 1631.6890000000003,
+    "3": 2447.5335000000005
+   },
+   "hoursOn2_3kWh": {
+    "1": 2.5372482133543826,
+    "2": 1.2686241066771913,
+    "3": 0.8457494044514609
+   }
+  },
+  {
+   "activity": "танцы, общие",
+   "met": 7.8,
+   "humanW": 636.3587100000001,
+   "robotW": {
+    "1": 636.3587100000001,
+    "2": 1272.7174200000002,
+    "3": 1909.0761300000004
+   },
+   "hoursOn2_3kWh": {
+    "1": 3.2528823248133114,
+    "2": 1.6264411624066557,
+    "3": 1.0842941082711037
+   }
+  },
+  {
+   "activity": "лазание (по деревьям)",
+   "met": 8.0,
+   "humanW": 652.6756,
+   "robotW": {
+    "1": 652.6756,
+    "2": 1305.3512,
+    "3": 1958.0268
+   },
+   "hoursOn2_3kWh": {
+    "1": 3.1715602666929787,
+    "2": 1.5857801333464894,
+    "3": 1.0571867555643262
+   }
+  },
+  {
+   "activity": "игры на площадке",
+   "met": 5.0,
+   "humanW": 407.9222500000001,
+   "robotW": {
+    "1": 407.9222500000001,
+    "2": 815.8445000000002,
+    "3": 1223.7667500000002
+   },
+   "hoursOn2_3kWh": {
+    "1": 5.074496426708765,
+    "2": 2.5372482133543826,
+    "3": 1.6914988089029217
+   }
+  },
+  {
+   "activity": "гимнастика / акробатика",
+   "met": 3.8,
+   "humanW": 310.02091,
+   "robotW": {
+    "1": 310.02091,
+    "2": 620.04182,
+    "3": 930.0627300000001
+   },
+   "hoursOn2_3kWh": {
+    "1": 6.676968982511534,
+    "2": 3.338484491255767,
+    "3": 2.225656327503845
+   }
+  },
+  {
+   "activity": "ходьба 3,3 км/ч",
+   "met": 2.8,
+   "humanW": 228.43646,
+   "robotW": {
+    "1": 228.43646,
+    "2": 456.87292,
+    "3": 685.30938
+   },
+   "hoursOn2_3kWh": {
+    "1": 9.061600761979939,
+    "2": 4.5308003809899695,
+    "3": 3.0205335873266463
+   }
+  }
+ ]
+}
