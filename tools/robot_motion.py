@@ -37,11 +37,6 @@ def smooth(value):
     return value ** 3 * (10 - 15 * value + 6 * value ** 2)
 
 
-def rotation_y(angle):
-    cos, sin = math.cos(angle), math.sin(angle)
-    return numpy.array([[cos, 0.0, sin], [0.0, 1.0, 0.0], [-sin, 0.0, cos]])
-
-
 def rotation_rpy(roll, pitch, yaw):
     return pin.rpy.rpyToMatrix(roll, pitch, yaw)
 
@@ -332,13 +327,6 @@ WALK = {
 }
 
 
-def hermite(start, start_rate, end, end_rate, share, duration):
-    """Кубическая кривая Эрмита: значения и скорости (в секунду) на концах, share от 0 до 1."""
-    s2, s3 = share * share, share * share * share
-    return ((2 * s3 - 3 * s2 + 1) * start + (s3 - 2 * s2 + share) * start_rate * duration
-            + (-2 * s3 + 3 * s2) * end + (s3 - s2) * end_rate * duration)
-
-
 def walk_weights(phase, params):
     """Доля веса на каждой стопе: в двойной опоре вес плавно переходит на ногу, коснувшуюся опоры."""
     rocker = params['heelRocker']
@@ -372,7 +360,7 @@ class WalkBuilder:
         self.ball_local = numpy.array([geometry['mtp'][2], 0.0, sole_z])
         self.tip_local = numpy.array([geometry['sole']['toe'] - geometry['mtp'][2], 0.0, -geometry['mtp'][1]])
         self.offsets = {'right': 0.0, 'left': 0.5}
-        half = geometry['pelvisHalfWidth']
+        half = params.get('footLateral', geometry['pelvisHalfWidth'])
         self.lateral = {'right': -half, 'left': half}
         self.foot_frame = {side: robot.frame[f'{side}_foot'] for side in SIDES}
         self.toes_frame = {side: robot.frame[f'{side}_toes'] for side in SIDES}
@@ -463,8 +451,9 @@ class WalkBuilder:
             foot = data.oMf[self.foot_frame[side]]
             for name in ('hip_pitch', 'knee_pitch', 'ankle_pitch'):
                 values.append(q[index_q[f'{side}_{name}']] - self.angle(name, leg_phase))
+            twist = params.get('swingTwistWeight', 0.3) if kind == 'swing' else 0.3
             for name in ('hip_yaw', 'hip_roll', 'ankle_roll'):
-                values.append(0.3 * q[index_q[f'{side}_{name}']])
+                values.append(twist * q[index_q[f'{side}_{name}']])
             values.append(30.0 * max(math.radians(params['minKneeDeg']) - q[index_q[f'{side}_knee_pitch']], 0.0))
             values.append(30.0 * max(q[index_q[f'{side}_ankle_pitch']] - math.radians(params['maxDorsiDeg']), 0.0))
             if kind == 'swing':
@@ -475,8 +464,10 @@ class WalkBuilder:
                 heel = foot.act(self.heel_local)
                 values.extend(300.0 * late ** 2 * (heel - anchors[side]['next']))
                 tip = data.oMf[self.toes_frame[side]].act(self.tip_local)
+                rise = params.get('clearanceRamp', 0.0)
+                lift = min((leg_phase - params['stance']) / rise, 1.0) if rise else 1.0  # после отрыва — постепенно
                 for point in (heel[2], tip[2]):
-                    values.append(300.0 * max(params['clearance'] * (1 - late) - point, 0.0))
+                    values.append(300.0 * max(params['clearance'] * lift * (1 - late) - point, 0.0))
                 continue
             values.extend(20.0 * (foot.rotation[:, 1] - numpy.array([0.0, 1.0, 0.0])))  # стопа без крена и поворота
             if kind == 'heel':
@@ -489,9 +480,16 @@ class WalkBuilder:
             else:
                 values.extend(300.0 * (foot.act(self.ball_local) - anchors[side]['ball']))
                 values.append(20.0 * data.oMf[self.toes_frame[side]].rotation[2, 0])  # пальцы лежат на полу
-        center = pin.centerOfMass(robot.model, data, q)
+                if 'minToeDeg' in params:  # разгибание пальцев не больше заданного: тогда пятка поднимается меньше
+                    values.append(30.0 * max(math.radians(params['minToeDeg']) - q[index_q[f'{side}_toe_pitch']], 0.0))
+        if params.get('trackBase'):  # центр масс = таз + смещение из прошлого решения: конечности его не подгоняют
+            center = q[0:3] + self.offset[int(round(phase * self.frames)) % self.frames]
+        else:
+            center = pin.centerOfMass(robot.model, data, q)
         values.append(100.0 * (center[1] - center_target[1]))
         values.append(params['comWeight'] * (center[0] - center_target[0]))
+        if len(center_target) > 2 and params.get('comHeightWeight'):
+            values.append(params['comHeightWeight'] * (center[2] - center_target[2]))
         return numpy.array(values)
 
     def solve(self, q, *args):
@@ -532,10 +530,15 @@ class WalkBuilder:
 
     def build(self, correction):
         """Кадры цикла. correction — добавка к x центра масс маятника (уточнение по обратной динамике)."""
-        robot, params, frames = self.robot, self.params, self.frames
         path = self.pressure_path()
         trend = self.stride * self.phases
         center = numpy.stack([self.pendulum(path[:, 0], trend) + correction, self.pendulum(path[:, 1], 0.0)], axis=1)
+        configurations, worst = self.solve_frames(center)
+        return configurations, path, worst
+
+    def solve_frames(self, center):
+        """Кадры цикла при заданном пути центра масс (по кадрам: x, y и, если задано, z)."""
+        robot, params, frames = self.robot, self.params, self.frames
         q = robot.neutral()
         q[2] = robot.geometry['hipHeight'] - 0.03
         for side in SIDES:
@@ -556,7 +559,7 @@ class WalkBuilder:
                 if repeat == 1:
                     configurations.append(q.copy())
                     worst = max(worst, self.contact_error(q, phase, anchors))
-        return configurations, path, worst
+        return configurations, worst
 
 
 def walk(robot, frames=200, template=None):
@@ -736,24 +739,42 @@ def squat(robot, frames=200):
 
 # ---------------------------------------------------------------- бег
 
+# Углы ноги при беге по фазе её шага (0 — касание пяткой), °, — шаблон, как у ходьбы. Опорные точки — по
+# описаниям бега трусцой (docs/ROBOT_SQUAT_RUN.md): колено при касании около 13°, в опоре сгибается ещё на
+# 25–30°, в переносе — до 90°; бедро — угол к тазу робота (таз не наклонён вперёд), то есть ближе к углу
+# бедра к вертикали.
+RUN_TEMPLATE = {
+    'hip_pitch': [(0.00, 28), (0.06, 25), (0.17, 8), (0.30, -14), (0.36, -18), (0.42, -15), (0.55, 0), (0.70, 22),
+                  (0.82, 34), (0.92, 32), (1.00, 28)],
+    'knee_pitch': [(0.00, 12), (0.07, 30), (0.15, 40), (0.25, 30), (0.35, 18), (0.42, 40), (0.50, 70), (0.62, 90),
+                   (0.75, 75), (0.88, 30), (0.96, 12), (1.00, 12)],
+    'ankle_pitch': [(0.00, 6), (0.04, 2), (0.10, 12), (0.18, 16), (0.26, 10), (0.35, -20), (0.42, -18), (0.55, -2),
+                    (0.75, 6), (0.90, 6), (1.00, 6)],
+}
+
 RUN = {
     'speed': 3.0,         # м/с (10,8 км/ч)
     'cycle': 0.72,        # с, двойной шаг (167 шагов в минуту)
-    'contact': 0.20,      # с, опора одной ноги
-    'comMid': 0.88,       # м, центр масс в середине опоры
-    'copStart': 0.10,     # м от пятки: центр давления при касании (передняя часть стопы)
-    'copEnd': 0.20,       # м от пятки: при отрыве (на пальцах)
-    'heelRise': 0.4,      # доля опоры: начало подъёма пятки
-    'forefootPhase': 0.15,  # доля опоры: пятка опускается после касания передней частью стопы
-    'strikeDeg': -12.0,   # носок опущен при касании
-    'toeOffDeg': -50.0,
-    'toeOffRate': -900.0,  # °/с
-    'maxDorsiDeg': 20.0,  # предел тыльного сгибания: дальше поднимается пятка
+    'contact': 0.25,      # с, опора одной ноги
+    'comMid': 0.92,       # м, центр масс в середине опоры — начальное значение, уточняется по шаблону
+    # центр давления по стопе (доля опоры, м от пятки): касание пяткой, перекат, к головкам плюсневых костей
+    # (0,157 м от пятки) к отрыву
+    'copProfile': [(0.0, 0.03), (0.15, 0.07), (0.50, 0.125), (0.80, 0.145), (1.0, 0.152)],
+    'forceShape': 0.7,    # вертикальная сила ∝ sin^0,7: нарастает быстрее полусинуса
+    'forceSkew': 0.75,    # пик силы на 40 % опоры, а не в середине
+    'heelContactShare': 0.12,  # доля опоры: стопа поворачивается вокруг пятки
+    'heelOffShare': 0.45,      # доля опоры: с этого момента пятка может подниматься
+    'landingStart': 0.92,  # фаза ноги: с неё пятка подводится к точке касания
+    'swingTwistWeight': 1.0,  # нога в переносе не поворачивается и не отводится без нужды
+    'toeRelease': 0.10,
+    'clearance': 0.015,
+    'clearanceRamp': 0.08,  # фаза ноги: за это время после отрыва стопа поднимается до просвета
+    'minKneeDeg': 4.0,
+    'maxDorsiDeg': 18.0,  # с запасом до предела 20°: сглаживание добавляет 2–3°
+    'minToeDeg': -55.0,   # разгибание пальцев при отрыве
     'footLateral': 0.06,  # м: стопы ближе к средней линии, чем тазобедренные
-    'swingLift': 0.30,    # м: подъём голеностопа в переносе
-    'swingSkew': 0.55,
-    'swingRateShare': 0.0,
-    'midSwingAnkleDeg': 10.0,
+    'comWeight': 100.0,
+    'comHeightWeight': 100.0,
     'sway': 0.008,
     'pelvisYawDeg': 6.0,
     'pelvisRollDeg': 4.0,
@@ -761,45 +782,77 @@ RUN = {
     'trunkInertia': 3.0,  # кг·м², верхняя часть тела относительно поясницы (для уравновешивания)
     'balanceGain': 0.7,
     'balanceRounds': 4,
+    'levelRounds': 2,
+    'trackBase': True,
+    'trackRounds': 2,
     'armSwingDeg': 30.0,
     'armMeanDeg': -20.0,
     'elbowDeg': (85.0, 20.0),
 }
 
 
+def cop_profile(params, share):
+    profile = params['copProfile']
+    return float(numpy.interp(share, [point[0] for point in profile], [point[1] for point in profile]))
+
+
 def spring_step(params, mass_total, step_time, contact, start_velocity):
-    """Центр масс за один шаг: опора — вертикальная сила полусинусом, горизонтальная — вдоль линии от центра
-    давления к центру масс; затем полёт. Начало — середина опоры. Возвращает функцию времени от касания."""
+    """Центр масс за один шаг: в опоре вертикальная сила ∝ sin^power(π·u), u = (t/contact)^skew (при skew < 1
+    пик раньше середины опоры), горизонтальная — вдоль линии от центра давления к центру масс; затем полёт.
+    Интегрирование — от момента, где вертикальная скорость равна нулю; он подбирается так, чтобы за шаг
+    (опора и полёт) высота центра масс вернулась к исходной. Возвращает функцию времени от касания."""
     gravity = 9.81
-    peak = math.pi * mass_total * gravity * step_time / (2 * contact)
-    cop_mid = (params['copStart'] + params['copEnd']) / 2
-    rate = (params['copEnd'] - params['copStart']) / contact
+    power = params.get('forceShape', 1.0)
+    skew = params.get('forceSkew', 1.0)
+    samples = numpy.linspace(0.0, 1.0, 2001)
+    shape = numpy.sin(math.pi * samples ** skew) ** power
+    peak = mass_total * gravity * step_time / (contact * float(numpy.trapezoid(shape, samples)))
+
+    def force_at(time):
+        share = min(max(time / contact, 0.0), 1.0)
+        return peak * math.sin(math.pi * share ** skew) ** power
 
     def derivative(time, state):
         x, z, vx, vz = state
-        force = peak * math.sin(math.pi * time / contact)
-        cop = params['copStart'] + rate * time
+        cop = cop_profile(params, min(max(time / contact, 0.0), 1.0))
+        force = force_at(time)
         return numpy.array([vx, vz, force / mass_total * (x - cop) / z, force / mass_total - gravity])
-    steps = 400
-    dt = contact / 2 / steps
-    track = {}
-    for direction in (1, -1):
-        state = numpy.array([cop_mid, params['comMid'], start_velocity, 0.0])
-        time = contact / 2
-        track[round(time, 9)] = state.copy()
-        for _ in range(steps):
-            h = direction * dt
-            k1 = derivative(time, state)
-            k2 = derivative(time + h / 2, state + h / 2 * k1)
-            k3 = derivative(time + h / 2, state + h / 2 * k2)
-            k4 = derivative(time + h, state + h * k3)
-            state = state + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
-            time += h
+
+    def integrate(middle):
+        track = {}
+        for direction, span in ((1, contact - middle), (-1, middle)):
+            steps = max(int(400 * span / (contact / 2)), 10)
+            dt = span / steps
+            state = numpy.array([cop_profile(params, middle / contact), params['comMid'], start_velocity, 0.0])
+            time = middle
             track[round(time, 9)] = state.copy()
-    times = numpy.array(sorted(track))
-    states = numpy.array([track[time] for time in times])
-    takeoff = states[-1]
+            for _ in range(steps):
+                h = direction * dt
+                k1 = derivative(time, state)
+                k2 = derivative(time + h / 2, state + h / 2 * k1)
+                k3 = derivative(time + h / 2, state + h / 2 * k2)
+                k4 = derivative(time + h, state + h * k3)
+                state = state + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+                time += h
+                track[round(time, 9)] = state.copy()
+        times = numpy.array(sorted(track))
+        return times, numpy.array([track[time] for time in times])
     flight = step_time - contact
+
+    def closure(middle):  # за шаг (опора + полёт) высота центра масс должна вернуться к исходной
+        times, states = integrate(middle)
+        return states[-1][1] - states[0][1] + states[-1][3] * flight - gravity * flight ** 2 / 2
+    low, high = 0.2 * contact, 0.8 * contact
+    low_value = closure(low)
+    for _ in range(40):
+        middle = (low + high) / 2
+        value = closure(middle)
+        if (value > 0) == (low_value > 0):
+            low, low_value = middle, value
+        else:
+            high = middle
+    times, states = integrate((low + high) / 2)
+    takeoff = states[-1]
 
     def at(time):
         """Положение центра масс (x от пятки опорной стопы, z) за шаг, time от касания, 0…step_time."""
@@ -811,235 +864,123 @@ def spring_step(params, mass_total, step_time, contact, start_velocity):
     return at, advance, states[0], takeoff, peak
 
 
-def run(robot, frames=200):
-    params = RUN
+class RunBuilder(WalkBuilder):
+    """Бег: те же условия, что у ходьбы (шаблон углов, стопа в опоре не скользит), но центр масс задан по
+    x и по высоте моделью «пружинной ноги» с полётом, а корпус наклоняется для равновесия момента количества
+    движения."""
+
+    def __init__(self, robot, params, template, frames):
+        super().__init__(robot, params, template, frames)
+        self.trunk = numpy.zeros(frames)  # добавка к наклону корпуса, °
+        self.offset = numpy.tile([0.0, 0.0, 0.08], (frames, 1))  # центр масс относительно таза
+
+    def solve_tracked(self, targets):
+        """Кадры, у которых центр масс идёт по targets; смещение центра масс от таза уточняется повторами."""
+        for _ in range(self.params['trackRounds']):
+            configurations, worst = self.solve_frames(targets)
+            for index, q in enumerate(configurations):
+                self.offset[index] = center_of_mass(self.robot, q) - q[0:3]
+        return self.solve_frames(targets)
+
+    def set_upper(self, q, phase):
+        robot, params = self.robot, self.params
+        index = int(round(phase * self.frames)) % self.frames
+        stance = params['stance']
+        yaw = math.radians(params['pelvisYawDeg']) * math.cos(2 * math.pi * (phase - stance / 2 + 0.25))
+        roll = -math.radians(params['pelvisRollDeg']) * math.sin(2 * math.pi * (phase - stance / 2 + 0.25))
+        q[3:7] = pin.Quaternion(rotation_rpy(roll, 0.0, yaw)).coeffs()
+        lean = params['trunkLeanDeg'] + self.trunk[index]
+        set_upper(robot, q, {'waist_yaw': -1.6 * math.degrees(yaw), 'waist_roll': -math.degrees(roll),
+                             'waist_pitch': lean, 'neck_yaw': 0.6 * math.degrees(yaw), 'neck_pitch': -lean,
+                             'shoulder_roll': 8.0, 'forearm_roll': 70.0, 'hand_grip': 40.0})
+        elbow_mean, elbow_range = params['elbowDeg']
+        swing = math.sin(2 * math.pi * (phase - stance / 2))
+        for side, sign in (('left', 1.0), ('right', -1.0)):  # рука вперёд вместе с противоположной ногой
+            robot.set_joint(q, f'{side}_shoulder_pitch', params['armMeanDeg'] - sign * params['armSwingDeg'] * swing)
+            robot.set_joint(q, f'{side}_elbow_pitch', elbow_mean - sign * elbow_range / 2 * swing)
+
+
+def run(robot, frames=200, template=None):
+    params = dict(RUN)
+    params['stance'] = params['contact'] / params['cycle']
+    params['heelContact'] = params['heelContactShare'] * params['stance']
+    params['heelOff'] = params['heelOffShare'] * params['stance']
     mass_total = pin.computeTotalMass(robot.model)
-    cycle, speed = params['cycle'], params['speed']
-    step_time, contact = cycle / 2, params['contact']
-    stance = contact / cycle
+    cycle, speed, contact = params['cycle'], params['speed'], params['contact']
+    step_time, stance = cycle / 2, params['stance']
     stride = speed * cycle
     step = stride / 2
-    # скорость в середине опоры, при которой шаг равен step
-    low, high = speed * 0.7, speed * 1.3
-    for _ in range(50):
-        middle = (low + high) / 2
-        _, advance, _, _, _ = spring_step(params, mass_total, step_time, contact, middle)
-        if advance < step:
-            low = middle
-        else:
-            high = middle
-    at, advance, touchdown, takeoff, peak = spring_step(params, mass_total, step_time, contact, (low + high) / 2)
-    sole_z = -robot.geometry['ankleHeight']
-    heel_local = numpy.array([robot.geometry['sole']['heel'], 0.0, sole_z])
-    ball_local = numpy.array([robot.geometry['mtp'][2], 0.0, sole_z])
-    lateral = {'right': -params['footLateral'], 'left': params['footLateral']}
-    offsets = {'right': 0.0, 'left': 0.5}
-    # центр масс и следы: пятка правой при касании в x = 0, левой — в x = step
-    times = numpy.arange(frames) / frames * cycle
-    targets = numpy.zeros((frames, 3))
-    for index, time in enumerate(times):
-        if time < step_time:
-            heel_x, local = 0.0, time
-        else:
-            heel_x, local = step, time - step_time
-        x, z = at(local)
-        targets[index] = [heel_x + x, 0.0, z]
-        phase = time / cycle
-        targets[index][1] = -params['sway'] * math.cos(2 * math.pi * (phase - stance / 2))
+    builder = RunBuilder(robot, params, template or RUN_TEMPLATE, frames)
+    times = builder.phases * cycle
 
-    def foot_target(side, phase):
-        """Стопа в опоре: (голеностоп, подъём носка °), x пятки по фазе ноги."""
-        leg_phase = (phase - offsets[side]) % 1.0
-        contact_phase = (phase - leg_phase) % 1.0
-        heel_x = (contact_phase / 0.5) * step if phase >= contact_phase else (contact_phase / 0.5 - 2) * step
-        heel_world = numpy.array([heel_x, lateral[side], 0.0])
-        share = leg_phase / stance
-        ball_world = heel_world - heel_local + ball_local
-        if share < params['forefootPhase']:  # касание передней частью стопы, пятка опускается
-            up = params['strikeDeg'] * (1 - smooth(share / params['forefootPhase']))
-            return ball_world - rotation_y(math.radians(-up)) @ ball_local, up, leg_phase, heel_x
-        if share < params['heelRise']:
-            return heel_world - heel_local, 0.0, leg_phase, heel_x
-        part = (share - params['heelRise']) / (1 - params['heelRise'])
-        up = hermite(0.0, 0.0, params['toeOffDeg'], params['toeOffRate'], part, (1 - params['heelRise']) * contact)
-        return ball_world - rotation_y(math.radians(-up)) @ ball_local, up, leg_phase, heel_x
-
-    def swing_target(side, phase):
-        leg_phase = (phase - offsets[side]) % 1.0
-        share = (leg_phase - stance) / (1 - stance)
-        swing_time = (1 - stance) * cycle
-        _, _, _, heel_x = foot_target(side, (offsets[side] + stance - 1e-9) % 1.0)
-        start_heel = heel_x - stride if side == 'left' and phase < 0.5 else heel_x  # последняя опора этой ноги
-        ball_world = numpy.array([start_heel, lateral[side], 0.0]) - heel_local + ball_local
-        start = ball_world - rotation_y(math.radians(-params['toeOffDeg'])) @ ball_local
-        epsilon = 1e-4
-        before = ball_world - rotation_y(math.radians(-(params['toeOffDeg'] - params['toeOffRate'] * epsilon))) @ ball_local
-        velocity = (start - before) / epsilon
-        end = numpy.array([start_heel + stride, lateral[side], 0.0]) - heel_local
-        ankle = numpy.array([hermite(start[axis], velocity[axis], end[axis], 0.0, share, swing_time) for axis in range(3)])
-        ankle[2] += params['swingLift'] * math.sin(math.pi * share ** params['swingSkew']) ** 2
-        toes = hermite(params['toeOffDeg'], params['toeOffRate'], 0.0, 0.0, min(share / 0.3, 1.0), 0.3 * swing_time) if share < 0.3 else 0.0
-        return ankle, toes, share
-
-    thigh, shank = robot.geometry['thigh'], robot.geometry['shank']
-    reach = math.sqrt(thigh ** 2 + shank ** 2 + 2 * thigh * shank * math.cos(math.radians(8.0)))
-    clamped = []
-
-    trunk = numpy.zeros(frames)  # добавка к наклону корпуса, ° (уравновешивание момента количества движения)
-
-    def build(bases):
-        clamped.clear()
-        configurations = []
-        q = robot.neutral()
-        for side in SIDES:
-            robot.set_joint(q, f'{side}_knee_pitch', 30.0)
-            robot.set_joint(q, f'{side}_hip_pitch', 15.0)
-        for index, time in enumerate(times):
+    def spring_targets():
+        # скорость в середине опоры, при которой шаг равен step
+        low, high = speed * 0.7, speed * 1.3
+        for _ in range(50):
+            middle = (low + high) / 2
+            if spring_step(params, mass_total, step_time, contact, middle)[1] < step:
+                low = middle
+            else:
+                high = middle
+        at, advance, touchdown, takeoff, peak = spring_step(params, mass_total, step_time, contact, (low + high) / 2)
+        targets = numpy.zeros((frames, 3))
+        for index, time in enumerate(times):  # пятка правой при касании в x = 0, левой — в x = step
+            heel_x, local = (0.0, time) if time < step_time else (step, time - step_time)
+            x, z = at(local)
             phase = time / cycle
-            q = q.copy()
-            yaw = math.radians(params['pelvisYawDeg']) * math.cos(2 * math.pi * (phase - stance / 2 + 0.25))
-            roll = -math.radians(params['pelvisRollDeg']) * math.sin(2 * math.pi * (phase - stance / 2 + 0.25))
-            q[0:3] = bases[index]
-            q[3:7] = pin.Quaternion(rotation_rpy(roll, 0.0, yaw)).coeffs()
-            elbow_mean, elbow_range = params['elbowDeg']
-            set_upper(robot, q, {'waist_yaw': -1.6 * math.degrees(yaw), 'waist_roll': -math.degrees(roll),
-                                 'waist_pitch': params['trunkLeanDeg'] + trunk[index], 'neck_yaw': 0.6 * math.degrees(yaw),
-                                 'neck_pitch': -params['trunkLeanDeg'] - trunk[index], 'shoulder_roll': 8.0, 'forearm_roll': 70.0,
-                                 'hand_grip': 40.0})
-            for side, sign in (('left', 1.0), ('right', -1.0)):
-                # рука вперёд вместе с противоположной ногой; правая нога впереди в конце переноса
-                robot.set_joint(q, f'{side}_shoulder_pitch', params['armMeanDeg'] - sign * params['armSwingDeg'] * math.sin(2 * math.pi * (phase - stance / 2)))
-                robot.set_joint(q, f'{side}_elbow_pitch', elbow_mean - sign * elbow_range / 2 * math.sin(2 * math.pi * (phase - stance / 2)))
-            configurations.append(q)
-        worst = 0.0
-        step_dt = cycle / frames
-        for side in SIDES:
-            order = sorted(range(frames), key=lambda index: (times[index] / cycle - offsets[side]) % 1.0)
-            rows = [robot.index_q[name] for name in robot.leg_joints[side]]
-            start_q = robot.neutral()
-            robot.set_joint(start_q, f'{side}_hip_pitch', 25.0)
-            robot.set_joint(start_q, f'{side}_knee_pitch', 25.0)
-            guess = start_q[rows].copy()  # касание: колено согнуто
-            stance_frames = []
-            lifted = 0.0
-            ankle_row = robot.index_q[f'{side}_ankle_pitch']
-            for index in order:
-                phase = times[index] / cycle
-                ankle, up, leg_phase, heel_x = foot_target(side, phase)
-                if leg_phase >= stance:
-                    break
-                q = configurations[index]
-                ball_world = numpy.array([heel_x, lateral[side], 0.0]) - heel_local + ball_local
-
-                def solve(angle, point=None):
-                    q[rows] = guess
-                    if point is None:
-                        point = ball_world - rotation_y(math.radians(-angle)) @ ball_local
-                    return robot.solve_leg(q, side, pin.SE3(rotation_y(math.radians(-angle)), point))
-                # подъём носка не больше заданного и не больше нужного, чтобы тыльное сгибание не превышало предела
-                forefoot = leg_phase / stance < params['forefootPhase']
-                if not forefoot:
-                    up = min(up, lifted)
-                error = solve(up, ankle if up == 0.0 else None)
-                if not forefoot and math.degrees(q[ankle_row]) > params['maxDorsiDeg']:
-                    low, high = params['toeOffDeg'], up
-                    for _ in range(30):
-                        middle = (low + high) / 2
-                        solve(middle)
-                        if math.degrees(q[ankle_row]) > params['maxDorsiDeg']:
-                            high = middle
-                        else:
-                            low = middle
-                    up = low
-                    error = solve(up)
-                if not forefoot:
-                    lifted = up
-                worst = max(worst, error)
-                robot.set_joint(q, f'{side}_toe_pitch', up if not forefoot else 0.0)
-                guess = q[rows].copy()
-                stance_frames.append(index)
-            swing_frames = [index for index in order if index not in set(stance_frames)]
-            last, first = stance_frames[-1], stance_frames[0]
-            names = ['ankle_pitch', 'ankle_roll', 'hip_yaw']
-            row = {name: robot.index_q[f'{side}_{name}'] for name in names}
-            value = lambda index, name: configurations[index % frames][row[name]]  # noqa: E731
-            start = {name: value(last, name) for name in names}
-            start_rate = {name: (value(last, name) - value(stance_frames[-2], name)) / step_dt for name in names}
-            end = {name: value(first, name) for name in names}
-            end_rate = {name: (value(stance_frames[1], name) - value(first, name)) / step_dt for name in names}
-            duration = (len(swing_frames) + 1) * step_dt
-
-            def relative(index):  # голеностоп относительно тазобедренного сустава
-                pin.framesForwardKinematics(robot.model, robot.data, configurations[index % frames])
-                return (robot.data.oMf[robot.frame[f'{side}_foot']].translation
-                        - robot.data.oMf[robot.frame[f'{side}_hip_yaw_link']].translation)
-            rel_start, rel_end = relative(last), relative(first)
-            # скорости на концах переноса — доля скорости в опоре: так стопа не уходит дальше, чем достаёт нога
-            rel_start_rate = params['swingRateShare'] * (rel_start - relative(stance_frames[-2])) / step_dt
-            rel_end_rate = params['swingRateShare'] * (relative(stance_frames[1]) - rel_end) / step_dt
-            previous = configurations[last].copy()
-            for order_index, index in enumerate(swing_frames):
-                share = (order_index + 1) / (len(swing_frames) + 1)
-                q = configurations[index]
-                q[rows] = previous[rows]
-                for name in ('ankle_roll', 'hip_yaw'):
-                    q[row[name]] = hermite(start[name], start_rate[name], end[name], end_rate[name], share, duration)
-                middle = math.radians(params['midSwingAnkleDeg'])
-                if share < 0.5:
-                    q[row['ankle_pitch']] = hermite(start['ankle_pitch'], start_rate['ankle_pitch'], middle, 0.0, share / 0.5, duration / 2)
-                else:
-                    q[row['ankle_pitch']] = hermite(middle, 0.0, end['ankle_pitch'], end_rate['ankle_pitch'], (share - 0.5) / 0.5, duration / 2)
-                low_limit, high_limit = (math.radians(value) for value in robot.limits[f'{side}_ankle_pitch'])
-                q[row['ankle_pitch']] = min(max(q[row['ankle_pitch']], low_limit), high_limit)
-                _, toes, _ = swing_target(side, times[index] / cycle)
-                robot.set_joint(q, f'{side}_toe_pitch', toes)
-                # перенос в системе тазобедренного сустава: от позы при отрыве к позе при касании, с подъёмом
-                pin.forwardKinematics(robot.model, robot.data, q)
-                pin.updateFramePlacement(robot.model, robot.data, robot.frame[f'{side}_hip_yaw_link'])
-                hip_now = robot.data.oMf[robot.frame[f'{side}_hip_yaw_link']].translation.copy()
-                ankle = hip_now + numpy.array([hermite(rel_start[axis], rel_start_rate[axis], rel_end[axis], rel_end_rate[axis],
-                                                       share, duration) for axis in range(3)])
-                ankle[2] += params['swingLift'] * math.sin(math.pi * share ** params['swingSkew']) ** 2
-                # точка дальше, чем достаёт нога с коленом 8°, подтягивается к тазобедренному суставу
-                pin.forwardKinematics(robot.model, robot.data, q)
-                pin.updateFramePlacement(robot.model, robot.data, robot.frame[f'{side}_hip_yaw_link'])
-                hip = robot.data.oMf[robot.frame[f'{side}_hip_yaw_link']].translation
-                distance = numpy.linalg.norm(ankle - hip)
-                if distance > reach:
-                    ankle = hip + (ankle - hip) * reach / distance
-                    clamped.append(index)
-                worst = max(worst, robot.solve_leg_point(q, side, ankle))
-                previous = q.copy()
-        return configurations, worst
+            targets[index] = [heel_x + x, -params['sway'] * math.cos(2 * math.pi * (phase - stance / 2)), z]
+        return targets, peak, touchdown
+    # высота центра масс: сначала без условия на высоту (её даёт шаблон углов), затем модель сдвигается к ней
+    height_weight = params['comHeightWeight']
+    for _ in range(params['levelRounds']):
+        targets, peak, touchdown = spring_targets()
+        params['comHeightWeight'] = 0.0
+        configurations, worst = builder.solve_tracked(targets)
+        params['comHeightWeight'] = height_weight
+        level = numpy.mean([center_of_mass(robot, q)[2] for q in configurations])
+        params['comMid'] += level - float(targets[:, 2].mean())
+    targets, peak, touchdown = spring_targets()
 
     contacts, phases = [], []
-    for time in times:
-        phase = time / cycle
+    for phase in builder.phases:
         right = 1.0 if phase < stance else 0.0
         left = 1.0 if 0.5 <= phase < 0.5 + stance else 0.0
         contacts.append({'right': right, 'left': left})
         phases.append('опора на правую' if right else ('опора на левую' if left else 'полёт'))
-    # центр давления, заложенный в модель центра масс (мир ROS, x)
-    pressure = numpy.full(frames, numpy.nan)
+    pressure = numpy.full(frames, numpy.nan)  # центр давления, заложенный в модель центра масс (мир ROS, x)
     for index, time in enumerate(times):
         local = time if time < step_time else time - step_time
         if local < contact:
-            heel_x = 0.0 if time < step_time else step
-            pressure[index] = heel_x + params['copStart'] + (params['copEnd'] - params['copStart']) * local / contact
-    bases = targets - numpy.array([0.0, 0.0, 0.07])
+            pressure[index] = (0.0 if time < step_time else step) + cop_profile(params, local / contact)
     balance = []
+    motion = {'configurations': None, 'cycle': cycle, 'advance': stride, 'harmonics': 8}
+    # путь центра масс без высоких гармоник — тот, что увидит обратная динамика после сглаживания
+    smooth_targets = targets.copy()
+    for axis, trend in ((0, stride * builder.phases), (2, 0.0)):
+        spectrum = numpy.fft.rfft(targets[:, axis] - trend)
+        spectrum[motion['harmonics'] + 1:] = 0
+        smooth_targets[:, axis] = numpy.fft.irfft(spectrum, frames) + trend
+
+    def snapped(configurations):
+        """Сглаженные кадры, в которых таз сдвинут так, что центр масс точно идёт по сглаженному пути: иначе
+        миллиметровые расхождения на высоких гармониках дают ложные скачки реакции опоры."""
+        result = configurations
+        for _ in range(3):
+            motion['configurations'] = result
+            result = filtered(robot, motion)
+            for index, q in enumerate(result):
+                center = center_of_mass(robot, q)
+                q[0] += smooth_targets[index, 0] - center[0]
+                q[2] += smooth_targets[index, 2] - center[2]
+        return result
     for round_index in range(params['balanceRounds'] + 1):
-        # таз подбирается так, чтобы центр масс шёл по решению модели
-        for _ in range(4):
-            configurations, worst = build(bases)
-            centers = numpy.array([center_of_mass(robot, q) for q in configurations])
-            bases = bases + (targets - centers)
-        configurations, worst = build(bases)
+        configurations, worst = builder.solve_tracked(targets)
+        configurations = snapped(configurations)
         if round_index == params['balanceRounds']:
             break
         # корпус наклоняется так, чтобы момент количества движения (ось поперёк) менялся, как требует
         # заложенный центр давления; в полёте — не менялся
-        motion = {'configurations': configurations, 'cycle': cycle, 'advance': stride, 'harmonics': 8}
+        motion['configurations'] = configurations
         smoothed = filtered(robot, motion)
         velocities, accelerations = derivatives(robot, motion, smoothed)
         error = numpy.zeros(frames)
@@ -1057,20 +998,21 @@ def run(robot, frames=200):
         spectrum[0] = 0.0
         spectrum[1:] = spectrum[1:] / (params['trunkInertia'] * frequency[1:] ** 2)
         spectrum[9:] = 0.0
-        trunk += math.degrees(1.0) * params['balanceGain'] * numpy.fft.irfft(spectrum, frames)
+        builder.trunk += math.degrees(1.0) * params['balanceGain'] * numpy.fft.irfft(spectrum, frames)
+    centers = numpy.array([center_of_mass(robot, q) for q in configurations])
     note = (f'Скорость {speed:.1f} м/с ({speed * 3.6:.1f} км/ч), двойной шаг {stride:.2f} м за {cycle:.2f} с '
             f'({120 / cycle:.0f} шагов в минуту), опора {contact:.2f} с, полёт {step_time - contact:.2f} с'.replace('.', ',') + '.')
     method = [
-        'Центр масс — по модели «пружинной ноги»: в опоре вертикальная сила растёт и спадает полусинусом (пик '
-        f'{peak / (mass_total * 9.81):.2f} веса тела), горизонтальная направлена вдоль линии от центра давления к центру масс; '
-        'в полёте центр масс летит по параболе. Скорость в середине опоры подобрана так, чтобы за шаг пройти 1,08 м.'
-        .replace('.', ',', 1).replace('1,08 м,', '1,08 м.'),
-        'Стопа касается опоры передней частью (носок опущен на 12°), затем опускается пятка; центр давления идёт '
-        'к пальцам. Пятка снова поднимается, когда тыльное сгибание доходит до 20°, при отрыве носок опущен на 50°. '
-        'В переносе голеностоп движется относительно тазобедренного сустава от позы отрыва к позе касания и '
-        'поднимается к ягодице (до 30 см).',
-        'Таз поворачивается на ±6°, корпус наклонён вперёд на 4° и поворачивается навстречу тазу, руки согнуты в '
-        'локтях около 85° и машут на ±30°.',
+        'Углы бедра, колена и голеностопа стремятся к шаблону бега человека; положение таза и суставы ног '
+        'находятся для каждого кадра наименьшими квадратами вместе с условиями опоры и путём центра масс.',
+        'Путь центра масс — модель «пружинной ноги»: в опоре вертикальная сила растёт и спадает полусинусом (пик '
+        f'{peak / (mass_total * 9.81):.2f} веса тела), горизонтальная направлена вдоль линии от центра давления к центру '
+        'масс; в полёте центр масс летит по параболе. Средняя высота центра масс — та, что даёт шаблон углов.'
+        .replace('.', ',', 1),
+        'Стопа касается опоры пяткой, перекатывается на всю стопу, затем поднимается пятка — стопа поворачивается '
+        'вокруг головок плюсневых костей, пальцы на опоре. Центр давления идёт от пятки к пальцам.',
+        'Таз поворачивается на ±6°, корпус наклонён вперёд на 4° и дополнительно наклоняется так, чтобы '
+        'уравновесить момент количества движения; руки согнуты в локтях около 85° и машут на ±30°.',
         'Моменты — обратная динамика (Pinocchio). В полёте реакций нет: моменты в суставах посчитаны для свободно '
         'летящего тела (ускорение таза — из уравнений движения, а не из кинематики). Кинематика сглажена до 8 '
         'гармоник цикла (11 Гц).',
@@ -1078,9 +1020,12 @@ def run(robot, frames=200):
     return {'name': 'run', 'title': 'Бег 3,0 м/с (10,8 км/ч)', 'note': note, 'method': method, 'cycle': cycle,
             'advance': stride, 'configurations': configurations, 'contacts': contacts, 'phases': phases,
             'ikError': worst, 'params': params, 'harmonics': 8,
-            'extra': {'balanceErrorNm': [round(value, 1) for value in balance], 'trunkPitchDeg': [round(float(trunk.min()), 1), round(float(trunk.max()), 1)],
-                      'swingClampedFrames': len(set(clamped)), 'peakForceBW': round(peak / (mass_total * 9.81), 3), 'touchdownSpeed': round(float(touchdown[2]), 3),
-                      'comRange': [round(float(targets[:, 2].min()), 4), round(float(targets[:, 2].max()), 4)]}}
+            'extra': {'balanceErrorNm': [round(value, 1) for value in balance],
+                      'trunkPitchDeg': [round(float(builder.trunk.min()), 1), round(float(builder.trunk.max()), 1)],
+                      'peakForceBW': round(peak / (mass_total * 9.81), 3), 'touchdownSpeed': round(float(touchdown[2]), 3),
+                      'comMid': round(float(params['comMid']), 4),
+                      'comTarget': [round(float(targets[:, 2].min()), 4), round(float(targets[:, 2].max()), 4)],
+                      'comError': round(float(numpy.abs(centers - targets)[:, [0, 2]].max()), 4)}}
 
 
 # ---------------------------------------------------------------- динамика
