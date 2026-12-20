@@ -139,6 +139,7 @@ SHOULDER_MUSCLES = {	# Seth 2019
     'left_infraspinatus_muscle': 967.4 + 1037.4,
     'left_subscapularis': 540.4 + 609.0 + 854.0,
     'left_teres_minor': 695.8,
+    'left_latissimus_dorsi': 201.6 + 315.0 + 270.2,	# три части в модели Seth; сетка — BodyParts3D 3.0
 }
 ELBOW_MUSCLES = {	# arm26 / Holzbaur 2005; через плечевой сустав проходят длинная головка трёхглавой и двуглавая
     'long_head_of_left_biceps_brachii': 624.3,
@@ -155,6 +156,8 @@ TRICEPS_SURAE = ['left_soleus', 'medial_head_of_left_gastrocnemius', 'lateral_he
 
 LUMBAR = ['first_lumbar_vertebra', 'second_lumbar_vertebra', 'third_lumbar_vertebra', 'fourth_lumbar_vertebra',
           'fifth_lumbar_vertebra', 'twelfth_thoracic_vertebra']
+LOWER_BACK = ['seventh_thoracic_vertebra', 'eighth_thoracic_vertebra', 'ninth_thoracic_vertebra',
+              'tenth_thoracic_vertebra', 'eleventh_thoracic_vertebra'] + LUMBAR + ['left_hip_bone']
 FOOT_GROUPS = ('ossa tarsi', 'ossa metatarsi', 'ossa digitorum pedis', 'ossa sesamoidea pedis')
 
 # суставы схемы: кость с центром сустава и мышцы, которые могут через него проходить
@@ -453,6 +456,9 @@ PATHS = {
     'left_infraspinatus_muscle': (['left_scapula'], [], ['left_humerus:tubercles']),
     'left_subscapularis': (['left_scapula'], [], ['left_humerus:tubercles']),
     'left_teres_minor': (['left_scapula'], [], ['left_humerus:tubercles']),
+    # широчайшая: от остистых отростков T7–L5 и подвздошного гребня, через нижний угол лопатки (мышца
+    # лежит на нём) к гребню малого бугорка плечевой кости
+    'left_latissimus_dorsi': (LOWER_BACK, ['belly_scapula'], ['left_humerus']),
     'long_head_of_left_biceps_brachii': (['left_scapula'], [], ['radial_tuberosity']),
     'short_head_of_left_biceps_brachii': (['coracoid'], [], ['radial_tuberosity']),
     'left_brachialis': (['left_humerus'], [], ['left_ulna:proximal']),
@@ -690,6 +696,10 @@ class MuscleGeometry:
         for via in vias:
             if via == 'belly_low':
                 result.append((points[points[:, 1] < points[:, 1].min() + 0.03].mean(axis=0), 'left_tibia'))
+            elif via == 'belly_scapula':	# часть мышцы в 3 см от нижнего угла лопатки
+                scapula = self.tree('left_scapula').data
+                angle = scapula[scapula[:, 1].argmin()]
+                result.append((points[numpy.linalg.norm(points - angle, axis=1) < 0.03].mean(axis=0), 'left_scapula'))
             else:
                 result.append((self.landmarks[via], LANDMARK_BONE[via]))
         target = insertion[0]

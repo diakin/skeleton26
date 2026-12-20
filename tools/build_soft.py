@@ -3,7 +3,11 @@
 skeleton26, этап 8: хрящи, связки и мышцы из BodyParts3D.
 
 Использование:
-    python3 tools/build_soft.py <каталог BodyParts3D>
+    python3 tools/build_soft.py <каталог BodyParts3D 4.0> [<каталог BodyParts3D 3.0>]
+
+С каталогом 3.0 в слой добавляются структуры выпуска 3.0, которых нет в 4.0 (широчайшая мышца спины,
+мышцы брюшной стенки, жевательные, мимические и др.), перенесённые на скелет 4.0 программой
+tools/bp3d30_align.py (сначала запустить её: нужен data/bp3d30_transform.json).
 
 Нужны data/skeleton.json и meshes/skeleton.bin (этапы 2–3). Выход:
     data/soft.json     — структуры: латинское и английское название, система, сторона, область,
@@ -61,16 +65,22 @@ MUSCLE = {		# английское (без стороны) -> латинское
     'rhomboid major': 'rhomboideus major', 'rhomboid minor': 'rhomboideus minor',
     'lumbrical': 'lumbricalis', 'plantar interosseous': 'interosseus plantaris', 'dorsal interosseous': 'interosseus dorsalis',
     'palmar interosseous': 'interosseus palmaris',
+    'internal oblique': 'obliquus internus abdominis', 'medial pterygoid': 'pterygoideus medialis',
+    'lateral pterygoid': 'pterygoideus lateralis', 'multifidus': 'multifidus',
 }
+VENTER = {'frontalis': ('occipitofrontalis', 'venter frontalis'), 'occipitalis': ('occipitofrontalis', 'venter occipitalis')}
 PLURAL = {		# группы мышц — «Musculi …»
     'external intercostal muscle': 'intercostales externi', 'internal intercostal muscle': 'intercostales interni',
     'innermost intercostal muscle': 'intercostales intimi', 'cervical rotator': 'rotatores cervicis',
     'thoracic rotator': 'rotatores thoracis', 'lumbar rotator': 'rotatores lumborum',
     'lateral lumbar intertransversarius': 'intertransversarii laterales lumborum',
     'medial lumbar intertransversarius': 'intertransversarii mediales lumborum',
-    'interspinalis thoracis': 'interspinales thoracis',
+    'interspinalis thoracis': 'interspinales thoracis', 'set of dorsal interossei': 'interossei dorsales',
+    'set of interspinales thoracis': 'interspinales thoracis',
+    'set of lateral lumbar intertransversarius muscles': 'intertransversarii laterales lumborum',
+    'set of medial lumbar intertransversarius muscles': 'intertransversarii mediales lumborum',
 }
-NO_PREFIX = {'diaphragm': 'Diaphragma', 'platysma': 'Platysma'}
+NO_PREFIX = {'diaphragm': 'Diaphragma', 'platysma': 'Platysma', 'aponeurosis of epicranius': 'Aponeurosis epicranialis'}
 NEUTER = {'platysma'}
 PART = {'clavicular': 'pars clavicularis', 'acromial': 'pars acromialis', 'spinal': 'pars spinalis',
         'descending': 'pars descendens', 'transverse': 'pars transversa', 'ascending': 'pars ascendens',
@@ -78,11 +88,12 @@ PART = {'clavicular': 'pars clavicularis', 'acromial': 'pars acromialis', 'spina
         'pubic': 'pars pubica', 'costal': 'pars costalis', 'lumbar': 'pars lumbalis', 'sternal': 'pars sternalis',
         'superficial': 'pars superficialis', 'deep': 'pars profunda', 'straight': 'pars recta',
         'oblique': 'pars obliqua', 'superior oblique': 'pars obliqua superior', 'inferior oblique': 'pars obliqua inferior',
-        'vertical intermediate': 'pars verticalis'}
+        'vertical intermediate': 'pars verticalis', 'orbital': 'pars orbitalis', 'palpebral': 'pars palpebralis'}
 HEAD = {'long': 'caput longum', 'short': 'caput breve', 'lateral': 'caput laterale', 'medial': 'caput mediale',
         'humeral': 'caput humerale', 'ulnar': 'caput ulnare', 'radial': 'caput radiale', 'oblique': 'caput obliquum',
         'transverse': 'caput transversum', 'humero-ulnar': 'caput humeroulnare', 'deep': 'caput profundum',
-        'superficial': 'caput superficiale'}
+        'superficial': 'caput superficiale', 'upper': 'caput superius', 'lower': 'caput inferius'}
+BELLY = {'anterior': 'venter anterior', 'posterior': 'venter posterior'}
 SIDE_M = {'right': 'dexter', 'left': 'sinister'}
 SIDE_MP = {'right': 'dextri', 'left': 'sinistri'}
 LIMB = {('hand', 'right'): 'manus dextrae', ('hand', 'left'): 'manus sinistrae',
@@ -101,7 +112,8 @@ LIGAMENT = {'interosseous membrane of forearm': ('Membrana interossea antebrachi
             'median thyrohyoid ligament': ('Ligamentum thyrohyoideum medianum', 'n'),
             'median cricothyroid ligament': ('Ligamentum cricothyroideum medianum', 'n'),
             'hyo-epiglottic ligament': ('Ligamentum hyoepiglotticum', 'n'),
-            'thyro-epiglottic ligament': ('Ligamentum thyroepiglotticum', 'n'), 'vocal ligament': ('Ligamentum vocale', 'n')}
+            'thyro-epiglottic ligament': ('Ligamentum thyroepiglotticum', 'n'), 'vocal ligament': ('Ligamentum vocale', 'n'),
+            'inguinal ligament': ('Ligamentum inguinale', 'n')}
 SIDE_ADJ = {('right', 'f'): 'dextra', ('left', 'f'): 'sinistra', ('right', 'n'): 'dextrum', ('left', 'n'): 'sinistrum',
             ('right', 'm'): 'dexter', ('left', 'm'): 'sinister'}
 VERTEBRA = {'axis': 'C2'}
@@ -140,14 +152,16 @@ def latin_muscle(english):
     """(латынь, сторона, признак неуверенности)"""
     text = english
     part = None
-    match = re.match(r'^([a-z\- ]+?) (part|head) of (.+)$', text)
+    match = re.match(r'^([a-z\- ]+?) (part|head|belly) of (.+)$', text)
     if match:
         adjective, kind, text = match.groups()
-        table = PART if kind == 'part' else HEAD
+        table = {'part': PART, 'head': HEAD, 'belly': BELLY}[kind]
         part = table.get(adjective)
         if part is None:
             part = f'{"pars" if kind == "part" else "caput"} {adjective}'
     side, text = split_side(text)
+    if text in VENTER:
+        text, part = VENTER[text]
     limb = None
     match = re.match(r'^(.+) of (hand|foot)$', text)
     if match:
@@ -159,6 +173,8 @@ def latin_muscle(english):
     if text in NO_PREFIX:
         latin = NO_PREFIX[text]
     elif text in PLURAL:
+        if limb:
+            return 'Musculi ' + PLURAL[text] + f' {LIMB[(limb, side)]}', side
         latin = 'Musculi ' + PLURAL[text] + (f' {SIDE_MP[side]}' if side else '')
         return latin, side
     else:
@@ -176,6 +192,8 @@ def latin_muscle(english):
 
 def latin_cartilage(english):
     side, text = split_side(english)
+    if text == 'eighth to tenth costal cartilages':
+        return f'Cartilagines costales VIII–X {"sinistrae" if side == "left" else "dextrae"}', side
     match = re.match(r'^(first|second|third|fourth|fifth|sixth|seventh) costal cartilage$', text)
     if match:
         return f'Cartilago costalis {ROMAN[ORD[match.group(1)]]} {SIDE_ADJ[(side, "f")]}', side
@@ -289,6 +307,69 @@ def select_structures(root, boneMeshes):
     return structures
 
 
+DUPLICATE_DISTANCE = 0.003	# вершина хряща 3.0 повторяет хрящ 4.0, если ближе 3 мм к нему
+NASAL_DUPLICATE = 0.5		# часть хрящей носа 3.0 — дубликат, если таких вершин больше половины
+MIN_PART = 30			# связные части сетки меньше 30 вершин — обрывки, не берутся
+
+
+def structures_30(root, root30, structures):
+    """Структуры BodyParts3D 3.0, которых нет в 4.0, в исходных координатах 4.0 (мм).
+
+    Рёберные хрящи 3.0 — одна сетка на сторону: сросшиеся хрящи VIII–X (рёберная дуга) и обрывки; берётся
+    основная часть без вершин, повторяющих хрящи I–VII из 4.0 (6–8 % вершин). Хрящи носа 3.0 — одна
+    сетка; берутся части, которых нет среди хрящей носа 4.0."""
+    import bp3d30_align
+    objDir = os.path.join(root, 'isa_BP3D_4.0_obj_99')
+
+    def tree_of(words):
+        points = [read_obj(os.path.join(objDir, element + '.obj'))[0] / 1000.0 for structure in structures
+                  if any(word in structure['english'] for word in words) for element in structure['meshes']]
+        return cKDTree(numpy.vstack(points))
+    costalTree = tree_of(['costal cartilage'])
+    nasalTree = tree_of(['nasal cartilage', 'alar cartilage'])
+    result = []
+    for item in bp3d30_align.supplement(root, root30):
+        english = item['english']
+        if item['coveredBy']:
+            print(f'3.0: {english} — в 4.0 есть целиком ({item["coveredBy"]})')
+            continue
+        vertices, faces = item['vertices'], item['faces']
+        source = [f"3.0:{item['fma']}"]
+        if english.endswith('costal cartilage') or english == 'set of nasal cartilages':
+            costal = english.endswith('costal cartilage')
+            for part in bp3d30_align.components(len(vertices), faces):
+                if len(part) < MIN_PART:
+                    continue
+                near = (costalTree if costal else nasalTree).query(vertices[part])[0] < DUPLICATE_DISTANCE
+                if costal:
+                    part = part[~near]
+                elif near.mean() > NASAL_DUPLICATE:
+                    print(f'3.0: {english} — часть {len(part)} вершин есть в 4.0')
+                    continue
+                index = numpy.full(len(vertices), -1)
+                index[part] = numpy.arange(len(part))
+                partFaces = index[faces[(index[faces] >= 0).all(axis=1)]]
+                points = vertices[part]
+                if costal:
+                    name = f'{english.split()[0]} eighth to tenth costal cartilages'
+                else:
+                    name = f'{"left" if points[:, 0].mean() > 0 else "right"} nasal cartilage'
+                print(f'3.0: {english} — часть {len(part)} вершин → {name}')
+                result.append({'system': 'cartilago', 'fma': item['fma'], 'english': name, 'meshes': source,
+                               'raw': (points * 1000.0, partFaces)})
+            continue
+        if 'disk' in english:
+            system = 'cartilago'
+        elif 'ligament' in english:
+            system = 'ligamentum'
+        else:
+            system = 'musculus'
+        print(f'3.0: {english} — добавлена ({len(vertices)} вершин)')
+        result.append({'system': system, 'fma': item['fma'], 'english': english, 'meshes': source,
+                       'raw': (vertices * 1000.0, faces)})
+    return result
+
+
 def with_paths(bones, parentIndex):
     """Кости и все кости на путях между ними по дереву (через общего предка)."""
     def chain(bone):
@@ -337,6 +418,8 @@ def main():
         boneMeshes.extend(entry['meshes'])
 
     structures = select_structures(root, boneMeshes)
+    if len(sys.argv) > 2:
+        structures += structures_30(root, sys.argv[2], structures)
     out = bytearray()
     records = []
     unsure = []
@@ -354,7 +437,10 @@ def main():
             continue
         vertexList, faceList, base = [], [], 0
         for element in structure['meshes']:
-            vertices, faces = read_obj(os.path.join(objDir, element + '.obj'))
+            if 'raw' in structure:
+                vertices, faces = structure['raw']
+            else:
+                vertices, faces = read_obj(os.path.join(objDir, element + '.obj'))
             model = numpy.stack([vertices[:, 0], vertices[:, 2] - transform['zMin_mm'], -vertices[:, 1]], axis=1) / 1000.0
             model -= shift
             target = max(MIN_TRIANGLES, int(len(faces) * KEEP[system]))
@@ -448,7 +534,11 @@ def main():
         })
     with open(os.path.join(REPO, 'meshes', 'soft.bin'), 'wb') as target:
         target.write(out)
-    summary = {'source': 'BodyParts3D 4.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0)',
+    origin = 'BodyParts3D 4.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0)'
+    if len(sys.argv) > 2:
+        origin = ('BodyParts3D 4.0 и 3.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0); структуры 3.0 '
+                  'перенесены на скелет 4.0 (tools/bp3d30_align.py), у них source — «3.0:FMA…»')
+    summary = {'source': origin,
                'unit': UNIT, 'meshFile': 'meshes/soft.bin', 'structures': records}
     with open(os.path.join(REPO, 'data', 'soft.json'), 'w') as target:
         json.dump(summary, target, ensure_ascii=False, indent=1)
