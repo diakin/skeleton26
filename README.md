@@ -20,12 +20,13 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
   [docs/STAGE3.md](docs/STAGE3.md).
 - Этапы 4–7 (страница, позы и перетаскивание, пересечения, вывод в glTF/BVH/PNG) — сделаны,
   [docs/VIEWER.md](docs/VIEWER.md).
-- Этап 8 (хрящи, связки, мышцы) — сделан: 456 мышц и их частей, 52 хряща и диска, 22 связки
-  из BodyParts3D, идут за позой, [docs/STAGE8.md](docs/STAGE8.md). Из них 78 структур, которых нет в
+- Этап 8 (хрящи, связки, мышцы) — сделан: 456 мышц и их частей, 56 хрящей, дисков и менисков,
+  22 связки, идут за позой, [docs/STAGE8.md](docs/STAGE8.md). Из них 78 структур, которых нет в
   BodyParts3D 4.0 (широчайшая мышца спины, мышцы живота, жевательные, мимические и др.), взяты из
-  выпуска 3.0 той же базы и перенесены на скелет 4.0: [docs/BP3D30.md](docs/BP3D30.md).
-- Этап 9 (ветка `z-anatomy`): недостающие мышцы, связки и хрящи из Z-Anatomy — 398 структур
-  (капсулы и связки суставов, мениски, мышцы, которых нет в BodyParts3D), отдельным
+  выпуска 3.0 той же базы и перенесены на скелет 4.0: [docs/BP3D30.md](docs/BP3D30.md). Мениски —
+  из Human Reference Atlas (CC BY 4.0): [docs/HRA_KNEE.md](docs/HRA_KNEE.md).
+- Этап 9 (ветка `z-anatomy`): недостающие мышцы, связки и хрящи из Z-Anatomy — 394 структуры
+  (капсулы и связки суставов, мышцы, которых нет в BodyParts3D), отдельным
   слоем под CC BY-SA 4.0, [docs/STAGE9.md](docs/STAGE9.md); выбор источника — [docs/SOURCES.md](docs/SOURCES.md).
 - Минимальная кинематическая схема человекообразного двуногого робота по данным скелета —
   18 степеней свободы, размеры и пределы из skeleton26, URDF: [docs/ROBOT_MINIMAL.md](docs/ROBOT_MINIMAL.md).
@@ -45,7 +46,7 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 
 | Вопрос | Решение |
 |---|---|
-| Кости | BodyParts3D 4.0 (CC BY 4.0); недостающие в 4.0 мышцы — из BodyParts3D 3.0 (CC BY 4.0) |
+| Кости | BodyParts3D 4.0 (CC BY 4.0); недостающие в 4.0 мышцы — из BodyParts3D 3.0 (CC BY 4.0); мениски — Human Reference Atlas (CC BY 4.0) |
 | Суставы, оси, пределы | вычисляются по костям, сверка с OpenSim (Rajagopal 2016, Bruno spine_ribcage) и MyoSuite (кисть) — только числа |
 | Просмотр | страница в браузере, Three.js из репозитория (работает без интернета); Chrome 109 (Windows 7) и новый Chrome |
 | Кисть и стопа | максимально подробно: каждая кость запястья и предплюсны — отдельное тело с малыми движениями, все фаланги, сесамовидные |
@@ -58,7 +59,7 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 | код (`tools/`, `web/src/`) | CC0 1.0 (общественное достояние) или MIT — на выбор, [LICENSE](LICENSE) |
 | собранная страница `web/dist/skeleton26.html` | наш код (CC0 / MIT) + Three.js (MIT, © three.js authors) + данные и сетки (см. ниже), в ветке `z-anatomy` — и слой Z-Anatomy (CC BY-SA 4.0) |
 | свои данные (`data/`): таблицы костей, суставов, пределов, позы | CC0 1.0, [data/LICENSE](data/LICENSE) |
-| сетки костей и слой мягких тканей BodyParts3D (`meshes/`) | CC BY 4.0, [meshes/LICENSE](meshes/LICENSE), авторство — [ATTRIBUTION.md](ATTRIBUTION.md) |
+| сетки костей и слой мягких тканей BodyParts3D (`meshes/`; мениски — производные Human Reference Atlas) | CC BY 4.0, [meshes/LICENSE](meshes/LICENSE), авторство — [ATTRIBUTION.md](ATTRIBUTION.md) |
 | слой мягких тканей Z-Anatomy (`meshes/z-anatomy/`, ветка `z-anatomy`) | CC BY-SA 4.0, [meshes/z-anatomy/LICENSE](meshes/z-anatomy/LICENSE), [README](meshes/z-anatomy/README.md) |
 
 Сетки Z-Anatomy (CC BY-SA) лежат только в `meshes/z-anatomy/` и на лицензию остальных файлов не

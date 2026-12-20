@@ -21,7 +21,7 @@ export const SYSTEMS = [
 ];
 
 export const SOURCES = {
-  bp3d: { label: 'BodyParts3D', license: 'CC BY 4.0', credit: 'BodyParts3D, © The Database Center for Life Science, CC BY 4.0' },
+  bp3d: { label: 'BodyParts3D', license: 'CC BY 4.0', credit: 'BodyParts3D, © The Database Center for Life Science, CC BY 4.0; мениски — Human Reference Atlas (HuBMAP CCF 3D Reference Object Library, Visible Human Male), CC BY 4.0' },
   za: { label: 'Z-Anatomy', license: 'CC BY-SA 4.0', credit: 'Z-Anatomy — The libre 3D atlas of anatomy, CC BY-SA 4.0 (на основе BodyParts3D, © DBCLS)' },
 };
 

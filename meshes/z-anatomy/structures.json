@@ -12,8 +12,8 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.06567,
-    0.16409,
+    0.06566,
+    0.16426,
     -0.03965
    ],
    "bones": [
@@ -29,10 +29,10 @@
    ],
    "mesh": {
     "vertexOffset": 0,
-    "vertexCount": 944,
-    "skinOffset": 5664,
-    "indexOffset": 8496,
-    "indexCount": 5655
+    "vertexCount": 947,
+    "skinOffset": 5682,
+    "indexOffset": 8524,
+    "indexCount": 5673
    },
    "source": "Calcaneal tendon.l",
    "license": "CC BY-SA 4.0",
@@ -46,9 +46,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.06614,
-    0.16408,
-    -0.03981
+    -0.0661,
+    0.16422,
+    -0.03979
    ],
    "bones": [
     "right_tibia",
@@ -62,11 +62,11 @@
     "right_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 19808,
-    "vertexCount": 944,
-    "skinOffset": 25472,
-    "indexOffset": 28304,
-    "indexCount": 5652
+    "vertexOffset": 19872,
+    "vertexCount": 948,
+    "skinOffset": 25560,
+    "indexOffset": 28404,
+    "indexCount": 5676
    },
    "source": "Calcaneal tendon.r",
    "license": "CC BY-SA 4.0",
@@ -80,9 +80,9 @@
    "side": "left",
    "region": "cranium",
    "center": [
-    0.01602,
-    1.59806,
-    0.04291
+    0.01601,
+    1.59804,
+    0.04289
    ],
    "bones": [
     "sphenoid_bone"
@@ -91,11 +91,11 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 39608,
-    "vertexCount": 77,
-    "skinOffset": 40070,
-    "indexOffset": 40304,
-    "indexCount": 462
+    "vertexOffset": 39756,
+    "vertexCount": 78,
+    "skinOffset": 40224,
+    "indexOffset": 40460,
+    "indexCount": 468
    },
    "source": "Common tendinous ring.l",
    "license": "CC BY-SA 4.0",
@@ -109,9 +109,9 @@
    "side": "right",
    "region": "cranium",
    "center": [
-    -0.01757,
-    1.59824,
-    0.04304
+    -0.01755,
+    1.59822,
+    0.04301
    ],
    "bones": [
     "sphenoid_bone"
@@ -120,11 +120,11 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 41228,
-    "vertexCount": 77,
-    "skinOffset": 41690,
-    "indexOffset": 41924,
-    "indexCount": 462
+    "vertexOffset": 41396,
+    "vertexCount": 78,
+    "skinOffset": 41864,
+    "indexOffset": 42100,
+    "indexCount": 468
    },
    "source": "Common tendinous ring.r",
    "license": "CC BY-SA 4.0",
@@ -138,8 +138,8 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.26937,
-    0.81537,
+    0.26951,
+    0.8155,
     0.0505
    ],
    "bones": [
@@ -159,11 +159,11 @@
     "left_fourth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 42848,
-    "vertexCount": 301,
-    "skinOffset": 44654,
-    "indexOffset": 45560,
-    "indexCount": 1758
+    "vertexOffset": 43036,
+    "vertexCount": 303,
+    "skinOffset": 44854,
+    "indexOffset": 45764,
+    "indexCount": 1770
    },
    "source": "Dorsal interossei muscles of hand.l",
    "license": "CC BY-SA 4.0"
@@ -176,9 +176,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.26977,
-    0.81568,
-    0.05048
+    -0.26991,
+    0.81561,
+    0.05053
    ],
    "bones": [
     "right_second_metacarpal_bone",
@@ -198,11 +198,11 @@
     "right_fourth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 49076,
-    "vertexCount": 301,
-    "skinOffset": 50882,
-    "indexOffset": 51788,
-    "indexCount": 1758
+    "vertexOffset": 49304,
+    "vertexCount": 303,
+    "skinOffset": 51122,
+    "indexOffset": 52032,
+    "indexCount": 1770
    },
    "source": "Dorsal interossei muscles of hand.r",
    "license": "CC BY-SA 4.0"
@@ -234,10 +234,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 55304,
+    "vertexOffset": 55572,
     "vertexCount": 81,
-    "skinOffset": 55790,
-    "indexOffset": 56036,
+    "skinOffset": 56058,
+    "indexOffset": 56304,
     "indexCount": 474
    },
    "source": "Extensor retinaculum of wrist.l",
@@ -270,10 +270,10 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 56984,
+    "vertexOffset": 57252,
     "vertexCount": 81,
-    "skinOffset": 57470,
-    "indexOffset": 57716,
+    "skinOffset": 57738,
+    "indexOffset": 57984,
     "indexCount": 474
    },
    "source": "Extensor retinaculum of wrist.r",
@@ -287,9 +287,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.04641,
-    0.03498,
-    -0.02585
+    0.0464,
+    0.03484,
+    -0.02592
    ],
    "bones": [
     "left_tibia",
@@ -302,11 +302,11 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 58664,
-    "vertexCount": 151,
-    "skinOffset": 59570,
-    "indexOffset": 60024,
-    "indexCount": 894
+    "vertexOffset": 58932,
+    "vertexCount": 152,
+    "skinOffset": 59844,
+    "indexOffset": 60300,
+    "indexCount": 900
    },
    "source": "Flexor retinaculum of ankle.l",
    "license": "CC BY-SA 4.0"
@@ -319,9 +319,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.04641,
-    0.03602,
-    -0.0258
+    -0.0464,
+    0.0362,
+    -0.02584
    ],
    "bones": [
     "right_tibia",
@@ -333,11 +333,11 @@
     "right_talus"
    ],
    "mesh": {
-    "vertexOffset": 61812,
-    "vertexCount": 151,
-    "skinOffset": 62718,
-    "indexOffset": 63172,
-    "indexCount": 894
+    "vertexOffset": 62100,
+    "vertexCount": 152,
+    "skinOffset": 63012,
+    "indexOffset": 63468,
+    "indexCount": 900
    },
    "source": "Flexor retinaculum of ankle.r",
    "license": "CC BY-SA 4.0"
@@ -361,10 +361,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 64960,
+    "vertexOffset": 65268,
     "vertexCount": 23,
-    "skinOffset": 65098,
-    "indexOffset": 65168,
+    "skinOffset": 65406,
+    "indexOffset": 65476,
     "indexCount": 78
    },
    "source": "Iliopectineal arch.l",
@@ -390,10 +390,10 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 65324,
+    "vertexOffset": 65632,
     "vertexCount": 62,
-    "skinOffset": 65696,
-    "indexOffset": 65884,
+    "skinOffset": 66004,
+    "indexOffset": 66192,
     "indexCount": 360
    },
    "source": "Iliopectineal arch.r",
@@ -408,9 +408,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.13684,
-    0.75259,
-    0.00228
+    0.13674,
+    0.75139,
+    0.00227
    ],
    "bones": [
     "left_hip_bone",
@@ -424,11 +424,11 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 66604,
-    "vertexCount": 10463,
-    "skinOffset": 129382,
-    "indexOffset": 160772,
-    "indexCount": 62826
+    "vertexOffset": 66912,
+    "vertexCount": 10508,
+    "skinOffset": 129960,
+    "indexOffset": 161484,
+    "indexCount": 63096
    },
    "source": "Iliotibial tract.l",
    "license": "CC BY-SA 4.0",
@@ -442,9 +442,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.13633,
-    0.74567,
-    0.00276
+    -0.13626,
+    0.74508,
+    0.00277
    ],
    "bones": [
     "right_hip_bone",
@@ -458,11 +458,11 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 286424,
-    "vertexCount": 10463,
-    "skinOffset": 349202,
-    "indexOffset": 380592,
-    "indexCount": 62826
+    "vertexOffset": 287676,
+    "vertexCount": 10508,
+    "skinOffset": 350724,
+    "indexOffset": 382248,
+    "indexCount": 63096
    },
    "source": "Iliotibial tract.r",
    "license": "CC BY-SA 4.0",
@@ -489,10 +489,10 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 506244,
+    "vertexOffset": 508440,
     "vertexCount": 70,
-    "skinOffset": 506664,
-    "indexOffset": 506876,
+    "skinOffset": 508860,
+    "indexOffset": 509072,
     "indexCount": 408
    },
    "source": "Inferior extensor retinaculum of ankle.l",
@@ -519,10 +519,10 @@
     "right_fibula"
    ],
    "mesh": {
-    "vertexOffset": 507692,
+    "vertexOffset": 509888,
     "vertexCount": 70,
-    "skinOffset": 508112,
-    "indexOffset": 508324,
+    "skinOffset": 510308,
+    "indexOffset": 510520,
     "indexCount": 408
    },
    "source": "Inferior extensor retinaculum of ankle.r",
@@ -549,10 +549,10 @@
     "left_fifth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 509140,
+    "vertexOffset": 511336,
     "vertexCount": 32,
-    "skinOffset": 509332,
-    "indexOffset": 509428,
+    "skinOffset": 511528,
+    "indexOffset": 511624,
     "indexCount": 105
    },
    "source": "Inferior fibular retinaculum.l",
@@ -579,10 +579,10 @@
     "right_fifth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 509640,
+    "vertexOffset": 511836,
     "vertexCount": 32,
-    "skinOffset": 509832,
-    "indexOffset": 509928,
+    "skinOffset": 512028,
+    "indexOffset": 512124,
     "indexCount": 105
    },
    "source": "Inferior fibular retinaculum.r",
@@ -596,9 +596,9 @@
    "side": "left",
    "region": "columna vertebralis",
    "center": [
-    0.00287,
-    1.4852,
-    -0.04019
+    0.00286,
+    1.4851,
+    -0.04018
    ],
    "bones": [
     "seventh_cervical_vertebra",
@@ -616,11 +616,11 @@
     "fourth_cervical_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 510140,
-    "vertexCount": 107,
-    "skinOffset": 510782,
-    "indexOffset": 511104,
-    "indexCount": 570
+    "vertexOffset": 512336,
+    "vertexCount": 108,
+    "skinOffset": 512984,
+    "indexOffset": 513308,
+    "indexCount": 576
    },
    "source": "Interspinales colli muscles.l",
    "license": "CC BY-SA 4.0"
@@ -634,8 +634,8 @@
    "region": "columna vertebralis",
    "center": [
     -0.00417,
-    1.48396,
-    -0.04005
+    1.48406,
+    -0.04003
    ],
    "bones": [
     "seventh_cervical_vertebra",
@@ -653,11 +653,11 @@
     "axis"
    ],
    "mesh": {
-    "vertexOffset": 512244,
-    "vertexCount": 107,
-    "skinOffset": 512886,
-    "indexOffset": 513208,
-    "indexCount": 570
+    "vertexOffset": 514460,
+    "vertexCount": 108,
+    "skinOffset": 515108,
+    "indexOffset": 515432,
+    "indexCount": 576
    },
    "source": "Interspinales colli muscles.r",
    "license": "CC BY-SA 4.0"
@@ -690,10 +690,10 @@
     "second_lumbar_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 514348,
+    "vertexOffset": 516584,
     "vertexCount": 132,
-    "skinOffset": 515140,
-    "indexOffset": 515536,
+    "skinOffset": 517376,
+    "indexOffset": 517772,
     "indexCount": 726
    },
    "source": "Interspinales lumborum muscles.l",
@@ -727,10 +727,10 @@
     "second_lumbar_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 516988,
+    "vertexOffset": 519224,
     "vertexCount": 131,
-    "skinOffset": 517774,
-    "indexOffset": 518168,
+    "skinOffset": 520010,
+    "indexOffset": 520404,
     "indexCount": 726
    },
    "source": "Interspinales lumborum muscles.r",
@@ -757,10 +757,10 @@
     "left_patella"
    ],
    "mesh": {
-    "vertexOffset": 519620,
+    "vertexOffset": 521856,
     "vertexCount": 62,
-    "skinOffset": 519992,
-    "indexOffset": 520180,
+    "skinOffset": 522228,
+    "indexOffset": 522416,
     "indexCount": 360
    },
    "source": "Lateral patellar retinaculum.l",
@@ -787,10 +787,10 @@
     "right_patella"
    ],
    "mesh": {
-    "vertexOffset": 520900,
+    "vertexOffset": 523136,
     "vertexCount": 62,
-    "skinOffset": 521272,
-    "indexOffset": 521460,
+    "skinOffset": 523508,
+    "indexOffset": 523696,
     "indexCount": 360
    },
    "source": "Lateral patellar retinaculum.r",
@@ -804,9 +804,9 @@
    "side": "left",
    "region": "thorax",
    "center": [
-    0.04143,
-    1.28167,
-    -0.0556
+    0.04142,
+    1.28171,
+    -0.05564
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -841,11 +841,11 @@
     "left_eighth_rib"
    ],
    "mesh": {
-    "vertexOffset": 522180,
-    "vertexCount": 594,
-    "skinOffset": 525744,
-    "indexOffset": 527528,
-    "indexCount": 3474
+    "vertexOffset": 524416,
+    "vertexCount": 596,
+    "skinOffset": 527992,
+    "indexOffset": 529780,
+    "indexCount": 3486
    },
    "source": "Levatores breves costarum.l",
    "license": "CC BY-SA 4.0"
@@ -858,9 +858,9 @@
    "side": "right",
    "region": "thorax",
    "center": [
-    -0.04289,
-    1.28203,
-    -0.05609
+    -0.04287,
+    1.28157,
+    -0.05605
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -895,11 +895,11 @@
     "right_eighth_rib"
    ],
    "mesh": {
-    "vertexOffset": 534476,
-    "vertexCount": 596,
-    "skinOffset": 538052,
-    "indexOffset": 539840,
-    "indexCount": 3474
+    "vertexOffset": 536752,
+    "vertexCount": 598,
+    "skinOffset": 540340,
+    "indexOffset": 542136,
+    "indexCount": 3486
    },
    "source": "Levatores breves costarum.r",
    "license": "CC BY-SA 4.0"
@@ -912,9 +912,9 @@
    "side": "left",
    "region": "thorax",
    "center": [
-    0.04306,
+    0.04303,
     1.29672,
-    -0.05624
+    -0.05628
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -949,11 +949,11 @@
     "left_eighth_rib"
    ],
    "mesh": {
-    "vertexOffset": 546788,
-    "vertexCount": 1304,
-    "skinOffset": 554612,
-    "indexOffset": 558524,
-    "indexCount": 7662
+    "vertexOffset": 549108,
+    "vertexCount": 1309,
+    "skinOffset": 556962,
+    "indexOffset": 560892,
+    "indexCount": 7692
    },
    "source": "Levatores longi costarum.l",
    "license": "CC BY-SA 4.0"
@@ -966,9 +966,9 @@
    "side": "right",
    "region": "thorax",
    "center": [
-    -0.04449,
+    -0.04447,
     1.29614,
-    -0.05638
+    -0.05639
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -1003,11 +1003,11 @@
     "right_eighth_rib"
    ],
    "mesh": {
-    "vertexOffset": 573848,
-    "vertexCount": 1306,
-    "skinOffset": 581684,
-    "indexOffset": 585604,
-    "indexCount": 7662
+    "vertexOffset": 576276,
+    "vertexCount": 1311,
+    "skinOffset": 584142,
+    "indexOffset": 588076,
+    "indexCount": 7692
    },
    "source": "Levatores longi costarum.r",
    "license": "CC BY-SA 4.0"
@@ -1020,9 +1020,9 @@
    "side": "",
    "region": "thorax",
    "center": [
-    0.00252,
-    1.08425,
-    0.10869
+    0.0025,
+    1.08622,
+    0.10898
    ],
    "bones": [
     "sacrum",
@@ -1042,11 +1042,11 @@
     "third_lumbar_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 600928,
-    "vertexCount": 74,
-    "skinOffset": 601372,
-    "indexOffset": 601596,
-    "indexCount": 432
+    "vertexOffset": 603460,
+    "vertexCount": 75,
+    "skinOffset": 603910,
+    "indexOffset": 604136,
+    "indexCount": 438
    },
    "source": "Linea alba",
    "license": "CC BY-SA 4.0",
@@ -1060,9 +1060,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.25675,
-    0.80585,
-    0.06064
+    0.25669,
+    0.80595,
+    0.06062
    ],
    "bones": [
     "left_second_metacarpal_bone",
@@ -1083,11 +1083,11 @@
     "left_second_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 602460,
-    "vertexCount": 302,
-    "skinOffset": 604272,
-    "indexOffset": 605180,
-    "indexCount": 1764
+    "vertexOffset": 605012,
+    "vertexCount": 303,
+    "skinOffset": 606830,
+    "indexOffset": 607740,
+    "indexCount": 1770
    },
    "source": "Lumbrical muscles of hand.l",
    "license": "CC BY-SA 4.0"
@@ -1100,8 +1100,8 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.25687,
-    0.80566,
+    -0.25681,
+    0.80573,
     0.06063
    ],
    "bones": [
@@ -1124,11 +1124,11 @@
     "right_second_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 608708,
-    "vertexCount": 305,
-    "skinOffset": 610538,
-    "indexOffset": 611456,
-    "indexCount": 1764
+    "vertexOffset": 611280,
+    "vertexCount": 306,
+    "skinOffset": 613116,
+    "indexOffset": 614036,
+    "indexCount": 1770
    },
    "source": "Lumbrical muscles of hand.r",
    "license": "CC BY-SA 4.0"
@@ -1154,10 +1154,10 @@
     "left_patella"
    ],
    "mesh": {
-    "vertexOffset": 614984,
+    "vertexOffset": 617576,
     "vertexCount": 62,
-    "skinOffset": 615356,
-    "indexOffset": 615544,
+    "skinOffset": 617948,
+    "indexOffset": 618136,
     "indexCount": 360
    },
    "source": "Medial patellar retinaculum.l",
@@ -1184,10 +1184,10 @@
     "right_patella"
    ],
    "mesh": {
-    "vertexOffset": 616264,
+    "vertexOffset": 618856,
     "vertexCount": 62,
-    "skinOffset": 616636,
-    "indexOffset": 616824,
+    "skinOffset": 619228,
+    "indexOffset": 619416,
     "indexCount": 360
    },
    "source": "Medial patellar retinaculum.r",
@@ -1201,8 +1201,8 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.27237,
-    0.79188,
+    0.27246,
+    0.79179,
     0.07969
    ],
    "bones": [
@@ -1234,11 +1234,11 @@
     "left_first_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 617544,
-    "vertexCount": 333,
-    "skinOffset": 619542,
-    "indexOffset": 620544,
-    "indexCount": 1659
+    "vertexOffset": 620136,
+    "vertexCount": 334,
+    "skinOffset": 622140,
+    "indexOffset": 623144,
+    "indexCount": 1665
    },
    "source": "Palmar aponeurosis.l",
    "license": "CC BY-SA 4.0",
@@ -1252,9 +1252,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.27213,
-    0.79299,
-    0.0791
+    -0.27215,
+    0.7928,
+    0.07919
    ],
    "bones": [
     "right_capitate",
@@ -1285,11 +1285,11 @@
     "right_first_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 623864,
-    "vertexCount": 332,
-    "skinOffset": 625856,
-    "indexOffset": 626852,
-    "indexCount": 1656
+    "vertexOffset": 626476,
+    "vertexCount": 333,
+    "skinOffset": 628474,
+    "indexOffset": 629476,
+    "indexCount": 1662
    },
    "source": "Palmar aponeurosis.r",
    "license": "CC BY-SA 4.0",
@@ -1317,10 +1317,10 @@
     "proximal_phalanx_of_left_little_finger"
    ],
    "mesh": {
-    "vertexOffset": 630164,
+    "vertexOffset": 632800,
     "vertexCount": 60,
-    "skinOffset": 630524,
-    "indexOffset": 630704,
+    "skinOffset": 633160,
+    "indexOffset": 633340,
     "indexCount": 360
    },
    "source": "Palmar interossei muscles.l",
@@ -1347,10 +1347,10 @@
     "proximal_phalanx_of_right_little_finger"
    ],
    "mesh": {
-    "vertexOffset": 631424,
+    "vertexOffset": 634060,
     "vertexCount": 60,
-    "skinOffset": 631784,
-    "indexOffset": 631964,
+    "skinOffset": 634420,
+    "indexOffset": 634600,
     "indexCount": 360
    },
    "source": "Palmar interossei muscles.r",
@@ -1364,9 +1364,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.09158,
-    0.00527,
-    0.03671
+    0.0914,
+    0.00534,
+    0.0366
    ],
    "bones": [
     "left_talus",
@@ -1383,11 +1383,11 @@
     "sesamoid_bone_of_left_foot_medial"
    ],
    "mesh": {
-    "vertexOffset": 632684,
-    "vertexCount": 109,
-    "skinOffset": 633338,
-    "indexOffset": 633668,
-    "indexCount": 522
+    "vertexOffset": 635320,
+    "vertexCount": 110,
+    "skinOffset": 635980,
+    "indexOffset": 636312,
+    "indexCount": 525
    },
    "source": "Plantar aponeurosis.l",
    "license": "CC BY-SA 4.0",
@@ -1401,9 +1401,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.09181,
-    0.00526,
-    0.03542
+    -0.09169,
+    0.00534,
+    0.0356
    ],
    "bones": [
     "right_calcaneus",
@@ -1419,11 +1419,11 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 634712,
-    "vertexCount": 107,
-    "skinOffset": 635354,
-    "indexOffset": 635676,
-    "indexCount": 519
+    "vertexOffset": 637364,
+    "vertexCount": 108,
+    "skinOffset": 638012,
+    "indexOffset": 638336,
+    "indexCount": 525
    },
    "source": "Plantar aponeurosis.r",
    "license": "CC BY-SA 4.0",
@@ -1437,9 +1437,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.01686,
-    0.89864,
-    0.06857
+    0.01685,
+    0.89854,
+    0.06853
    ],
    "bones": [
     "left_hip_bone"
@@ -1448,11 +1448,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 636716,
-    "vertexCount": 238,
-    "skinOffset": 638144,
-    "indexOffset": 638860,
-    "indexCount": 1434
+    "vertexOffset": 639388,
+    "vertexCount": 239,
+    "skinOffset": 640822,
+    "indexOffset": 641540,
+    "indexCount": 1440
    },
    "source": "Pyramidalis muscle.l",
    "license": "CC BY-SA 4.0"
@@ -1465,9 +1465,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.0167,
-    0.89768,
-    0.06838
+    -0.01665,
+    0.89785,
+    0.06842
    ],
    "bones": [
     "right_hip_bone"
@@ -1476,11 +1476,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 641728,
-    "vertexCount": 238,
-    "skinOffset": 643156,
-    "indexOffset": 643872,
-    "indexCount": 1434
+    "vertexOffset": 644420,
+    "vertexCount": 239,
+    "skinOffset": 645854,
+    "indexOffset": 646572,
+    "indexCount": 1440
    },
    "source": "Pyramidalis muscle.r",
    "license": "CC BY-SA 4.0"
@@ -1493,9 +1493,9 @@
    "side": "left",
    "region": "cranium",
    "center": [
-    0.02198,
-    1.51946,
-    -0.03971
+    0.02195,
+    1.51954,
+    -0.03976
    ],
    "bones": [
     "first_thoracic_vertebra",
@@ -1515,11 +1515,11 @@
     "fourth_cervical_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 646740,
-    "vertexCount": 550,
-    "skinOffset": 650040,
-    "indexOffset": 651692,
-    "indexCount": 3306
+    "vertexOffset": 649452,
+    "vertexCount": 552,
+    "skinOffset": 652764,
+    "indexOffset": 654420,
+    "indexCount": 3318
    },
    "source": "Spinalis capitis muscle.l",
    "license": "CC BY-SA 4.0"
@@ -1532,9 +1532,9 @@
    "side": "right",
    "region": "cranium",
    "center": [
-    -0.02318,
-    1.52186,
-    -0.04083
+    -0.02317,
+    1.52172,
+    -0.04079
    ],
    "bones": [
     "first_thoracic_vertebra",
@@ -1554,11 +1554,11 @@
     "fourth_cervical_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 658304,
-    "vertexCount": 549,
-    "skinOffset": 661598,
-    "indexOffset": 663248,
-    "indexCount": 3306
+    "vertexOffset": 661056,
+    "vertexCount": 551,
+    "skinOffset": 664362,
+    "indexOffset": 666016,
+    "indexCount": 3318
    },
    "source": "Spinalis capitis muscle.r",
    "license": "CC BY-SA 4.0"
@@ -1588,10 +1588,10 @@
     "left_fifth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 669860,
+    "vertexOffset": 672652,
     "vertexCount": 62,
-    "skinOffset": 670232,
-    "indexOffset": 670420,
+    "skinOffset": 673024,
+    "indexOffset": 673212,
     "indexCount": 360
    },
    "source": "Superficial transverse metacarpal ligament.l",
@@ -1626,10 +1626,10 @@
     "proximal_phalanx_of_right_ring_finger"
    ],
    "mesh": {
-    "vertexOffset": 671140,
+    "vertexOffset": 673932,
     "vertexCount": 62,
-    "skinOffset": 671512,
-    "indexOffset": 671700,
+    "skinOffset": 674304,
+    "indexOffset": 674492,
     "indexCount": 360
    },
    "source": "Superficial transverse metacarpal ligament.r",
@@ -1661,10 +1661,10 @@
     "left_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 672420,
+    "vertexOffset": 675212,
     "vertexCount": 66,
-    "skinOffset": 672816,
-    "indexOffset": 673016,
+    "skinOffset": 675608,
+    "indexOffset": 675808,
     "indexCount": 297
    },
    "source": "Superficial transverse metatarsal ligament.l",
@@ -1696,10 +1696,10 @@
     "right_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 673612,
+    "vertexOffset": 676404,
     "vertexCount": 66,
-    "skinOffset": 674008,
-    "indexOffset": 674208,
+    "skinOffset": 676800,
+    "indexOffset": 677000,
     "indexCount": 297
    },
    "source": "Superficial transverse metatarsal ligament.r",
@@ -1726,10 +1726,10 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 674804,
+    "vertexOffset": 677596,
     "vertexCount": 62,
-    "skinOffset": 675176,
-    "indexOffset": 675364,
+    "skinOffset": 677968,
+    "indexOffset": 678156,
     "indexCount": 360
    },
    "source": "Superior extensor retinaculum of ankle.l",
@@ -1756,10 +1756,10 @@
     "right_fibula"
    ],
    "mesh": {
-    "vertexOffset": 676084,
+    "vertexOffset": 678876,
     "vertexCount": 62,
-    "skinOffset": 676456,
-    "indexOffset": 676644,
+    "skinOffset": 679248,
+    "indexOffset": 679436,
     "indexCount": 360
    },
    "source": "Superior extensor retinaculum of ankle.r",
@@ -1791,10 +1791,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 677364,
+    "vertexOffset": 680156,
     "vertexCount": 142,
-    "skinOffset": 678216,
-    "indexOffset": 678644,
+    "skinOffset": 681008,
+    "indexOffset": 681436,
     "indexCount": 840
    },
    "source": "Superior fibular retinaculum.l",
@@ -1826,10 +1826,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 680324,
+    "vertexOffset": 683116,
     "vertexCount": 142,
-    "skinOffset": 681176,
-    "indexOffset": 681604,
+    "skinOffset": 683968,
+    "indexOffset": 684396,
     "indexCount": 840
    },
    "source": "Superior fibular retinaculum.r",
@@ -1854,10 +1854,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 683284,
+    "vertexOffset": 686076,
     "vertexCount": 163,
-    "skinOffset": 684262,
-    "indexOffset": 684752,
+    "skinOffset": 687054,
+    "indexOffset": 687544,
     "indexCount": 966
    },
    "source": "Tendinous arch of levator ani.l",
@@ -1883,10 +1883,10 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 686684,
+    "vertexOffset": 689476,
     "vertexCount": 163,
-    "skinOffset": 687662,
-    "indexOffset": 688152,
+    "skinOffset": 690454,
+    "indexOffset": 690944,
     "indexCount": 966
    },
    "source": "Tendinous arch of levator ani.r",
@@ -1901,9 +1901,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.08806,
-    0.88373,
-    -0.0009
+    0.08808,
+    0.88372,
+    -0.00097
    ],
    "bones": [
     "left_hip_bone",
@@ -1914,11 +1914,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 690084,
-    "vertexCount": 303,
-    "skinOffset": 691902,
-    "indexOffset": 692812,
-    "indexCount": 1818
+    "vertexOffset": 692876,
+    "vertexCount": 304,
+    "skinOffset": 694700,
+    "indexOffset": 695612,
+    "indexCount": 1824
    },
    "source": "Acetabular labrum.l",
    "license": "CC BY-SA 4.0"
@@ -1931,9 +1931,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.08914,
-    0.88481,
-    -0.00103
+    -0.0891,
+    0.88475,
+    -0.00107
    ],
    "bones": [
     "right_hip_bone",
@@ -1944,11 +1944,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 696448,
-    "vertexCount": 303,
-    "skinOffset": 698266,
-    "indexOffset": 699176,
-    "indexCount": 1818
+    "vertexOffset": 699260,
+    "vertexCount": 304,
+    "skinOffset": 701084,
+    "indexOffset": 701996,
+    "indexCount": 1824
    },
    "source": "Acetabular labrum.r",
    "license": "CC BY-SA 4.0"
@@ -1961,9 +1961,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.14323,
-    1.42285,
-    -0.0146
+    0.14313,
+    1.42288,
+    -0.01455
    ],
    "bones": [
     "left_clavicle",
@@ -1974,11 +1974,11 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 702812,
-    "vertexCount": 70,
-    "skinOffset": 703232,
-    "indexOffset": 703444,
-    "indexCount": 408
+    "vertexOffset": 705644,
+    "vertexCount": 71,
+    "skinOffset": 706070,
+    "indexOffset": 706284,
+    "indexCount": 414
    },
    "source": "Acromioclavicular ligament.l",
    "license": "CC BY-SA 4.0"
@@ -1991,9 +1991,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.144,
-    1.42287,
-    -0.01506
+    -0.14406,
+    1.42288,
+    -0.01507
    ],
    "bones": [
     "right_clavicle",
@@ -2004,11 +2004,11 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 704260,
-    "vertexCount": 70,
-    "skinOffset": 704680,
-    "indexOffset": 704892,
-    "indexCount": 408
+    "vertexOffset": 707112,
+    "vertexCount": 71,
+    "skinOffset": 707538,
+    "indexOffset": 707752,
+    "indexCount": 414
    },
    "source": "Acromioclavicular ligament.r",
    "license": "CC BY-SA 4.0"
@@ -2021,9 +2021,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.23288,
-    1.09576,
-    -0.00706
+    0.23286,
+    1.09574,
+    -0.00717
    ],
    "bones": [
     "left_ulna",
@@ -2034,11 +2034,11 @@
     "left_ulna"
    ],
    "mesh": {
-    "vertexOffset": 705708,
-    "vertexCount": 82,
-    "skinOffset": 706200,
-    "indexOffset": 706448,
-    "indexCount": 480
+    "vertexOffset": 708580,
+    "vertexCount": 83,
+    "skinOffset": 709078,
+    "indexOffset": 709328,
+    "indexCount": 486
    },
    "source": "Annular ligament of radius.l",
    "license": "CC BY-SA 4.0"
@@ -2051,9 +2051,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.23281,
-    1.09539,
-    -0.0069
+    -0.23283,
+    1.09546,
+    -0.0068
    ],
    "bones": [
     "right_ulna",
@@ -2064,11 +2064,11 @@
     "right_ulna"
    ],
    "mesh": {
-    "vertexOffset": 707408,
-    "vertexCount": 82,
-    "skinOffset": 707900,
-    "indexOffset": 708148,
-    "indexCount": 480
+    "vertexOffset": 710300,
+    "vertexCount": 83,
+    "skinOffset": 710798,
+    "indexOffset": 711048,
+    "indexCount": 486
    },
    "source": "Annular ligament of radius.r",
    "license": "CC BY-SA 4.0"
@@ -2081,9 +2081,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.07254,
-    0.44815,
-    -0.0042
+    0.07252,
+    0.44814,
+    -0.00423
    ],
    "bones": [
     "left_femur",
@@ -2094,11 +2094,11 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 709108,
-    "vertexCount": 353,
-    "skinOffset": 711226,
-    "indexOffset": 712288,
-    "indexCount": 2031
+    "vertexOffset": 712020,
+    "vertexCount": 355,
+    "skinOffset": 714150,
+    "indexOffset": 715216,
+    "indexCount": 2043
    },
    "source": "Anterior cruciate ligament.l",
    "license": "CC BY-SA 4.0"
@@ -2111,9 +2111,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.07376,
-    0.4487,
-    -0.00442
+    -0.07375,
+    0.44868,
+    -0.00439
    ],
    "bones": [
     "right_femur",
@@ -2124,11 +2124,11 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 716352,
-    "vertexCount": 367,
-    "skinOffset": 718554,
-    "indexOffset": 719656,
-    "indexCount": 2034
+    "vertexOffset": 719304,
+    "vertexCount": 368,
+    "skinOffset": 721512,
+    "indexOffset": 722616,
+    "indexCount": 2040
    },
    "source": "Anterior cruciate ligament.r",
    "license": "CC BY-SA 4.0"
@@ -2154,10 +2154,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 723724,
+    "vertexOffset": 726696,
     "vertexCount": 54,
-    "skinOffset": 724048,
-    "indexOffset": 724212,
+    "skinOffset": 727020,
+    "indexOffset": 727184,
     "indexCount": 312
    },
    "source": "Anterior ligament of fibular head.l",
@@ -2184,10 +2184,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 724836,
+    "vertexOffset": 727808,
     "vertexCount": 54,
-    "skinOffset": 725160,
-    "indexOffset": 725324,
+    "skinOffset": 728132,
+    "indexOffset": 728296,
     "indexCount": 312
    },
    "source": "Anterior ligament of fibular head.r",
@@ -2201,9 +2201,9 @@
    "side": "",
    "region": "columna vertebralis",
    "center": [
-    -0.00029,
-    1.26182,
-    0.0037
+    -0.00034,
+    1.26222,
+    0.00359
    ],
    "bones": [
     "sacrum",
@@ -2235,11 +2235,11 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 725948,
-    "vertexCount": 1063,
-    "skinOffset": 732326,
-    "indexOffset": 735516,
-    "indexCount": 6366
+    "vertexOffset": 728920,
+    "vertexCount": 1068,
+    "skinOffset": 735328,
+    "indexOffset": 738532,
+    "indexCount": 6396
    },
    "source": "Anterior longitudinal ligament",
    "license": "CC BY-SA 4.0"
@@ -2263,10 +2263,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 748248,
+    "vertexOffset": 751324,
     "vertexCount": 62,
-    "skinOffset": 748620,
-    "indexOffset": 748808,
+    "skinOffset": 751696,
+    "indexOffset": 751884,
     "indexCount": 360
    },
    "source": "Anterior meniscotibial ligament (Lateral meniscus).l",
@@ -2291,10 +2291,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 749528,
+    "vertexOffset": 752604,
     "vertexCount": 62,
-    "skinOffset": 749900,
-    "indexOffset": 750088,
+    "skinOffset": 752976,
+    "indexOffset": 753164,
     "indexCount": 360
    },
    "source": "Anterior meniscotibial ligament (Lateral meniscus).r",
@@ -2321,10 +2321,10 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 750808,
+    "vertexOffset": 753884,
     "vertexCount": 62,
-    "skinOffset": 751180,
-    "indexOffset": 751368,
+    "skinOffset": 754256,
+    "indexOffset": 754444,
     "indexCount": 360
    },
    "source": "Anterior meniscotibial ligament (Medial meniscus).l",
@@ -2351,10 +2351,10 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 752088,
+    "vertexOffset": 755164,
     "vertexCount": 62,
-    "skinOffset": 752460,
-    "indexOffset": 752648,
+    "skinOffset": 755536,
+    "indexOffset": 755724,
     "indexCount": 360
    },
    "source": "Anterior meniscotibial ligament (Medial meniscus).r",
@@ -2368,9 +2368,9 @@
    "side": "left",
    "region": "columna vertebralis",
    "center": [
-    0.05125,
-    0.96368,
-    -0.01731
+    0.05114,
+    0.96379,
+    -0.01734
    ],
    "bones": [
     "sacrum",
@@ -2381,11 +2381,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 753368,
-    "vertexCount": 110,
-    "skinOffset": 754028,
-    "indexOffset": 754360,
-    "indexCount": 648
+    "vertexOffset": 756444,
+    "vertexCount": 111,
+    "skinOffset": 757110,
+    "indexOffset": 757444,
+    "indexCount": 654
    },
    "source": "Anterior sacro-iliac ligament.l",
    "license": "CC BY-SA 4.0"
@@ -2398,9 +2398,9 @@
    "side": "right",
    "region": "columna vertebralis",
    "center": [
-    -0.05135,
-    0.96526,
-    -0.01793
+    -0.05137,
+    0.96543,
+    -0.01797
    ],
    "bones": [
     "sacrum",
@@ -2411,11 +2411,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 755656,
-    "vertexCount": 110,
-    "skinOffset": 756316,
-    "indexOffset": 756648,
-    "indexCount": 648
+    "vertexOffset": 758752,
+    "vertexCount": 111,
+    "skinOffset": 759418,
+    "indexOffset": 759752,
+    "indexCount": 654
    },
    "source": "Anterior sacro-iliac ligament.r",
    "license": "CC BY-SA 4.0"
@@ -2428,9 +2428,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.01705,
-    1.39358,
-    0.06918
+    0.01701,
+    1.39354,
+    0.0692
    ],
    "bones": [
     "manubrium",
@@ -2441,11 +2441,11 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 757944,
-    "vertexCount": 70,
-    "skinOffset": 758364,
-    "indexOffset": 758576,
-    "indexCount": 408
+    "vertexOffset": 761060,
+    "vertexCount": 71,
+    "skinOffset": 761486,
+    "indexOffset": 761700,
+    "indexCount": 414
    },
    "source": "Anterior sternoclavicular ligament.l",
    "license": "CC BY-SA 4.0"
@@ -2458,9 +2458,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.01774,
-    1.39334,
-    0.06913
+    -0.01772,
+    1.39331,
+    0.06915
    ],
    "bones": [
     "manubrium",
@@ -2471,11 +2471,11 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 759392,
-    "vertexCount": 70,
-    "skinOffset": 759812,
-    "indexOffset": 760024,
-    "indexCount": 408
+    "vertexOffset": 762528,
+    "vertexCount": 71,
+    "skinOffset": 762954,
+    "indexOffset": 763168,
+    "indexCount": 414
    },
    "source": "Anterior sternoclavicular ligament.r",
    "license": "CC BY-SA 4.0"
@@ -2501,10 +2501,10 @@
     "left_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 760840,
+    "vertexOffset": 763996,
     "vertexCount": 54,
-    "skinOffset": 761164,
-    "indexOffset": 761328,
+    "skinOffset": 764320,
+    "indexOffset": 764484,
     "indexCount": 312
    },
    "source": "Anterior talocalcaneal ligament.l",
@@ -2531,10 +2531,10 @@
     "right_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 761952,
+    "vertexOffset": 765108,
     "vertexCount": 54,
-    "skinOffset": 762276,
-    "indexOffset": 762440,
+    "skinOffset": 765432,
+    "indexOffset": 765596,
     "indexCount": 312
    },
    "source": "Anterior talocalcaneal ligament.r",
@@ -2561,10 +2561,10 @@
     "left_talus"
    ],
    "mesh": {
-    "vertexOffset": 763064,
+    "vertexOffset": 766220,
     "vertexCount": 18,
-    "skinOffset": 763172,
-    "indexOffset": 763228,
+    "skinOffset": 766328,
+    "indexOffset": 766384,
     "indexCount": 96
    },
    "source": "Anterior talofibular ligament.l",
@@ -2591,10 +2591,10 @@
     "right_talus"
    ],
    "mesh": {
-    "vertexOffset": 763420,
+    "vertexOffset": 766576,
     "vertexCount": 18,
-    "skinOffset": 763528,
-    "indexOffset": 763584,
+    "skinOffset": 766684,
+    "indexOffset": 766740,
     "indexCount": 96
    },
    "source": "Anterior talofibular ligament.r",
@@ -2621,10 +2621,10 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 763776,
+    "vertexOffset": 766932,
     "vertexCount": 62,
-    "skinOffset": 764148,
-    "indexOffset": 764336,
+    "skinOffset": 767304,
+    "indexOffset": 767492,
     "indexCount": 360
    },
    "source": "Anterior tibiofibular ligament.l",
@@ -2651,10 +2651,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 765056,
+    "vertexOffset": 768212,
     "vertexCount": 62,
-    "skinOffset": 765428,
-    "indexOffset": 765616,
+    "skinOffset": 768584,
+    "indexOffset": 768772,
     "indexCount": 360
    },
    "source": "Anterior tibiofibular ligament.r",
@@ -2668,9 +2668,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.09368,
-    0.45354,
-    -0.01855
+    0.09372,
+    0.45342,
+    -0.01856
    ],
    "bones": [
     "left_femur",
@@ -2683,11 +2683,11 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 766336,
-    "vertexCount": 279,
-    "skinOffset": 768010,
-    "indexOffset": 768848,
-    "indexCount": 1662
+    "vertexOffset": 769492,
+    "vertexCount": 280,
+    "skinOffset": 771172,
+    "indexOffset": 772012,
+    "indexCount": 1668
    },
    "source": "Arcuate popliteal ligament.l",
    "license": "CC BY-SA 4.0"
@@ -2700,9 +2700,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.0948,
-    0.45324,
-    -0.01871
+    -0.09484,
+    0.45322,
+    -0.01873
    ],
    "bones": [
     "right_femur",
@@ -2715,11 +2715,11 @@
     "right_fibula"
    ],
    "mesh": {
-    "vertexOffset": 772172,
-    "vertexCount": 279,
-    "skinOffset": 773846,
-    "indexOffset": 774684,
-    "indexCount": 1662
+    "vertexOffset": 775348,
+    "vertexCount": 280,
+    "skinOffset": 777028,
+    "indexOffset": 777868,
+    "indexCount": 1668
    },
    "source": "Arcuate popliteal ligament.r",
    "license": "CC BY-SA 4.0"
@@ -2733,7 +2733,7 @@
    "region": "membrum superius",
    "center": [
     0.14143,
-    1.41905,
+    1.41902,
     -0.0133
    ],
    "bones": [
@@ -2745,11 +2745,11 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 778008,
-    "vertexCount": 248,
-    "skinOffset": 779496,
-    "indexOffset": 780240,
-    "indexCount": 1488
+    "vertexOffset": 781204,
+    "vertexCount": 249,
+    "skinOffset": 782698,
+    "indexOffset": 783448,
+    "indexCount": 1494
    },
    "source": "Articular capsule of acromioclavicular joint.l",
    "license": "CC BY-SA 4.0"
@@ -2762,9 +2762,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.14224,
-    1.4189,
-    -0.01352
+    -0.14227,
+    1.41891,
+    -0.01354
    ],
    "bones": [
     "right_clavicle",
@@ -2775,11 +2775,11 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 783216,
-    "vertexCount": 248,
-    "skinOffset": 784704,
-    "indexOffset": 785448,
-    "indexCount": 1488
+    "vertexOffset": 786436,
+    "vertexCount": 249,
+    "skinOffset": 787930,
+    "indexOffset": 788680,
+    "indexCount": 1494
    },
    "source": "Articular capsule of acromioclavicular joint.r",
    "license": "CC BY-SA 4.0"
@@ -2792,9 +2792,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.21303,
-    1.11856,
-    -0.01193
+    0.21301,
+    1.1186,
+    -0.01191
    ],
    "bones": [
     "left_humerus",
@@ -2807,11 +2807,11 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 788424,
-    "vertexCount": 372,
-    "skinOffset": 790656,
-    "indexOffset": 791772,
-    "indexCount": 2232
+    "vertexOffset": 791668,
+    "vertexCount": 373,
+    "skinOffset": 793906,
+    "indexOffset": 795028,
+    "indexCount": 2238
    },
    "source": "Articular capsule of elbow joint.l",
    "license": "CC BY-SA 4.0"
@@ -2824,9 +2824,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.2128,
-    1.11789,
-    -0.01155
+    -0.21279,
+    1.11794,
+    -0.01152
    ],
    "bones": [
     "right_humerus",
@@ -2839,11 +2839,11 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 796236,
-    "vertexCount": 372,
-    "skinOffset": 798468,
-    "indexOffset": 799584,
-    "indexCount": 2232
+    "vertexOffset": 799504,
+    "vertexCount": 373,
+    "skinOffset": 801742,
+    "indexOffset": 802864,
+    "indexCount": 2238
    },
    "source": "Articular capsule of elbow joint.r",
    "license": "CC BY-SA 4.0"
@@ -2856,9 +2856,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.15691,
-    1.38553,
-    -0.00417
+    0.157,
+    1.38565,
+    -0.00414
    ],
    "bones": [
     "left_scapula",
@@ -2869,11 +2869,11 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 804048,
-    "vertexCount": 695,
-    "skinOffset": 808218,
-    "indexOffset": 810304,
-    "indexCount": 4170
+    "vertexOffset": 807340,
+    "vertexCount": 699,
+    "skinOffset": 811534,
+    "indexOffset": 813632,
+    "indexCount": 4194
    },
    "source": "Articular capsule of glenohumeral joint.l",
    "license": "CC BY-SA 4.0"
@@ -2887,8 +2887,8 @@
    "region": "membrum superius",
    "center": [
     -0.15698,
-    1.38606,
-    -0.0042
+    1.38598,
+    -0.00423
    ],
    "bones": [
     "right_scapula",
@@ -2899,11 +2899,11 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 818644,
-    "vertexCount": 695,
-    "skinOffset": 822814,
-    "indexOffset": 824900,
-    "indexCount": 4170
+    "vertexOffset": 822020,
+    "vertexCount": 699,
+    "skinOffset": 826214,
+    "indexOffset": 828312,
+    "indexCount": 4194
    },
    "source": "Articular capsule of glenohumeral joint.r",
    "license": "CC BY-SA 4.0"
@@ -2916,9 +2916,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.09709,
-    0.87147,
-    0.00057
+    0.09694,
+    0.87141,
+    0.00047
    ],
    "bones": [
     "left_hip_bone",
@@ -2929,11 +2929,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 833240,
-    "vertexCount": 295,
-    "skinOffset": 835010,
-    "indexOffset": 835896,
-    "indexCount": 1443
+    "vertexOffset": 836700,
+    "vertexCount": 297,
+    "skinOffset": 838482,
+    "indexOffset": 839376,
+    "indexCount": 1452
    },
    "source": "Articular capsule of hip joint.l",
    "license": "CC BY-SA 4.0"
@@ -2947,8 +2947,8 @@
    "region": "membrum inferius",
    "center": [
     -0.09859,
-    0.87027,
-    -0.00062
+    0.87024,
+    -0.00068
    ],
    "bones": [
     "right_hip_bone",
@@ -2959,11 +2959,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 838784,
-    "vertexCount": 269,
-    "skinOffset": 840398,
-    "indexOffset": 841208,
-    "indexCount": 1443
+    "vertexOffset": 842280,
+    "vertexCount": 270,
+    "skinOffset": 843900,
+    "indexOffset": 844712,
+    "indexCount": 1449
    },
    "source": "Articular capsule of hip joint.r",
    "license": "CC BY-SA 4.0"
@@ -2989,10 +2989,10 @@
     "distal_phalanx_of_left_big_toe"
    ],
    "mesh": {
-    "vertexOffset": 844096,
+    "vertexOffset": 847612,
     "vertexCount": 97,
-    "skinOffset": 844678,
-    "indexOffset": 844972,
+    "skinOffset": 848194,
+    "indexOffset": 848488,
     "indexCount": 495
    },
    "source": "Articular capsule of interphalangeal joint of great toe.l",
@@ -3006,9 +3006,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.10998,
-    0.00596,
-    0.13507
+    -0.10995,
+    0.0059,
+    0.13513
    ],
    "bones": [
     "proximal_phalanx_of_right_big_toe",
@@ -3019,11 +3019,11 @@
     "proximal_phalanx_of_right_big_toe"
    ],
    "mesh": {
-    "vertexOffset": 845964,
-    "vertexCount": 93,
-    "skinOffset": 846522,
-    "indexOffset": 846804,
-    "indexCount": 492
+    "vertexOffset": 849480,
+    "vertexCount": 94,
+    "skinOffset": 850044,
+    "indexOffset": 850328,
+    "indexCount": 498
    },
    "source": "Articular capsule of interphalangeal joint of great toe.r",
    "license": "CC BY-SA 4.0"
@@ -3036,9 +3036,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.07429,
-    0.45322,
-    0.00235
+    0.07436,
+    0.45329,
+    0.00225
    ],
    "bones": [
     "left_femur",
@@ -3051,11 +3051,11 @@
     "left_patella"
    ],
    "mesh": {
-    "vertexOffset": 847788,
-    "vertexCount": 747,
-    "skinOffset": 852270,
-    "indexOffset": 854512,
-    "indexCount": 3798
+    "vertexOffset": 851324,
+    "vertexCount": 750,
+    "skinOffset": 855824,
+    "indexOffset": 858076,
+    "indexCount": 3816
    },
    "source": "Articular capsule of knee joint.l",
    "license": "CC BY-SA 4.0"
@@ -3068,9 +3068,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.07368,
-    0.45324,
-    0.00081
+    -0.07386,
+    0.45325,
+    0.00074
    ],
    "bones": [
     "right_femur",
@@ -3083,11 +3083,11 @@
     "right_patella"
    ],
    "mesh": {
-    "vertexOffset": 862108,
-    "vertexCount": 709,
-    "skinOffset": 866362,
-    "indexOffset": 868492,
-    "indexCount": 3798
+    "vertexOffset": 865708,
+    "vertexCount": 713,
+    "skinOffset": 869986,
+    "indexOffset": 872128,
+    "indexCount": 3819
    },
    "source": "Articular capsule of knee joint.r",
    "license": "CC BY-SA 4.0"
@@ -3100,9 +3100,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.25462,
-    0.87032,
-    0.04199
+    0.25458,
+    0.87023,
+    0.042
    ],
    "bones": [
     "left_ulna",
@@ -3126,11 +3126,11 @@
     "left_ulna"
    ],
    "mesh": {
-    "vertexOffset": 876088,
-    "vertexCount": 344,
-    "skinOffset": 878152,
-    "indexOffset": 879184,
-    "indexCount": 1731
+    "vertexOffset": 879768,
+    "vertexCount": 346,
+    "skinOffset": 881844,
+    "indexOffset": 882884,
+    "indexCount": 1740
    },
    "source": "Articular capsule of radiocarpal joint.l",
    "license": "CC BY-SA 4.0"
@@ -3143,8 +3143,8 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.25534,
-    0.86987,
+    -0.25542,
+    0.86988,
     0.04207
    ],
    "bones": [
@@ -3169,11 +3169,11 @@
     "right_ulna"
    ],
    "mesh": {
-    "vertexOffset": 882648,
-    "vertexCount": 320,
-    "skinOffset": 884568,
-    "indexOffset": 885528,
-    "indexCount": 1731
+    "vertexOffset": 886364,
+    "vertexCount": 321,
+    "skinOffset": 888290,
+    "indexOffset": 889256,
+    "indexCount": 1737
    },
    "source": "Articular capsule of radiocarpal joint.r",
    "license": "CC BY-SA 4.0"
@@ -3186,9 +3186,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.01755,
+    0.01756,
     1.38876,
-    0.06014
+    0.0602
    ],
    "bones": [
     "manubrium",
@@ -3199,11 +3199,11 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 888992,
-    "vertexCount": 217,
-    "skinOffset": 890294,
-    "indexOffset": 890948,
-    "indexCount": 1302
+    "vertexOffset": 892732,
+    "vertexCount": 218,
+    "skinOffset": 894040,
+    "indexOffset": 894696,
+    "indexCount": 1308
    },
    "source": "Articular capsule of sternoclavicular joint.l",
    "license": "CC BY-SA 4.0"
@@ -3216,9 +3216,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.01833,
-    1.38877,
-    0.05994
+    -0.0183,
+    1.38879,
+    0.05997
    ],
    "bones": [
     "manubrium",
@@ -3229,11 +3229,11 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 893552,
-    "vertexCount": 217,
-    "skinOffset": 894854,
-    "indexOffset": 895508,
-    "indexCount": 1302
+    "vertexOffset": 897312,
+    "vertexCount": 218,
+    "skinOffset": 898620,
+    "indexOffset": 899276,
+    "indexCount": 1308
    },
    "source": "Articular capsule of sternoclavicular joint.r",
    "license": "CC BY-SA 4.0"
@@ -3246,9 +3246,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.10502,
+    0.10506,
     0.41735,
-    -0.01099
+    -0.01089
    ],
    "bones": [
     "left_tibia",
@@ -3259,11 +3259,11 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 898112,
-    "vertexCount": 120,
-    "skinOffset": 898832,
-    "indexOffset": 899192,
-    "indexCount": 720
+    "vertexOffset": 901892,
+    "vertexCount": 121,
+    "skinOffset": 902618,
+    "indexOffset": 902984,
+    "indexCount": 726
    },
    "source": "Articular capsule of superior tibiofibular joint.l",
    "license": "CC BY-SA 4.0"
@@ -3276,9 +3276,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.10504,
-    0.41735,
-    -0.01094
+    -0.105,
+    0.41741,
+    -0.01102
    ],
    "bones": [
     "right_tibia",
@@ -3289,11 +3289,11 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 900632,
-    "vertexCount": 120,
-    "skinOffset": 901352,
-    "indexOffset": 901712,
-    "indexCount": 720
+    "vertexOffset": 904436,
+    "vertexCount": 121,
+    "skinOffset": 905162,
+    "indexOffset": 905528,
+    "indexCount": 726
    },
    "source": "Articular capsule of superior tibiofibular joint.r",
    "license": "CC BY-SA 4.0"
@@ -3306,9 +3306,9 @@
    "side": "left",
    "region": "cranium",
    "center": [
-    0.04548,
-    1.56966,
-    0.0178
+    0.04545,
+    1.56967,
+    0.01783
    ],
    "bones": [
     "sphenoid_bone",
@@ -3321,11 +3321,11 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 903152,
-    "vertexCount": 387,
-    "skinOffset": 905474,
-    "indexOffset": 906636,
-    "indexCount": 2322
+    "vertexOffset": 906980,
+    "vertexCount": 389,
+    "skinOffset": 909314,
+    "indexOffset": 910484,
+    "indexCount": 2334
    },
    "source": "Articular capsule of temporomandibular joint.l",
    "license": "CC BY-SA 4.0"
@@ -3338,9 +3338,9 @@
    "side": "right",
    "region": "cranium",
    "center": [
-    -0.04711,
-    1.56963,
-    0.01779
+    -0.04715,
+    1.56964,
+    0.0178
    ],
    "bones": [
     "sphenoid_bone",
@@ -3353,11 +3353,11 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 911280,
-    "vertexCount": 387,
-    "skinOffset": 913602,
-    "indexOffset": 914764,
-    "indexCount": 2322
+    "vertexOffset": 915152,
+    "vertexCount": 389,
+    "skinOffset": 917486,
+    "indexOffset": 918656,
+    "indexCount": 2334
    },
    "source": "Articular capsule of temporomandibular joint.r",
    "license": "CC BY-SA 4.0"
@@ -3370,9 +3370,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.15227,
-    0.00375,
-    0.12115
+    0.15229,
+    0.00373,
+    0.12117
    ],
    "bones": [
     "middle_phalanx_of_left_little_toe",
@@ -3388,14 +3388,14 @@
     "distal_phalanx_of_left_little_toe",
     "middle_phalanx_of_left_little_toe",
     "middle_phalanx_of_left_second_toe",
-    "middle_phalanx_of_left_fourth_toe"
+    "distal_phalanx_of_left_fourth_toe"
    ],
    "mesh": {
-    "vertexOffset": 919408,
-    "vertexCount": 356,
-    "skinOffset": 921544,
-    "indexOffset": 922612,
-    "indexCount": 1833
+    "vertexOffset": 923324,
+    "vertexCount": 359,
+    "skinOffset": 925478,
+    "indexOffset": 926556,
+    "indexCount": 1848
    },
    "source": "Articular capsules of distal interphalangeal joints of foot.l",
    "license": "CC BY-SA 4.0"
@@ -3408,9 +3408,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.15253,
-    0.00363,
-    0.12196
+    -0.15242,
+    0.00362,
+    0.12208
    ],
    "bones": [
     "middle_phalanx_of_right_little_toe",
@@ -3429,11 +3429,11 @@
     "middle_phalanx_of_right_second_toe"
    ],
    "mesh": {
-    "vertexOffset": 926280,
-    "vertexCount": 342,
-    "skinOffset": 928332,
-    "indexOffset": 929360,
-    "indexCount": 1833
+    "vertexOffset": 930252,
+    "vertexCount": 344,
+    "skinOffset": 932316,
+    "indexOffset": 933348,
+    "indexCount": 1845
    },
    "source": "Articular capsules of distal interphalangeal joints of foot.r",
    "license": "CC BY-SA 4.0"
@@ -3446,9 +3446,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.26789,
-    0.75421,
-    0.09403
+    0.26791,
+    0.75415,
+    0.09405
    ],
    "bones": [
     "middle_phalanx_of_left_ring_finger",
@@ -3465,15 +3465,15 @@
    "attached": [
     "middle_phalanx_of_left_ring_finger",
     "middle_phalanx_of_left_little_finger",
-    "middle_phalanx_of_left_index_finger",
-    "distal_phalanx_of_left_middle_finger"
+    "distal_phalanx_of_left_middle_finger",
+    "middle_phalanx_of_left_index_finger"
    ],
    "mesh": {
-    "vertexOffset": 933028,
-    "vertexCount": 379,
-    "skinOffset": 935302,
-    "indexOffset": 936440,
-    "indexCount": 1941
+    "vertexOffset": 937040,
+    "vertexCount": 380,
+    "skinOffset": 939320,
+    "indexOffset": 940460,
+    "indexCount": 1947
    },
    "source": "Articular capsules of distal interphalangeal joints.l",
    "license": "CC BY-SA 4.0"
@@ -3486,9 +3486,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.27031,
-    0.75466,
-    0.09432
+    -0.27056,
+    0.75498,
+    0.09428
    ],
    "bones": [
     "middle_phalanx_of_right_ring_finger",
@@ -3509,11 +3509,11 @@
     "distal_phalanx_of_right_index_finger"
    ],
    "mesh": {
-    "vertexOffset": 940324,
-    "vertexCount": 365,
-    "skinOffset": 942514,
-    "indexOffset": 943612,
-    "indexCount": 1938
+    "vertexOffset": 944356,
+    "vertexCount": 367,
+    "skinOffset": 946558,
+    "indexOffset": 947660,
+    "indexCount": 1950
    },
    "source": "Articular capsules of distal interphalangeal joints.r",
    "license": "CC BY-SA 4.0"
@@ -3526,9 +3526,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.26573,
-    0.80708,
-    0.06242
+    0.26571,
+    0.80704,
+    0.06243
    ],
    "bones": [
     "left_second_metacarpal_bone",
@@ -3549,11 +3549,11 @@
     "left_third_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 947488,
-    "vertexCount": 394,
-    "skinOffset": 949852,
-    "indexOffset": 951036,
-    "indexCount": 2025
+    "vertexOffset": 951560,
+    "vertexCount": 395,
+    "skinOffset": 953930,
+    "indexOffset": 955116,
+    "indexCount": 2031
    },
    "source": "Articular capsules of metacarpophalangeal joints.l",
    "license": "CC BY-SA 4.0"
@@ -3566,9 +3566,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.26748,
-    0.80634,
-    0.06301
+    -0.26727,
+    0.80636,
+    0.06295
    ],
    "bones": [
     "right_second_metacarpal_bone",
@@ -3589,11 +3589,11 @@
     "proximal_phalanx_of_right_ring_finger"
    ],
    "mesh": {
-    "vertexOffset": 955088,
-    "vertexCount": 382,
-    "skinOffset": 957380,
-    "indexOffset": 958528,
-    "indexCount": 2022
+    "vertexOffset": 959180,
+    "vertexCount": 385,
+    "skinOffset": 961490,
+    "indexOffset": 962648,
+    "indexCount": 2034
    },
    "source": "Articular capsules of metacarpophalangeal joints.r",
    "license": "CC BY-SA 4.0"
@@ -3606,7 +3606,7 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.12502,
+    0.12499,
     0.00981,
     0.09106
    ],
@@ -3631,11 +3631,11 @@
     "left_fourth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 962572,
-    "vertexCount": 443,
-    "skinOffset": 965230,
-    "indexOffset": 966560,
-    "indexCount": 2262
+    "vertexOffset": 966716,
+    "vertexCount": 445,
+    "skinOffset": 969386,
+    "indexOffset": 970724,
+    "indexCount": 2274
    },
    "source": "Articular capsules of metatarsophalangeal joints.l",
    "license": "CC BY-SA 4.0"
@@ -3648,9 +3648,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.12546,
-    0.00943,
-    0.09259
+    -0.12554,
+    0.00942,
+    0.09264
    ],
    "bones": [
     "right_first_metatarsal_bone",
@@ -3668,16 +3668,16 @@
    ],
    "attached": [
     "right_second_metatarsal_bone",
-    "right_fifth_metatarsal_bone",
     "right_third_metatarsal_bone",
+    "right_fifth_metatarsal_bone",
     "proximal_phalanx_of_right_big_toe"
    ],
    "mesh": {
-    "vertexOffset": 971084,
-    "vertexCount": 422,
-    "skinOffset": 973616,
-    "indexOffset": 974884,
-    "indexCount": 2262
+    "vertexOffset": 975272,
+    "vertexCount": 426,
+    "skinOffset": 977828,
+    "indexOffset": 979108,
+    "indexCount": 2274
    },
    "source": "Articular capsules of metatarsophalangeal joints.r",
    "license": "CC BY-SA 4.0"
@@ -3690,9 +3690,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.14575,
-    0.00545,
-    0.11189
+    0.14572,
+    0.00544,
+    0.11194
    ],
    "bones": [
     "proximal_phalanx_of_left_little_toe",
@@ -3711,11 +3711,11 @@
     "proximal_phalanx_of_left_third_toe"
    ],
    "mesh": {
-    "vertexOffset": 979408,
-    "vertexCount": 369,
-    "skinOffset": 981622,
-    "indexOffset": 982732,
-    "indexCount": 1890
+    "vertexOffset": 983656,
+    "vertexCount": 370,
+    "skinOffset": 985876,
+    "indexOffset": 986988,
+    "indexCount": 1896
    },
    "source": "Articular capsules of proximal interphalangeal joints of foot.l",
    "license": "CC BY-SA 4.0"
@@ -3728,9 +3728,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.14576,
-    0.00534,
-    0.11329
+    -0.14571,
+    0.00533,
+    0.11334
    ],
    "bones": [
     "proximal_phalanx_of_right_little_toe",
@@ -3749,11 +3749,11 @@
     "middle_phalanx_of_right_second_toe"
    ],
    "mesh": {
-    "vertexOffset": 986512,
-    "vertexCount": 350,
-    "skinOffset": 988612,
-    "indexOffset": 989664,
-    "indexCount": 1890
+    "vertexOffset": 990780,
+    "vertexCount": 351,
+    "skinOffset": 992886,
+    "indexOffset": 993940,
+    "indexCount": 1896
    },
    "source": "Articular capsules of proximal interphalangeal joints of foot.r",
    "license": "CC BY-SA 4.0"
@@ -3766,8 +3766,8 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.26201,
-    0.7645,
+    0.26181,
+    0.76458,
     0.07895
    ],
    "bones": [
@@ -3787,11 +3787,11 @@
     "middle_phalanx_of_left_middle_finger"
    ],
    "mesh": {
-    "vertexOffset": 993444,
-    "vertexCount": 348,
-    "skinOffset": 995532,
-    "indexOffset": 996576,
-    "indexCount": 1794
+    "vertexOffset": 997732,
+    "vertexCount": 350,
+    "skinOffset": 999832,
+    "indexOffset": 1000884,
+    "indexCount": 1806
    },
    "source": "Articular capsules of proximal interphalangeal joints.l",
    "license": "CC BY-SA 4.0"
@@ -3804,8 +3804,8 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.26212,
-    0.76396,
+    -0.26205,
+    0.76393,
     0.07944
    ],
    "bones": [
@@ -3825,11 +3825,11 @@
     "middle_phalanx_of_right_little_finger"
    ],
    "mesh": {
-    "vertexOffset": 1000164,
-    "vertexCount": 335,
-    "skinOffset": 1002174,
-    "indexOffset": 1003180,
-    "indexCount": 1794
+    "vertexOffset": 1004496,
+    "vertexCount": 337,
+    "skinOffset": 1006518,
+    "indexOffset": 1007532,
+    "indexCount": 1806
    },
    "source": "Articular capsules of proximal interphalangeal joints.r",
    "license": "CC BY-SA 4.0"
@@ -3855,10 +3855,10 @@
     "left_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1006768,
+    "vertexOffset": 1011144,
     "vertexCount": 61,
-    "skinOffset": 1007134,
-    "indexOffset": 1007320,
+    "skinOffset": 1011510,
+    "indexOffset": 1011696,
     "indexCount": 354
    },
    "source": "Articular disc of acromioclavicular joint.l",
@@ -3885,10 +3885,10 @@
     "right_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1008028,
+    "vertexOffset": 1012404,
     "vertexCount": 61,
-    "skinOffset": 1008394,
-    "indexOffset": 1008580,
+    "skinOffset": 1012770,
+    "indexOffset": 1012956,
     "indexCount": 354
    },
    "source": "Articular disc of acromioclavicular joint.r",
@@ -3917,10 +3917,10 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 1009288,
+    "vertexOffset": 1013664,
     "vertexCount": 16,
-    "skinOffset": 1009384,
-    "indexOffset": 1009432,
+    "skinOffset": 1013760,
+    "indexOffset": 1013808,
     "indexCount": 84
    },
    "source": "Articular disc of distal radio-ulnar joint.l",
@@ -3950,10 +3950,10 @@
     "right_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1009600,
+    "vertexOffset": 1013976,
     "vertexCount": 16,
-    "skinOffset": 1009696,
-    "indexOffset": 1009744,
+    "skinOffset": 1014072,
+    "indexOffset": 1014120,
     "indexCount": 84
    },
    "source": "Articular disc of distal radio-ulnar joint.r",
@@ -3980,10 +3980,10 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 1009912,
+    "vertexOffset": 1014288,
     "vertexCount": 61,
-    "skinOffset": 1010278,
-    "indexOffset": 1010464,
+    "skinOffset": 1014654,
+    "indexOffset": 1014840,
     "indexCount": 354
    },
    "source": "Articular disc of sternoclavicular joint.l",
@@ -4010,10 +4010,10 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 1011172,
+    "vertexOffset": 1015548,
     "vertexCount": 61,
-    "skinOffset": 1011538,
-    "indexOffset": 1011724,
+    "skinOffset": 1015914,
+    "indexOffset": 1016100,
     "indexCount": 354
    },
    "source": "Articular disc of sternoclavicular joint.r",
@@ -4041,10 +4041,10 @@
     "left_temporal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1012432,
+    "vertexOffset": 1016808,
     "vertexCount": 64,
-    "skinOffset": 1012816,
-    "indexOffset": 1013008,
+    "skinOffset": 1017192,
+    "indexOffset": 1017384,
     "indexCount": 372
    },
    "source": "Articular disc of temporomandibular joint.l",
@@ -4072,10 +4072,10 @@
     "right_temporal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1013752,
+    "vertexOffset": 1018128,
     "vertexCount": 64,
-    "skinOffset": 1014136,
-    "indexOffset": 1014328,
+    "skinOffset": 1018512,
+    "indexOffset": 1018704,
     "indexCount": 372
    },
    "source": "Articular disc of temporomandibular joint.r",
@@ -4102,10 +4102,10 @@
     "left_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1015072,
+    "vertexOffset": 1019448,
     "vertexCount": 18,
-    "skinOffset": 1015180,
-    "indexOffset": 1015236,
+    "skinOffset": 1019556,
+    "indexOffset": 1019612,
     "indexCount": 96
    },
    "source": "Calcaneocuboid ligament.l",
@@ -4132,10 +4132,10 @@
     "right_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1015428,
+    "vertexOffset": 1019804,
     "vertexCount": 18,
-    "skinOffset": 1015536,
-    "indexOffset": 1015592,
+    "skinOffset": 1019912,
+    "indexOffset": 1019968,
     "indexCount": 96
    },
    "source": "Calcaneocuboid ligament.r",
@@ -4164,10 +4164,10 @@
     "left_talus"
    ],
    "mesh": {
-    "vertexOffset": 1015784,
+    "vertexOffset": 1020160,
     "vertexCount": 18,
-    "skinOffset": 1015892,
-    "indexOffset": 1015948,
+    "skinOffset": 1020268,
+    "indexOffset": 1020324,
     "indexCount": 96
    },
    "source": "Calcaneofibular ligament.l",
@@ -4196,10 +4196,10 @@
     "right_talus"
    ],
    "mesh": {
-    "vertexOffset": 1016140,
+    "vertexOffset": 1020516,
     "vertexCount": 18,
-    "skinOffset": 1016248,
-    "indexOffset": 1016304,
+    "skinOffset": 1020624,
+    "indexOffset": 1020680,
     "indexCount": 96
    },
    "source": "Calcaneofibular ligament.r",
@@ -4230,10 +4230,10 @@
     "left_talus"
    ],
    "mesh": {
-    "vertexOffset": 1016496,
+    "vertexOffset": 1020872,
     "vertexCount": 50,
-    "skinOffset": 1016796,
-    "indexOffset": 1016948,
+    "skinOffset": 1021172,
+    "indexOffset": 1021324,
     "indexCount": 288
    },
    "source": "Calcaneonavicular ligament.l",
@@ -4263,10 +4263,10 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1017524,
+    "vertexOffset": 1021900,
     "vertexCount": 50,
-    "skinOffset": 1017824,
-    "indexOffset": 1017976,
+    "skinOffset": 1022200,
+    "indexOffset": 1022352,
     "indexCount": 288
    },
    "source": "Calcaneonavicular ligament.r",
@@ -4293,10 +4293,10 @@
     "left_hamate"
    ],
    "mesh": {
-    "vertexOffset": 1018552,
+    "vertexOffset": 1022928,
     "vertexCount": 8,
-    "skinOffset": 1018600,
-    "indexOffset": 1018624,
+    "skinOffset": 1022976,
+    "indexOffset": 1023000,
     "indexCount": 36
    },
    "source": "Capitohamate interosseous ligament.l",
@@ -4323,10 +4323,10 @@
     "right_hamate"
    ],
    "mesh": {
-    "vertexOffset": 1018696,
+    "vertexOffset": 1023072,
     "vertexCount": 8,
-    "skinOffset": 1018744,
-    "indexOffset": 1018768,
+    "skinOffset": 1023120,
+    "indexOffset": 1023144,
     "indexCount": 36
    },
    "source": "Capitohamate interosseous ligament.r",
@@ -4340,9 +4340,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.14459,
-    0.00458,
-    0.11917
+    0.14457,
+    0.00459,
+    0.11918
    ],
    "bones": [
     "proximal_phalanx_of_left_little_toe",
@@ -4367,11 +4367,11 @@
     "proximal_phalanx_of_left_little_toe"
    ],
    "mesh": {
-    "vertexOffset": 1018840,
-    "vertexCount": 616,
-    "skinOffset": 1022536,
-    "indexOffset": 1024384,
-    "indexCount": 3480
+    "vertexOffset": 1023216,
+    "vertexCount": 619,
+    "skinOffset": 1026930,
+    "indexOffset": 1028788,
+    "indexCount": 3498
    },
    "source": "Collateral interphalangeal ligaments of foot.l",
    "license": "CC BY-SA 4.0"
@@ -4384,9 +4384,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.14473,
-    0.00464,
-    0.1196
+    -0.14475,
+    0.00465,
+    0.11959
    ],
    "bones": [
     "proximal_phalanx_of_right_little_toe",
@@ -4411,11 +4411,11 @@
     "proximal_phalanx_of_right_little_toe"
    ],
    "mesh": {
-    "vertexOffset": 1031344,
-    "vertexCount": 616,
-    "skinOffset": 1035040,
-    "indexOffset": 1036888,
-    "indexCount": 3480
+    "vertexOffset": 1035784,
+    "vertexCount": 619,
+    "skinOffset": 1039498,
+    "indexOffset": 1041356,
+    "indexCount": 3498
    },
    "source": "Collateral interphalangeal ligaments of foot.r",
    "license": "CC BY-SA 4.0"
@@ -4428,9 +4428,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.26873,
-    0.76172,
-    0.08621
+    0.26871,
+    0.76169,
+    0.08619
    ],
    "bones": [
     "proximal_phalanx_of_left_ring_finger",
@@ -4455,11 +4455,11 @@
     "middle_phalanx_of_left_index_finger"
    ],
    "mesh": {
-    "vertexOffset": 1043848,
-    "vertexCount": 459,
-    "skinOffset": 1046602,
-    "indexOffset": 1047980,
-    "indexCount": 2538
+    "vertexOffset": 1048352,
+    "vertexCount": 461,
+    "skinOffset": 1051118,
+    "indexOffset": 1052504,
+    "indexCount": 2550
    },
    "source": "Collateral interphalangeal ligaments of hand.l",
    "license": "CC BY-SA 4.0"
@@ -4472,9 +4472,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.269,
-    0.76191,
-    0.086
+    -0.26904,
+    0.76189,
+    0.08597
    ],
    "bones": [
     "proximal_phalanx_of_right_ring_finger",
@@ -4495,15 +4495,15 @@
    "attached": [
     "middle_phalanx_of_right_ring_finger",
     "middle_phalanx_of_right_middle_finger",
-    "middle_phalanx_of_right_little_finger",
-    "middle_phalanx_of_right_index_finger"
+    "middle_phalanx_of_right_index_finger",
+    "middle_phalanx_of_right_little_finger"
    ],
    "mesh": {
-    "vertexOffset": 1053056,
-    "vertexCount": 459,
-    "skinOffset": 1055810,
-    "indexOffset": 1057188,
-    "indexCount": 2538
+    "vertexOffset": 1057604,
+    "vertexCount": 461,
+    "skinOffset": 1060370,
+    "indexOffset": 1061756,
+    "indexCount": 2550
    },
    "source": "Collateral interphalangeal ligaments of hand.r",
    "license": "CC BY-SA 4.0"
@@ -4539,10 +4539,10 @@
     "proximal_phalanx_of_left_thumb"
    ],
    "mesh": {
-    "vertexOffset": 1062264,
+    "vertexOffset": 1066856,
     "vertexCount": 244,
-    "skinOffset": 1063728,
-    "indexOffset": 1064460,
+    "skinOffset": 1068320,
+    "indexOffset": 1069052,
     "indexCount": 1344
    },
    "source": "Collateral metacarpophalangeal ligaments.l",
@@ -4579,10 +4579,10 @@
     "right_third_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1067148,
+    "vertexOffset": 1071740,
     "vertexCount": 244,
-    "skinOffset": 1068612,
-    "indexOffset": 1069344,
+    "skinOffset": 1073204,
+    "indexOffset": 1073936,
     "indexCount": 1344
    },
    "source": "Collateral metacarpophalangeal ligaments.r",
@@ -4596,9 +4596,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.12626,
+    0.1263,
     0.01096,
-    0.0918
+    0.09182
    ],
    "bones": [
     "left_first_metatarsal_bone",
@@ -4617,14 +4617,14 @@
     "left_second_metatarsal_bone",
     "left_fifth_metatarsal_bone",
     "proximal_phalanx_of_left_fourth_toe",
-    "proximal_phalanx_of_left_little_toe"
+    "left_third_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1072032,
-    "vertexCount": 367,
-    "skinOffset": 1074234,
-    "indexOffset": 1075336,
-    "indexCount": 2082
+    "vertexOffset": 1076624,
+    "vertexCount": 369,
+    "skinOffset": 1078838,
+    "indexOffset": 1079948,
+    "indexCount": 2094
    },
    "source": "Collateral metatarsophalangeal ligaments.l",
    "license": "CC BY-SA 4.0"
@@ -4637,9 +4637,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.12565,
-    0.01095,
-    0.09264
+    -0.12554,
+    0.01094,
+    0.09273
    ],
    "bones": [
     "right_first_metatarsal_bone",
@@ -4658,14 +4658,14 @@
     "right_second_metatarsal_bone",
     "proximal_phalanx_of_right_fourth_toe",
     "right_fifth_metatarsal_bone",
-    "right_third_metatarsal_bone"
+    "right_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1079500,
-    "vertexCount": 367,
-    "skinOffset": 1081702,
-    "indexOffset": 1082804,
-    "indexCount": 2082
+    "vertexOffset": 1084136,
+    "vertexCount": 369,
+    "skinOffset": 1086350,
+    "indexOffset": 1087460,
+    "indexCount": 2094
    },
    "source": "Collateral metatarsophalangeal ligaments.r",
    "license": "CC BY-SA 4.0"
@@ -4691,10 +4691,10 @@
     "left_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1086968,
+    "vertexOffset": 1091648,
     "vertexCount": 30,
-    "skinOffset": 1087148,
-    "indexOffset": 1087240,
+    "skinOffset": 1091828,
+    "indexOffset": 1091920,
     "indexCount": 168
    },
    "source": "Conoid ligament.l",
@@ -4721,10 +4721,10 @@
     "right_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1087576,
+    "vertexOffset": 1092256,
     "vertexCount": 30,
-    "skinOffset": 1087756,
-    "indexOffset": 1087848,
+    "skinOffset": 1092436,
+    "indexOffset": 1092528,
     "indexCount": 168
    },
    "source": "Conoid ligament.r",
@@ -4749,10 +4749,10 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1088184,
+    "vertexOffset": 1092864,
     "vertexCount": 8,
-    "skinOffset": 1088232,
-    "indexOffset": 1088256,
+    "skinOffset": 1092912,
+    "indexOffset": 1092936,
     "indexCount": 36
    },
    "source": "Coraco-acromial ligament.l",
@@ -4777,10 +4777,10 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1088328,
+    "vertexOffset": 1093008,
     "vertexCount": 8,
-    "skinOffset": 1088376,
-    "indexOffset": 1088400,
+    "skinOffset": 1093056,
+    "indexOffset": 1093080,
     "indexCount": 36
    },
    "source": "Coraco-acromial ligament.r",
@@ -4807,10 +4807,10 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1088472,
+    "vertexOffset": 1093152,
     "vertexCount": 62,
-    "skinOffset": 1088844,
-    "indexOffset": 1089032,
+    "skinOffset": 1093524,
+    "indexOffset": 1093712,
     "indexCount": 360
    },
    "source": "Coracohumeral ligament.l",
@@ -4837,10 +4837,10 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1089752,
+    "vertexOffset": 1094432,
     "vertexCount": 62,
-    "skinOffset": 1090124,
-    "indexOffset": 1090312,
+    "skinOffset": 1094804,
+    "indexOffset": 1094992,
     "indexCount": 360
    },
    "source": "Coracohumeral ligament.r",
@@ -4867,10 +4867,10 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 1091032,
+    "vertexOffset": 1095712,
     "vertexCount": 8,
-    "skinOffset": 1091080,
-    "indexOffset": 1091104,
+    "skinOffset": 1095760,
+    "indexOffset": 1095784,
     "indexCount": 36
    },
    "source": "Costoclavicular ligament.l",
@@ -4897,10 +4897,10 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 1091176,
+    "vertexOffset": 1095856,
     "vertexCount": 8,
-    "skinOffset": 1091224,
-    "indexOffset": 1091248,
+    "skinOffset": 1095904,
+    "indexOffset": 1095928,
     "indexCount": 36
    },
    "source": "Costoclavicular ligament.r",
@@ -4944,10 +4944,10 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1091320,
+    "vertexOffset": 1096000,
     "vertexCount": 107,
-    "skinOffset": 1091962,
-    "indexOffset": 1092284,
+    "skinOffset": 1096642,
+    "indexOffset": 1096964,
     "indexCount": 510
    },
    "source": "Costotransverse ligament.l",
@@ -4991,10 +4991,10 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1093304,
+    "vertexOffset": 1097984,
     "vertexCount": 107,
-    "skinOffset": 1093946,
-    "indexOffset": 1094268,
+    "skinOffset": 1098626,
+    "indexOffset": 1098948,
     "indexCount": 510
    },
    "source": "Costotransverse ligament.r",
@@ -5008,9 +5008,9 @@
    "side": "left",
    "region": "columna vertebralis",
    "center": [
-    0.00391,
-    1.46989,
-    0.02973
+    0.0039,
+    1.4699,
+    0.02975
    ],
    "bones": [
     "sixth_cervical_vertebra",
@@ -5022,11 +5022,11 @@
     "sixth_cervical_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 1095288,
-    "vertexCount": 662,
-    "skinOffset": 1099260,
-    "indexOffset": 1101248,
-    "indexCount": 4029
+    "vertexOffset": 1099968,
+    "vertexCount": 664,
+    "skinOffset": 1103952,
+    "indexOffset": 1105944,
+    "indexCount": 4041
    },
    "source": "Cricopharyngeal ligament.l",
    "license": "CC BY-SA 4.0"
@@ -5039,9 +5039,9 @@
    "side": "right",
    "region": "columna vertebralis",
    "center": [
-    -0.00536,
-    1.47001,
-    0.02974
+    -0.00535,
+    1.47003,
+    0.02975
    ],
    "bones": [
     "sixth_cervical_vertebra",
@@ -5053,11 +5053,11 @@
     "sixth_cervical_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 1109308,
-    "vertexCount": 661,
-    "skinOffset": 1113274,
-    "indexOffset": 1115260,
-    "indexCount": 4026
+    "vertexOffset": 1114028,
+    "vertexCount": 664,
+    "skinOffset": 1118012,
+    "indexOffset": 1120004,
+    "indexCount": 4044
    },
    "source": "Cricopharyngeal ligament.r",
    "license": "CC BY-SA 4.0"
@@ -5083,10 +5083,10 @@
     "left_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1123312,
+    "vertexOffset": 1128092,
     "vertexCount": 42,
-    "skinOffset": 1123564,
-    "indexOffset": 1123692,
+    "skinOffset": 1128344,
+    "indexOffset": 1128472,
     "indexCount": 240
    },
    "source": "Cuneocuboid interosseous ligament.l",
@@ -5113,10 +5113,10 @@
     "right_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1124172,
+    "vertexOffset": 1128952,
     "vertexCount": 42,
-    "skinOffset": 1124424,
-    "indexOffset": 1124552,
+    "skinOffset": 1129204,
+    "indexOffset": 1129332,
     "indexCount": 240
    },
    "source": "Cuneocuboid interosseous ligament.r",
@@ -5149,10 +5149,10 @@
     "left_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1125032,
+    "vertexOffset": 1129812,
     "vertexCount": 24,
-    "skinOffset": 1125176,
-    "indexOffset": 1125248,
+    "skinOffset": 1129956,
+    "indexOffset": 1130028,
     "indexCount": 108
    },
    "source": "Cuneometatarsal interosseous ligaments.l",
@@ -5185,10 +5185,10 @@
     "right_third_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1125464,
+    "vertexOffset": 1130244,
     "vertexCount": 24,
-    "skinOffset": 1125608,
-    "indexOffset": 1125680,
+    "skinOffset": 1130388,
+    "indexOffset": 1130460,
     "indexCount": 108
    },
    "source": "Cuneometatarsal interosseous ligaments.r",
@@ -5215,10 +5215,10 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1125896,
+    "vertexOffset": 1130676,
     "vertexCount": 64,
-    "skinOffset": 1126280,
-    "indexOffset": 1126472,
+    "skinOffset": 1131060,
+    "indexOffset": 1131252,
     "indexCount": 360
    },
    "source": "Deep part of tibial collateral ligament.l",
@@ -5245,10 +5245,10 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1127192,
+    "vertexOffset": 1131972,
     "vertexCount": 64,
-    "skinOffset": 1127576,
-    "indexOffset": 1127768,
+    "skinOffset": 1132356,
+    "indexOffset": 1132548,
     "indexCount": 360
    },
    "source": "Deep part of tibial collateral ligament.r",
@@ -5282,10 +5282,10 @@
     "proximal_phalanx_of_left_ring_finger"
    ],
    "mesh": {
-    "vertexOffset": 1128488,
+    "vertexOffset": 1133268,
     "vertexCount": 36,
-    "skinOffset": 1128704,
-    "indexOffset": 1128812,
+    "skinOffset": 1133484,
+    "indexOffset": 1133592,
     "indexCount": 180
    },
    "source": "Deep transverse metacarpal ligament.l",
@@ -5319,10 +5319,10 @@
     "proximal_phalanx_of_right_ring_finger"
    ],
    "mesh": {
-    "vertexOffset": 1129172,
+    "vertexOffset": 1133952,
     "vertexCount": 36,
-    "skinOffset": 1129388,
-    "indexOffset": 1129496,
+    "skinOffset": 1134168,
+    "indexOffset": 1134276,
     "indexCount": 180
    },
    "source": "Deep transverse metacarpal ligament.r",
@@ -5360,10 +5360,10 @@
     "proximal_phalanx_of_left_third_toe"
    ],
    "mesh": {
-    "vertexOffset": 1129856,
+    "vertexOffset": 1134636,
     "vertexCount": 68,
-    "skinOffset": 1130264,
-    "indexOffset": 1130468,
+    "skinOffset": 1135044,
+    "indexOffset": 1135248,
     "indexCount": 360
    },
    "source": "Deep transverse metatarsal ligament.l",
@@ -5401,10 +5401,10 @@
     "right_third_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1131188,
+    "vertexOffset": 1135968,
     "vertexCount": 68,
-    "skinOffset": 1131596,
-    "indexOffset": 1131800,
+    "skinOffset": 1136376,
+    "indexOffset": 1136580,
     "indexCount": 360
    },
    "source": "Deep transverse metatarsal ligament.r",
@@ -5419,8 +5419,8 @@
    "region": "membrum inferius",
    "center": [
     0.09928,
-    0.87054,
-    0.01574
+    0.87026,
+    0.01566
    ],
    "bones": [
     "left_hip_bone",
@@ -5431,11 +5431,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1132520,
-    "vertexCount": 132,
-    "skinOffset": 1133312,
-    "indexOffset": 1133708,
-    "indexCount": 780
+    "vertexOffset": 1137300,
+    "vertexCount": 133,
+    "skinOffset": 1138098,
+    "indexOffset": 1138500,
+    "indexCount": 786
    },
    "source": "Descending part of iliofemoral ligament.l",
    "license": "CC BY-SA 4.0"
@@ -5448,9 +5448,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.09928,
-    0.87036,
-    0.01588
+    -0.09927,
+    0.87057,
+    0.01593
    ],
    "bones": [
     "right_hip_bone",
@@ -5461,11 +5461,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1135268,
-    "vertexCount": 132,
-    "skinOffset": 1136060,
-    "indexOffset": 1136456,
-    "indexCount": 780
+    "vertexOffset": 1140072,
+    "vertexCount": 133,
+    "skinOffset": 1140870,
+    "indexOffset": 1141272,
+    "indexCount": 786
    },
    "source": "Descending part of iliofemoral ligament.r",
    "license": "CC BY-SA 4.0"
@@ -5491,10 +5491,10 @@
     "left_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1138016,
+    "vertexOffset": 1142844,
     "vertexCount": 8,
-    "skinOffset": 1138064,
-    "indexOffset": 1138088,
+    "skinOffset": 1142892,
+    "indexOffset": 1142916,
     "indexCount": 36
    },
    "source": "Dorsal calcaneocuboid ligament.l",
@@ -5521,10 +5521,10 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1138160,
+    "vertexOffset": 1142988,
     "vertexCount": 8,
-    "skinOffset": 1138208,
-    "indexOffset": 1138232,
+    "skinOffset": 1143036,
+    "indexOffset": 1143060,
     "indexCount": 36
    },
    "source": "Dorsal calcaneocuboid ligament.r",
@@ -5560,10 +5560,10 @@
     "left_first_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1138304,
+    "vertexOffset": 1143132,
     "vertexCount": 72,
-    "skinOffset": 1138736,
-    "indexOffset": 1138952,
+    "skinOffset": 1143564,
+    "indexOffset": 1143780,
     "indexCount": 360
    },
    "source": "Dorsal carpometacarpal ligaments.l",
@@ -5599,10 +5599,10 @@
     "right_hamate"
    ],
    "mesh": {
-    "vertexOffset": 1139672,
+    "vertexOffset": 1144500,
     "vertexCount": 72,
-    "skinOffset": 1140104,
-    "indexOffset": 1140320,
+    "skinOffset": 1144932,
+    "indexOffset": 1145148,
     "indexCount": 360
    },
    "source": "Dorsal carpometacarpal ligaments.r",
@@ -5630,10 +5630,10 @@
     "navicular_bone_of_left_foot"
    ],
    "mesh": {
-    "vertexOffset": 1141040,
+    "vertexOffset": 1145868,
     "vertexCount": 8,
-    "skinOffset": 1141088,
-    "indexOffset": 1141112,
+    "skinOffset": 1145916,
+    "indexOffset": 1145940,
     "indexCount": 36
    },
    "source": "Dorsal cuboideonavicular ligament.l",
@@ -5661,10 +5661,10 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1141184,
+    "vertexOffset": 1146012,
     "vertexCount": 8,
-    "skinOffset": 1141232,
-    "indexOffset": 1141256,
+    "skinOffset": 1146060,
+    "indexOffset": 1146084,
     "indexCount": 36
    },
    "source": "Dorsal cuboideonavicular ligament.r",
@@ -5691,10 +5691,10 @@
     "left_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1141328,
+    "vertexOffset": 1146156,
     "vertexCount": 8,
-    "skinOffset": 1141376,
-    "indexOffset": 1141400,
+    "skinOffset": 1146204,
+    "indexOffset": 1146228,
     "indexCount": 36
    },
    "source": "Dorsal cuneocuboid ligament.l",
@@ -5721,10 +5721,10 @@
     "right_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1141472,
+    "vertexOffset": 1146300,
     "vertexCount": 8,
-    "skinOffset": 1141520,
-    "indexOffset": 1141544,
+    "skinOffset": 1146348,
+    "indexOffset": 1146372,
     "indexCount": 36
    },
    "source": "Dorsal cuneocuboid ligament.r",
@@ -5755,10 +5755,10 @@
     "left_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1141616,
+    "vertexOffset": 1146444,
     "vertexCount": 36,
-    "skinOffset": 1141832,
-    "indexOffset": 1141940,
+    "skinOffset": 1146660,
+    "indexOffset": 1146768,
     "indexCount": 180
    },
    "source": "Dorsal cuneonavicular ligaments.l",
@@ -5789,10 +5789,10 @@
     "right_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1142300,
+    "vertexOffset": 1147128,
     "vertexCount": 36,
-    "skinOffset": 1142516,
-    "indexOffset": 1142624,
+    "skinOffset": 1147344,
+    "indexOffset": 1147452,
     "indexCount": 180
    },
    "source": "Dorsal cuneonavicular ligaments.r",
@@ -5806,9 +5806,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.24997,
-    0.8631,
-    0.03399
+    0.24986,
+    0.86312,
+    0.034
    ],
    "bones": [
     "left_lunate",
@@ -5826,11 +5826,11 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1142984,
-    "vertexCount": 96,
-    "skinOffset": 1143560,
-    "indexOffset": 1143848,
-    "indexCount": 564
+    "vertexOffset": 1147812,
+    "vertexCount": 97,
+    "skinOffset": 1148394,
+    "indexOffset": 1148688,
+    "indexCount": 570
    },
    "source": "Dorsal intercarpal ligaments.l",
    "license": "CC BY-SA 4.0"
@@ -5843,8 +5843,8 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.2494,
-    0.86326,
+    -0.24953,
+    0.86324,
     0.0341
    ],
    "bones": [
@@ -5863,11 +5863,11 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1144976,
-    "vertexCount": 96,
-    "skinOffset": 1145552,
-    "indexOffset": 1145840,
-    "indexCount": 564
+    "vertexOffset": 1149828,
+    "vertexCount": 97,
+    "skinOffset": 1150410,
+    "indexOffset": 1150704,
+    "indexCount": 570
    },
    "source": "Dorsal intercarpal ligaments.r",
    "license": "CC BY-SA 4.0"
@@ -5895,10 +5895,10 @@
     "left_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1146968,
+    "vertexOffset": 1151844,
     "vertexCount": 16,
-    "skinOffset": 1147064,
-    "indexOffset": 1147112,
+    "skinOffset": 1151940,
+    "indexOffset": 1151988,
     "indexCount": 72
    },
    "source": "Dorsal intercuneiform ligaments.l",
@@ -5927,10 +5927,10 @@
     "right_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1147256,
+    "vertexOffset": 1152132,
     "vertexCount": 16,
-    "skinOffset": 1147352,
-    "indexOffset": 1147400,
+    "skinOffset": 1152228,
+    "indexOffset": 1152276,
     "indexCount": 72
    },
    "source": "Dorsal intercuneiform ligaments.r",
@@ -5964,10 +5964,10 @@
     "left_fifth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1147544,
+    "vertexOffset": 1152420,
     "vertexCount": 32,
-    "skinOffset": 1147736,
-    "indexOffset": 1147832,
+    "skinOffset": 1152612,
+    "indexOffset": 1152708,
     "indexCount": 144
    },
    "source": "Dorsal metacarpal ligaments.l",
@@ -6001,10 +6001,10 @@
     "right_fifth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1148120,
+    "vertexOffset": 1152996,
     "vertexCount": 32,
-    "skinOffset": 1148312,
-    "indexOffset": 1148408,
+    "skinOffset": 1153188,
+    "indexOffset": 1153284,
     "indexCount": 144
    },
    "source": "Dorsal metacarpal ligaments.r",
@@ -6038,10 +6038,10 @@
     "left_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1148696,
+    "vertexOffset": 1153572,
     "vertexCount": 36,
-    "skinOffset": 1148912,
-    "indexOffset": 1149020,
+    "skinOffset": 1153788,
+    "indexOffset": 1153896,
     "indexCount": 168
    },
    "source": "Dorsal metatarsal ligaments.l",
@@ -6075,10 +6075,10 @@
     "right_fifth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1149356,
+    "vertexOffset": 1154232,
     "vertexCount": 36,
-    "skinOffset": 1149572,
-    "indexOffset": 1149680,
+    "skinOffset": 1154448,
+    "indexOffset": 1154556,
     "indexCount": 168
    },
    "source": "Dorsal metatarsal ligaments.r",
@@ -6105,10 +6105,10 @@
     "left_ulna"
    ],
    "mesh": {
-    "vertexOffset": 1150016,
+    "vertexOffset": 1154892,
     "vertexCount": 8,
-    "skinOffset": 1150064,
-    "indexOffset": 1150088,
+    "skinOffset": 1154940,
+    "indexOffset": 1154964,
     "indexCount": 36
    },
    "source": "Dorsal radio-ulnar ligament.l",
@@ -6135,10 +6135,10 @@
     "right_ulna"
    ],
    "mesh": {
-    "vertexOffset": 1150160,
+    "vertexOffset": 1155036,
     "vertexCount": 8,
-    "skinOffset": 1150208,
-    "indexOffset": 1150232,
+    "skinOffset": 1155084,
+    "indexOffset": 1155108,
     "indexCount": 36
    },
    "source": "Dorsal radio-ulnar ligament.r",
@@ -6171,10 +6171,10 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 1150304,
+    "vertexOffset": 1155180,
     "vertexCount": 62,
-    "skinOffset": 1150676,
-    "indexOffset": 1150864,
+    "skinOffset": 1155552,
+    "indexOffset": 1155740,
     "indexCount": 360
    },
    "source": "Dorsal radiocarpal ligament.l",
@@ -6207,10 +6207,10 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1151584,
+    "vertexOffset": 1156460,
     "vertexCount": 62,
-    "skinOffset": 1151956,
-    "indexOffset": 1152144,
+    "skinOffset": 1156832,
+    "indexOffset": 1157020,
     "indexCount": 360
    },
    "source": "Dorsal radiocarpal ligament.r",
@@ -6241,10 +6241,10 @@
     "left_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1152864,
+    "vertexOffset": 1157740,
     "vertexCount": 54,
-    "skinOffset": 1153188,
-    "indexOffset": 1153352,
+    "skinOffset": 1158064,
+    "indexOffset": 1158228,
     "indexCount": 312
    },
    "source": "Dorsal scaphotriquetral ligament.l",
@@ -6275,10 +6275,10 @@
     "right_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1153976,
+    "vertexOffset": 1158852,
     "vertexCount": 54,
-    "skinOffset": 1154300,
-    "indexOffset": 1154464,
+    "skinOffset": 1159176,
+    "indexOffset": 1159340,
     "indexCount": 312
    },
    "source": "Dorsal scaphotriquetral ligament.r",
@@ -6314,10 +6314,10 @@
     "left_fifth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1155088,
+    "vertexOffset": 1159964,
     "vertexCount": 95,
-    "skinOffset": 1155658,
-    "indexOffset": 1155944,
+    "skinOffset": 1160534,
+    "indexOffset": 1160820,
     "indexCount": 504
    },
    "source": "Dorsal tarsometatarsal ligaments.l",
@@ -6353,10 +6353,10 @@
     "right_fifth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1156952,
+    "vertexOffset": 1161828,
     "vertexCount": 93,
-    "skinOffset": 1157510,
-    "indexOffset": 1157792,
+    "skinOffset": 1162386,
+    "indexOffset": 1162668,
     "indexCount": 504
    },
    "source": "Dorsal tarsometatarsal ligaments.r",
@@ -6387,10 +6387,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1158800,
+    "vertexOffset": 1163676,
     "vertexCount": 64,
-    "skinOffset": 1159184,
-    "indexOffset": 1159376,
+    "skinOffset": 1164060,
+    "indexOffset": 1164252,
     "indexCount": 360
    },
    "source": "Dorsal ulnocarpal ligament.l",
@@ -6421,10 +6421,10 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1160096,
+    "vertexOffset": 1164972,
     "vertexCount": 64,
-    "skinOffset": 1160480,
-    "indexOffset": 1160672,
+    "skinOffset": 1165356,
+    "indexOffset": 1165548,
     "indexCount": 360
    },
    "source": "Dorsal ulnocarpal ligament.r",
@@ -6438,9 +6438,9 @@
    "side": "left",
    "region": "thorax",
    "center": [
-    0.07238,
-    1.22092,
-    0.10227
+    0.07241,
+    1.22098,
+    0.10234
    ],
    "bones": [
     "left_tenth_rib",
@@ -6462,11 +6462,11 @@
     "left_seventh_rib"
    ],
    "mesh": {
-    "vertexOffset": 1161392,
-    "vertexCount": 1467,
-    "skinOffset": 1170194,
-    "indexOffset": 1174596,
-    "indexCount": 8706
+    "vertexOffset": 1166268,
+    "vertexCount": 1473,
+    "skinOffset": 1175106,
+    "indexOffset": 1179528,
+    "indexCount": 8742
    },
    "source": "External intercostal membrane.l",
    "license": "CC BY-SA 4.0"
@@ -6480,8 +6480,8 @@
    "region": "thorax",
    "center": [
     -0.07267,
-    1.22139,
-    0.10209
+    1.22131,
+    0.10217
    ],
    "bones": [
     "right_tenth_rib",
@@ -6498,16 +6498,16 @@
    ],
    "attached": [
     "body_of_sternum",
-    "right_eighth_rib",
     "right_sixth_rib",
+    "right_eighth_rib",
     "right_seventh_rib"
    ],
    "mesh": {
-    "vertexOffset": 1192008,
-    "vertexCount": 1467,
-    "skinOffset": 1200810,
-    "indexOffset": 1205212,
-    "indexCount": 8706
+    "vertexOffset": 1197012,
+    "vertexCount": 1473,
+    "skinOffset": 1205850,
+    "indexOffset": 1210272,
+    "indexCount": 8742
    },
    "source": "External intercostal membrane.r",
    "license": "CC BY-SA 4.0"
@@ -6535,10 +6535,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1222624,
+    "vertexOffset": 1227756,
     "vertexCount": 42,
-    "skinOffset": 1222876,
-    "indexOffset": 1223004,
+    "skinOffset": 1228008,
+    "indexOffset": 1228136,
     "indexCount": 240
    },
    "source": "Fibular collateral ligament.l",
@@ -6567,10 +6567,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1223484,
+    "vertexOffset": 1228616,
     "vertexCount": 42,
-    "skinOffset": 1223736,
-    "indexOffset": 1223864,
+    "skinOffset": 1228868,
+    "indexOffset": 1228996,
     "indexCount": 240
    },
    "source": "Fibular collateral ligament.r",
@@ -6584,9 +6584,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.14351,
-    1.38142,
-    -0.01085
+    0.1435,
+    1.38149,
+    -0.01087
    ],
    "bones": [
     "left_scapula",
@@ -6597,11 +6597,11 @@
     "left_humerus"
    ],
    "mesh": {
-    "vertexOffset": 1224344,
-    "vertexCount": 182,
-    "skinOffset": 1225436,
-    "indexOffset": 1225984,
-    "indexCount": 1092
+    "vertexOffset": 1229476,
+    "vertexCount": 183,
+    "skinOffset": 1230574,
+    "indexOffset": 1231124,
+    "indexCount": 1098
    },
    "source": "Glenoid labrum.l",
    "license": "CC BY-SA 4.0"
@@ -6614,9 +6614,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.14391,
-    1.38098,
-    -0.0108
+    -0.14395,
+    1.38093,
+    -0.01083
    ],
    "bones": [
     "right_scapula",
@@ -6627,11 +6627,11 @@
     "right_humerus"
    ],
    "mesh": {
-    "vertexOffset": 1228168,
-    "vertexCount": 182,
-    "skinOffset": 1229260,
-    "indexOffset": 1229808,
-    "indexCount": 1092
+    "vertexOffset": 1233320,
+    "vertexCount": 183,
+    "skinOffset": 1234418,
+    "indexOffset": 1234968,
+    "indexCount": 1098
    },
    "source": "Glenoid labrum.r",
    "license": "CC BY-SA 4.0"
@@ -6659,10 +6659,10 @@
     "fourth_lumbar_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 1231992,
+    "vertexOffset": 1237164,
     "vertexCount": 60,
-    "skinOffset": 1232352,
-    "indexOffset": 1232532,
+    "skinOffset": 1237524,
+    "indexOffset": 1237704,
     "indexCount": 336
    },
    "source": "Iliolumbar ligament.l",
@@ -6691,10 +6691,10 @@
     "fourth_lumbar_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 1233204,
+    "vertexOffset": 1238376,
     "vertexCount": 60,
-    "skinOffset": 1233564,
-    "indexOffset": 1233744,
+    "skinOffset": 1238736,
+    "indexOffset": 1238916,
     "indexCount": 336
    },
    "source": "Iliolumbar ligament.r",
@@ -6708,9 +6708,9 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.14348,
+    0.1435,
     1.378,
-    0.00499
+    0.00506
    ],
    "bones": [
     "left_scapula",
@@ -6721,11 +6721,11 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1234416,
-    "vertexCount": 70,
-    "skinOffset": 1234836,
-    "indexOffset": 1235048,
-    "indexCount": 408
+    "vertexOffset": 1239588,
+    "vertexCount": 71,
+    "skinOffset": 1240014,
+    "indexOffset": 1240228,
+    "indexCount": 414
    },
    "source": "Inferior glenohumeral ligament.l",
    "license": "CC BY-SA 4.0"
@@ -6738,9 +6738,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.14402,
-    1.3777,
-    0.00542
+    -0.1439,
+    1.37784,
+    0.00533
    ],
    "bones": [
     "right_scapula",
@@ -6751,11 +6751,11 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1235864,
-    "vertexCount": 70,
-    "skinOffset": 1236284,
-    "indexOffset": 1236496,
-    "indexCount": 408
+    "vertexOffset": 1241056,
+    "vertexCount": 71,
+    "skinOffset": 1241482,
+    "indexOffset": 1241696,
+    "indexCount": 414
    },
    "source": "Inferior glenohumeral ligament.r",
    "license": "CC BY-SA 4.0"
@@ -6781,10 +6781,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1237312,
+    "vertexOffset": 1242524,
     "vertexCount": 50,
-    "skinOffset": 1237612,
-    "indexOffset": 1237764,
+    "skinOffset": 1242824,
+    "indexOffset": 1242976,
     "indexCount": 288
    },
    "source": "Inferior pubic ligament",
@@ -6809,10 +6809,10 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1238340,
+    "vertexOffset": 1243552,
     "vertexCount": 8,
-    "skinOffset": 1238388,
-    "indexOffset": 1238412,
+    "skinOffset": 1243600,
+    "indexOffset": 1243624,
     "indexCount": 36
    },
    "source": "Inferior transverse scapular ligament.l",
@@ -6837,10 +6837,10 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1238484,
+    "vertexOffset": 1243696,
     "vertexCount": 8,
-    "skinOffset": 1238532,
-    "indexOffset": 1238556,
+    "skinOffset": 1243744,
+    "indexOffset": 1243768,
     "indexCount": 36
    },
    "source": "Inferior transverse scapular ligament.r",
@@ -6867,10 +6867,10 @@
     "left_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1238628,
+    "vertexOffset": 1243840,
     "vertexCount": 42,
-    "skinOffset": 1238880,
-    "indexOffset": 1239008,
+    "skinOffset": 1244092,
+    "indexOffset": 1244220,
     "indexCount": 240
    },
    "source": "Interclavicular ligament.l",
@@ -6897,10 +6897,10 @@
     "right_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1239488,
+    "vertexOffset": 1244700,
     "vertexCount": 42,
-    "skinOffset": 1239740,
-    "indexOffset": 1239868,
+    "skinOffset": 1244952,
+    "indexOffset": 1245080,
     "indexCount": 240
    },
    "source": "Interclavicular ligament.r",
@@ -6927,10 +6927,10 @@
     "coccyx"
    ],
    "mesh": {
-    "vertexOffset": 1240348,
+    "vertexOffset": 1245560,
     "vertexCount": 30,
-    "skinOffset": 1240528,
-    "indexOffset": 1240620,
+    "skinOffset": 1245740,
+    "indexOffset": 1245832,
     "indexCount": 168
    },
    "source": "Intercornual ligament.l",
@@ -6957,10 +6957,10 @@
     "sacrum"
    ],
    "mesh": {
-    "vertexOffset": 1240956,
+    "vertexOffset": 1246168,
     "vertexCount": 30,
-    "skinOffset": 1241136,
-    "indexOffset": 1241228,
+    "skinOffset": 1246348,
+    "indexOffset": 1246440,
     "indexCount": 168
    },
    "source": "Intercornual ligament.r",
@@ -6989,10 +6989,10 @@
     "left_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1241564,
+    "vertexOffset": 1246776,
     "vertexCount": 16,
-    "skinOffset": 1241660,
-    "indexOffset": 1241708,
+    "skinOffset": 1246872,
+    "indexOffset": 1246920,
     "indexCount": 72
    },
    "source": "Intercuneiform interosseous ligaments.l",
@@ -7021,10 +7021,10 @@
     "right_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1241852,
+    "vertexOffset": 1247064,
     "vertexCount": 16,
-    "skinOffset": 1241948,
-    "indexOffset": 1241996,
+    "skinOffset": 1247160,
+    "indexOffset": 1247208,
     "indexCount": 72
    },
    "source": "Intercuneiform interosseous ligaments.r",
@@ -7038,8 +7038,8 @@
    "side": "left",
    "region": "thorax",
    "center": [
-    0.04987,
-    1.28762,
+    0.04993,
+    1.28797,
     -0.05053
    ],
    "bones": [
@@ -7073,11 +7073,11 @@
     "left_seventh_rib"
    ],
    "mesh": {
-    "vertexOffset": 1242140,
-    "vertexCount": 1036,
-    "skinOffset": 1248356,
-    "indexOffset": 1251464,
-    "indexCount": 6096
+    "vertexOffset": 1247352,
+    "vertexCount": 1041,
+    "skinOffset": 1253598,
+    "indexOffset": 1256724,
+    "indexCount": 6126
    },
    "source": "Internal intercostal membrane.l",
    "license": "CC BY-SA 4.0"
@@ -7090,9 +7090,9 @@
    "side": "right",
    "region": "thorax",
    "center": [
-    -0.05082,
-    1.28841,
-    -0.05086
+    -0.05086,
+    1.28857,
+    -0.05091
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -7122,14 +7122,14 @@
     "right_eighth_rib",
     "right_ninth_rib",
     "right_seventh_rib",
-    "right_third_rib"
+    "right_sixth_rib"
    ],
    "mesh": {
-    "vertexOffset": 1263656,
-    "vertexCount": 1036,
-    "skinOffset": 1269872,
-    "indexOffset": 1272980,
-    "indexCount": 6096
+    "vertexOffset": 1268976,
+    "vertexCount": 1041,
+    "skinOffset": 1275222,
+    "indexOffset": 1278348,
+    "indexCount": 6126
    },
    "source": "Internal intercostal membrane.r",
    "license": "CC BY-SA 4.0"
@@ -7161,10 +7161,10 @@
     "left_fifth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1285172,
+    "vertexOffset": 1290600,
     "vertexCount": 32,
-    "skinOffset": 1285364,
-    "indexOffset": 1285460,
+    "skinOffset": 1290792,
+    "indexOffset": 1290888,
     "indexCount": 144
    },
    "source": "Interosseous metacarpal ligaments.l",
@@ -7198,10 +7198,10 @@
     "right_fifth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1285748,
+    "vertexOffset": 1291176,
     "vertexCount": 32,
-    "skinOffset": 1285940,
-    "indexOffset": 1286036,
+    "skinOffset": 1291368,
+    "indexOffset": 1291464,
     "indexCount": 144
    },
    "source": "Interosseous metacarpal ligaments.r",
@@ -7228,10 +7228,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1286324,
+    "vertexOffset": 1291752,
     "vertexCount": 62,
-    "skinOffset": 1286696,
-    "indexOffset": 1286884,
+    "skinOffset": 1292124,
+    "indexOffset": 1292312,
     "indexCount": 360
    },
    "source": "Interosseous sacro-iliac ligament.l",
@@ -7258,10 +7258,10 @@
     "sacrum"
    ],
    "mesh": {
-    "vertexOffset": 1287604,
+    "vertexOffset": 1293032,
     "vertexCount": 62,
-    "skinOffset": 1287976,
-    "indexOffset": 1288164,
+    "skinOffset": 1293404,
+    "indexOffset": 1293592,
     "indexCount": 360
    },
    "source": "Interosseous sacro-iliac ligament.r",
@@ -7288,10 +7288,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1288884,
+    "vertexOffset": 1294312,
     "vertexCount": 91,
-    "skinOffset": 1289430,
-    "indexOffset": 1289704,
+    "skinOffset": 1294858,
+    "indexOffset": 1295132,
     "indexCount": 534
    },
    "source": "Interpubic disc",
@@ -7319,10 +7319,10 @@
     "left_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1290772,
+    "vertexOffset": 1296200,
     "vertexCount": 30,
-    "skinOffset": 1290952,
-    "indexOffset": 1291044,
+    "skinOffset": 1296380,
+    "indexOffset": 1296472,
     "indexCount": 168
    },
    "source": "Intersesamoid ligament.l",
@@ -7350,10 +7350,10 @@
     "right_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1291380,
+    "vertexOffset": 1296808,
     "vertexCount": 30,
-    "skinOffset": 1291560,
-    "indexOffset": 1291652,
+    "skinOffset": 1296988,
+    "indexOffset": 1297080,
     "indexCount": 168
    },
    "source": "Intersesamoid ligament.r",
@@ -7400,10 +7400,10 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1291988,
+    "vertexOffset": 1297416,
     "vertexCount": 127,
-    "skinOffset": 1292750,
-    "indexOffset": 1293132,
+    "skinOffset": 1298178,
+    "indexOffset": 1298560,
     "indexCount": 750
    },
    "source": "Interspinous ligaments",
@@ -7449,10 +7449,10 @@
     "left_tenth_rib"
    ],
    "mesh": {
-    "vertexOffset": 1294632,
+    "vertexOffset": 1300060,
     "vertexCount": 72,
-    "skinOffset": 1295064,
-    "indexOffset": 1295280,
+    "skinOffset": 1300492,
+    "indexOffset": 1300708,
     "indexCount": 324
    },
    "source": "Intra-articular ligament of head of rib",
@@ -7497,10 +7497,10 @@
     "right_sixth_rib"
    ],
    "mesh": {
-    "vertexOffset": 1295928,
+    "vertexOffset": 1301356,
     "vertexCount": 72,
-    "skinOffset": 1296360,
-    "indexOffset": 1296576,
+    "skinOffset": 1301788,
+    "indexOffset": 1302004,
     "indexCount": 324
    },
    "source": "Intra-articular ligament of head of rib.r",
@@ -7514,9 +7514,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.10408,
-    0.87524,
-    -0.01513
+    0.10406,
+    0.87525,
+    -0.01516
    ],
    "bones": [
     "left_hip_bone",
@@ -7527,11 +7527,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1297224,
-    "vertexCount": 146,
-    "skinOffset": 1298100,
-    "indexOffset": 1298540,
-    "indexCount": 864
+    "vertexOffset": 1302652,
+    "vertexCount": 147,
+    "skinOffset": 1303534,
+    "indexOffset": 1303976,
+    "indexCount": 870
    },
    "source": "Ischiofemoral ligament.l",
    "license": "CC BY-SA 4.0"
@@ -7544,9 +7544,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.10432,
-    0.87502,
-    -0.0151
+    -0.10425,
+    0.87505,
+    -0.01517
    ],
    "bones": [
     "right_hip_bone",
@@ -7557,73 +7557,13 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1300268,
-    "vertexCount": 146,
-    "skinOffset": 1301144,
-    "indexOffset": 1301584,
-    "indexCount": 864
+    "vertexOffset": 1305716,
+    "vertexCount": 147,
+    "skinOffset": 1306598,
+    "indexOffset": 1307040,
+    "indexCount": 870
    },
    "source": "Ischiofemoral ligament.r",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "id": "za_lateral_meniscus_left",
-   "latin": "Meniscus lateralis sinister",
-   "english": "Lateral meniscus (left)",
-   "system": "cartilago",
-   "side": "left",
-   "region": "membrum inferius",
-   "center": [
-    0.09185,
-    0.44184,
-    0.00533
-   ],
-   "bones": [
-    "left_femur",
-    "left_tibia"
-   ],
-   "attached": [
-    "left_tibia",
-    "left_femur"
-   ],
-   "mesh": {
-    "vertexOffset": 1303312,
-    "vertexCount": 102,
-    "skinOffset": 1303924,
-    "indexOffset": 1304232,
-    "indexCount": 600
-   },
-   "source": "Lateral meniscus.l",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "id": "za_lateral_meniscus_right",
-   "latin": "Meniscus lateralis dexter",
-   "english": "Lateral meniscus (right)",
-   "system": "cartilago",
-   "side": "right",
-   "region": "membrum inferius",
-   "center": [
-    -0.09176,
-    0.44155,
-    0.00521
-   ],
-   "bones": [
-    "right_femur",
-    "right_tibia"
-   ],
-   "attached": [
-    "right_tibia",
-    "right_femur"
-   ],
-   "mesh": {
-    "vertexOffset": 1305432,
-    "vertexCount": 102,
-    "skinOffset": 1306044,
-    "indexOffset": 1306352,
-    "indexCount": 600
-   },
-   "source": "Lateral meniscus.r",
    "license": "CC BY-SA 4.0"
   },
   {
@@ -7647,10 +7587,10 @@
     "left_talus"
    ],
    "mesh": {
-    "vertexOffset": 1307552,
+    "vertexOffset": 1308780,
     "vertexCount": 30,
-    "skinOffset": 1307732,
-    "indexOffset": 1307824,
+    "skinOffset": 1308960,
+    "indexOffset": 1309052,
     "indexCount": 168
    },
    "source": "Lateral talocalcaneal ligament.l",
@@ -7677,10 +7617,10 @@
     "right_talus"
    ],
    "mesh": {
-    "vertexOffset": 1308160,
+    "vertexOffset": 1309388,
     "vertexCount": 30,
-    "skinOffset": 1308340,
-    "indexOffset": 1308432,
+    "skinOffset": 1309568,
+    "indexOffset": 1309660,
     "indexCount": 168
    },
    "source": "Lateral talocalcaneal ligament.r",
@@ -7707,10 +7647,10 @@
     "right_temporal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1308768,
+    "vertexOffset": 1309996,
     "vertexCount": 40,
-    "skinOffset": 1309008,
-    "indexOffset": 1309128,
+    "skinOffset": 1310236,
+    "indexOffset": 1310356,
     "indexCount": 228
    },
    "source": "Lateral temporomandibular ligament.l",
@@ -7737,10 +7677,10 @@
     "left_temporal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1309584,
+    "vertexOffset": 1310812,
     "vertexCount": 40,
-    "skinOffset": 1309824,
-    "indexOffset": 1309944,
+    "skinOffset": 1311052,
+    "indexOffset": 1311172,
     "indexCount": 228
    },
    "source": "Lateral temporomandibular ligament.r",
@@ -7754,9 +7694,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.06466,
-    0.87556,
-    0.00141
+    0.06468,
+    0.87551,
+    0.00142
    ],
    "bones": [
     "left_hip_bone",
@@ -7767,11 +7707,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1310400,
-    "vertexCount": 185,
-    "skinOffset": 1311510,
-    "indexOffset": 1312068,
-    "indexCount": 1008
+    "vertexOffset": 1311628,
+    "vertexCount": 186,
+    "skinOffset": 1312744,
+    "indexOffset": 1313304,
+    "indexCount": 1011
    },
    "source": "Ligament of head of femur.l",
    "license": "CC BY-SA 4.0"
@@ -7797,10 +7737,10 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1314084,
+    "vertexOffset": 1315328,
     "vertexCount": 183,
-    "skinOffset": 1315182,
-    "indexOffset": 1315732,
+    "skinOffset": 1316426,
+    "indexOffset": 1316976,
     "indexCount": 1008
    },
    "source": "Ligament of head of femur.r",
@@ -7814,9 +7754,9 @@
    "side": "",
    "region": "columna vertebralis",
    "center": [
-    -0.00072,
-    1.29366,
-    -0.03286
+    -0.00073,
+    1.29361,
+    -0.0329
    ],
    "bones": [
     "fifth_lumbar_vertebra",
@@ -7846,11 +7786,11 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1317748,
-    "vertexCount": 1020,
-    "skinOffset": 1323868,
-    "indexOffset": 1326928,
-    "indexCount": 6108
+    "vertexOffset": 1318992,
+    "vertexCount": 1024,
+    "skinOffset": 1325136,
+    "indexOffset": 1328208,
+    "indexCount": 6132
    },
    "source": "Ligamenta flava",
    "license": "CC BY-SA 4.0"
@@ -7876,10 +7816,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1339144,
+    "vertexOffset": 1340472,
     "vertexCount": 8,
-    "skinOffset": 1339192,
-    "indexOffset": 1339216,
+    "skinOffset": 1340520,
+    "indexOffset": 1340544,
     "indexCount": 36
    },
    "source": "Lunotriquetral interosseous ligament.l",
@@ -7906,73 +7846,13 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1339288,
+    "vertexOffset": 1340616,
     "vertexCount": 8,
-    "skinOffset": 1339336,
-    "indexOffset": 1339360,
+    "skinOffset": 1340664,
+    "indexOffset": 1340688,
     "indexCount": 36
    },
    "source": "Lunotriquetral interosseous ligament.r",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "id": "za_medial_meniscus_left",
-   "latin": "Meniscus medialis sinister",
-   "english": "Medial meniscus (left)",
-   "system": "cartilago",
-   "side": "left",
-   "region": "membrum inferius",
-   "center": [
-    0.05018,
-    0.43743,
-    -0.00185
-   ],
-   "bones": [
-    "left_femur",
-    "left_tibia"
-   ],
-   "attached": [
-    "left_tibia",
-    "left_femur"
-   ],
-   "mesh": {
-    "vertexOffset": 1339432,
-    "vertexCount": 63,
-    "skinOffset": 1339810,
-    "indexOffset": 1340000,
-    "indexCount": 366
-   },
-   "source": "Medial meniscus.l",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "id": "za_medial_meniscus_right",
-   "latin": "Meniscus medialis dexter",
-   "english": "Medial meniscus (right)",
-   "system": "cartilago",
-   "side": "right",
-   "region": "membrum inferius",
-   "center": [
-    -0.05094,
-    0.43772,
-    -0.00064
-   ],
-   "bones": [
-    "right_femur",
-    "right_tibia"
-   ],
-   "attached": [
-    "right_tibia",
-    "right_femur"
-   ],
-   "mesh": {
-    "vertexOffset": 1340732,
-    "vertexCount": 63,
-    "skinOffset": 1341110,
-    "indexOffset": 1341300,
-    "indexCount": 366
-   },
-   "source": "Medial meniscus.r",
    "license": "CC BY-SA 4.0"
   },
   {
@@ -7996,10 +7876,10 @@
     "left_talus"
    ],
    "mesh": {
-    "vertexOffset": 1342032,
+    "vertexOffset": 1340760,
     "vertexCount": 62,
-    "skinOffset": 1342404,
-    "indexOffset": 1342592,
+    "skinOffset": 1341132,
+    "indexOffset": 1341320,
     "indexCount": 360
    },
    "source": "Medial talocalcaneal ligament.l",
@@ -8026,10 +7906,10 @@
     "right_talus"
    ],
    "mesh": {
-    "vertexOffset": 1343312,
+    "vertexOffset": 1342040,
     "vertexCount": 62,
-    "skinOffset": 1343684,
-    "indexOffset": 1343872,
+    "skinOffset": 1342412,
+    "indexOffset": 1342600,
     "indexCount": 360
    },
    "source": "Medial talocalcaneal ligament.r",
@@ -8058,10 +7938,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1344592,
+    "vertexOffset": 1343320,
     "vertexCount": 64,
-    "skinOffset": 1344976,
-    "indexOffset": 1345168,
+    "skinOffset": 1343704,
+    "indexOffset": 1343896,
     "indexCount": 360
    },
    "source": "Meniscopatellar ligament.l",
@@ -8090,10 +7970,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1345888,
+    "vertexOffset": 1344616,
     "vertexCount": 64,
-    "skinOffset": 1346272,
-    "indexOffset": 1346464,
+    "skinOffset": 1345000,
+    "indexOffset": 1345192,
     "indexCount": 360
    },
    "source": "Meniscopatellar ligament.r",
@@ -8126,10 +8006,10 @@
     "left_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1347184,
+    "vertexOffset": 1345912,
     "vertexCount": 32,
-    "skinOffset": 1347376,
-    "indexOffset": 1347472,
+    "skinOffset": 1346104,
+    "indexOffset": 1346200,
     "indexCount": 144
    },
    "source": "Metatarsal interosseous ligaments.l",
@@ -8162,10 +8042,10 @@
     "right_third_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1347760,
+    "vertexOffset": 1346488,
     "vertexCount": 32,
-    "skinOffset": 1347952,
-    "indexOffset": 1348048,
+    "skinOffset": 1346680,
+    "indexOffset": 1346776,
     "indexCount": 144
    },
    "source": "Metatarsal interosseous ligaments.r",
@@ -8192,10 +8072,10 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1348336,
+    "vertexOffset": 1347064,
     "vertexCount": 62,
-    "skinOffset": 1348708,
-    "indexOffset": 1348896,
+    "skinOffset": 1347436,
+    "indexOffset": 1347624,
     "indexCount": 360
    },
    "source": "Middle glenohumeral ligament.l",
@@ -8222,10 +8102,10 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1349616,
+    "vertexOffset": 1348344,
     "vertexCount": 62,
-    "skinOffset": 1349988,
-    "indexOffset": 1350176,
+    "skinOffset": 1348716,
+    "indexOffset": 1348904,
     "indexCount": 360
    },
    "source": "Middle glenohumeral ligament.r",
@@ -8260,10 +8140,10 @@
     "atlas"
    ],
    "mesh": {
-    "vertexOffset": 1350896,
+    "vertexOffset": 1349624,
     "vertexCount": 141,
-    "skinOffset": 1351742,
-    "indexOffset": 1352168,
+    "skinOffset": 1350470,
+    "indexOffset": 1350896,
     "indexCount": 834
    },
    "source": "Nuchal ligament",
@@ -8290,10 +8170,10 @@
     "left_ulna"
    ],
    "mesh": {
-    "vertexOffset": 1353836,
+    "vertexOffset": 1352564,
     "vertexCount": 8,
-    "skinOffset": 1353884,
-    "indexOffset": 1353908,
+    "skinOffset": 1352612,
+    "indexOffset": 1352636,
     "indexCount": 36
    },
    "source": "Oblique cord.l",
@@ -8320,10 +8200,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1353980,
+    "vertexOffset": 1352708,
     "vertexCount": 8,
-    "skinOffset": 1354028,
-    "indexOffset": 1354052,
+    "skinOffset": 1352756,
+    "indexOffset": 1352780,
     "indexCount": 36
    },
    "source": "Oblique cord.r",
@@ -8350,10 +8230,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1354124,
+    "vertexOffset": 1352852,
     "vertexCount": 81,
-    "skinOffset": 1354610,
-    "indexOffset": 1354856,
+    "skinOffset": 1353338,
+    "indexOffset": 1353584,
     "indexCount": 474
    },
    "source": "Oblique popliteal ligament.l",
@@ -8380,10 +8260,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1355804,
+    "vertexOffset": 1354532,
     "vertexCount": 81,
-    "skinOffset": 1356290,
-    "indexOffset": 1356536,
+    "skinOffset": 1355018,
+    "indexOffset": 1355264,
     "indexCount": 474
    },
    "source": "Oblique popliteal ligament.r",
@@ -8397,9 +8277,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.04298,
-    0.85692,
-    0.00371
+    0.043,
+    0.85691,
+    0.00366
    ],
    "bones": [
     "left_hip_bone"
@@ -8408,11 +8288,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1357484,
-    "vertexCount": 232,
-    "skinOffset": 1358876,
-    "indexOffset": 1359572,
-    "indexCount": 1380
+    "vertexOffset": 1356212,
+    "vertexCount": 233,
+    "skinOffset": 1357610,
+    "indexOffset": 1358312,
+    "indexCount": 1386
    },
    "source": "Obturator membrane.l",
    "license": "CC BY-SA 4.0"
@@ -8425,8 +8305,8 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.04271,
-    0.85679,
+    -0.04273,
+    0.85682,
     0.00405
    ],
    "bones": [
@@ -8436,11 +8316,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1362332,
-    "vertexCount": 232,
-    "skinOffset": 1363724,
-    "indexOffset": 1364420,
-    "indexCount": 1380
+    "vertexOffset": 1361084,
+    "vertexCount": 233,
+    "skinOffset": 1362482,
+    "indexOffset": 1363184,
+    "indexCount": 1386
    },
    "source": "Obturator membrane.r",
    "license": "CC BY-SA 4.0"
@@ -8468,10 +8348,10 @@
     "left_hamate"
    ],
    "mesh": {
-    "vertexOffset": 1367180,
+    "vertexOffset": 1365956,
     "vertexCount": 8,
-    "skinOffset": 1367228,
-    "indexOffset": 1367252,
+    "skinOffset": 1366004,
+    "indexOffset": 1366028,
     "indexCount": 36
    },
    "source": "Palmar capitohamate ligament.l",
@@ -8500,10 +8380,10 @@
     "right_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1367324,
+    "vertexOffset": 1366100,
     "vertexCount": 8,
-    "skinOffset": 1367372,
-    "indexOffset": 1367396,
+    "skinOffset": 1366148,
+    "indexOffset": 1366172,
     "indexCount": 36
    },
    "source": "Palmar capitohamate ligament.r",
@@ -8539,10 +8419,10 @@
     "left_third_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1367468,
+    "vertexOffset": 1366244,
     "vertexCount": 101,
-    "skinOffset": 1368074,
-    "indexOffset": 1368380,
+    "skinOffset": 1366850,
+    "indexOffset": 1367156,
     "indexCount": 534
    },
    "source": "Palmar carpometacarpal ligaments.l",
@@ -8578,10 +8458,10 @@
     "right_third_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1369448,
+    "vertexOffset": 1368224,
     "vertexCount": 101,
-    "skinOffset": 1370054,
-    "indexOffset": 1370360,
+    "skinOffset": 1368830,
+    "indexOffset": 1369136,
     "indexCount": 528
    },
    "source": "Palmar carpometacarpal ligaments.r",
@@ -8622,10 +8502,10 @@
     "middle_phalanx_of_left_index_finger"
    ],
    "mesh": {
-    "vertexOffset": 1371416,
+    "vertexOffset": 1370192,
     "vertexCount": 204,
-    "skinOffset": 1372640,
-    "indexOffset": 1373252,
+    "skinOffset": 1371416,
+    "indexOffset": 1372028,
     "indexCount": 1116
    },
    "source": "Palmar interphalangeal ligaments.l",
@@ -8666,10 +8546,10 @@
     "middle_phalanx_of_right_index_finger"
    ],
    "mesh": {
-    "vertexOffset": 1375484,
+    "vertexOffset": 1374260,
     "vertexCount": 204,
-    "skinOffset": 1376708,
-    "indexOffset": 1377320,
+    "skinOffset": 1375484,
+    "indexOffset": 1376096,
     "indexCount": 1116
    },
    "source": "Palmar interphalangeal ligaments.r",
@@ -8696,10 +8576,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1379552,
+    "vertexOffset": 1378328,
     "vertexCount": 8,
-    "skinOffset": 1379600,
-    "indexOffset": 1379624,
+    "skinOffset": 1378376,
+    "indexOffset": 1378400,
     "indexCount": 36
    },
    "source": "Palmar lunotriquetral ligament.l",
@@ -8726,10 +8606,10 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1379696,
+    "vertexOffset": 1378472,
     "vertexCount": 8,
-    "skinOffset": 1379744,
-    "indexOffset": 1379768,
+    "skinOffset": 1378520,
+    "indexOffset": 1378544,
     "indexCount": 36
    },
    "source": "Palmar lunotriquetral ligament.r",
@@ -8763,10 +8643,10 @@
     "left_fifth_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1379840,
+    "vertexOffset": 1378616,
     "vertexCount": 32,
-    "skinOffset": 1380032,
-    "indexOffset": 1380128,
+    "skinOffset": 1378808,
+    "indexOffset": 1378904,
     "indexCount": 144
    },
    "source": "Palmar metacarpal ligaments.l",
@@ -8800,10 +8680,10 @@
     "right_first_metacarpal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1380416,
+    "vertexOffset": 1379192,
     "vertexCount": 32,
-    "skinOffset": 1380608,
-    "indexOffset": 1380704,
+    "skinOffset": 1379384,
+    "indexOffset": 1379480,
     "indexCount": 144
    },
    "source": "Palmar metacarpal ligaments.r",
@@ -8830,10 +8710,10 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 1380992,
+    "vertexOffset": 1379768,
     "vertexCount": 42,
-    "skinOffset": 1381244,
-    "indexOffset": 1381372,
+    "skinOffset": 1380020,
+    "indexOffset": 1380148,
     "indexCount": 240
    },
    "source": "Palmar radio-ulnar ligament.l",
@@ -8860,10 +8740,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1381852,
+    "vertexOffset": 1380628,
     "vertexCount": 42,
-    "skinOffset": 1382104,
-    "indexOffset": 1382232,
+    "skinOffset": 1380880,
+    "indexOffset": 1381008,
     "indexCount": 240
    },
    "source": "Palmar radio-ulnar ligament.r",
@@ -8893,10 +8773,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1382712,
+    "vertexOffset": 1381488,
     "vertexCount": 62,
-    "skinOffset": 1383084,
-    "indexOffset": 1383272,
+    "skinOffset": 1381860,
+    "indexOffset": 1382048,
     "indexCount": 360
    },
    "source": "Palmar scaphotriquetral ligament.l",
@@ -8927,10 +8807,10 @@
     "right_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1383992,
+    "vertexOffset": 1382768,
     "vertexCount": 62,
-    "skinOffset": 1384364,
-    "indexOffset": 1384552,
+    "skinOffset": 1383140,
+    "indexOffset": 1383328,
     "indexCount": 360
    },
    "source": "Palmar scaphotriquetral ligament.r",
@@ -8958,10 +8838,10 @@
     "left_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1385272,
+    "vertexOffset": 1384048,
     "vertexCount": 8,
-    "skinOffset": 1385320,
-    "indexOffset": 1385344,
+    "skinOffset": 1384096,
+    "indexOffset": 1384120,
     "indexCount": 36
    },
    "source": "Palmar trapezoideocapitate ligament.l",
@@ -8988,10 +8868,10 @@
     "right_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1385416,
+    "vertexOffset": 1384192,
     "vertexCount": 8,
-    "skinOffset": 1385464,
-    "indexOffset": 1385488,
+    "skinOffset": 1384240,
+    "indexOffset": 1384264,
     "indexCount": 36
    },
    "source": "Palmar trapezoideocapitate ligament.r",
@@ -9020,10 +8900,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1385560,
+    "vertexOffset": 1384336,
     "vertexCount": 8,
-    "skinOffset": 1385608,
-    "indexOffset": 1385632,
+    "skinOffset": 1384384,
+    "indexOffset": 1384408,
     "indexCount": 36
    },
    "source": "Pisohamate ligament.l",
@@ -9051,10 +8931,10 @@
     "right_pisiform"
    ],
    "mesh": {
-    "vertexOffset": 1385704,
+    "vertexOffset": 1384480,
     "vertexCount": 8,
-    "skinOffset": 1385752,
-    "indexOffset": 1385776,
+    "skinOffset": 1384528,
+    "indexOffset": 1384552,
     "indexCount": 36
    },
    "source": "Pisohamate ligament.r",
@@ -9084,10 +8964,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1385848,
+    "vertexOffset": 1384624,
     "vertexCount": 8,
-    "skinOffset": 1385896,
-    "indexOffset": 1385920,
+    "skinOffset": 1384672,
+    "indexOffset": 1384696,
     "indexCount": 36
    },
    "source": "Pisometacarpal ligament.l",
@@ -9117,10 +8997,10 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1385992,
+    "vertexOffset": 1384768,
     "vertexCount": 8,
-    "skinOffset": 1386040,
-    "indexOffset": 1386064,
+    "skinOffset": 1384816,
+    "indexOffset": 1384840,
     "indexCount": 36
    },
    "source": "Pisometacarpal ligament.r",
@@ -9147,10 +9027,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1386136,
+    "vertexOffset": 1384912,
     "vertexCount": 68,
-    "skinOffset": 1386544,
-    "indexOffset": 1386748,
+    "skinOffset": 1385320,
+    "indexOffset": 1385524,
     "indexCount": 360
    },
    "source": "Pisotriquetral ligament.l",
@@ -9177,10 +9057,10 @@
     "right_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1387468,
+    "vertexOffset": 1386244,
     "vertexCount": 68,
-    "skinOffset": 1387876,
-    "indexOffset": 1388080,
+    "skinOffset": 1386652,
+    "indexOffset": 1386856,
     "indexCount": 360
    },
    "source": "Pisotriquetral ligament.r",
@@ -9207,10 +9087,10 @@
     "left_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1388800,
+    "vertexOffset": 1387576,
     "vertexCount": 62,
-    "skinOffset": 1389172,
-    "indexOffset": 1389360,
+    "skinOffset": 1387948,
+    "indexOffset": 1388136,
     "indexCount": 360
    },
    "source": "Plantar calcaneocuboid ligament.l",
@@ -9237,10 +9117,10 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1390080,
+    "vertexOffset": 1388856,
     "vertexCount": 62,
-    "skinOffset": 1390452,
-    "indexOffset": 1390640,
+    "skinOffset": 1389228,
+    "indexOffset": 1389416,
     "indexCount": 360
    },
    "source": "Plantar calcaneocuboid ligament.r",
@@ -9269,10 +9149,10 @@
     "navicular_bone_of_left_foot"
    ],
    "mesh": {
-    "vertexOffset": 1391360,
+    "vertexOffset": 1390136,
     "vertexCount": 18,
-    "skinOffset": 1391468,
-    "indexOffset": 1391524,
+    "skinOffset": 1390244,
+    "indexOffset": 1390300,
     "indexCount": 96
    },
    "source": "Plantar calcaneonavicular ligament.l",
@@ -9301,10 +9181,10 @@
     "navicular_bone_of_right_foot"
    ],
    "mesh": {
-    "vertexOffset": 1391716,
+    "vertexOffset": 1390492,
     "vertexCount": 18,
-    "skinOffset": 1391824,
-    "indexOffset": 1391880,
+    "skinOffset": 1390600,
+    "indexOffset": 1390656,
     "indexCount": 96
    },
    "source": "Plantar calcaneonavicular ligament.r",
@@ -9331,10 +9211,10 @@
     "left_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1392072,
+    "vertexOffset": 1390848,
     "vertexCount": 8,
-    "skinOffset": 1392120,
-    "indexOffset": 1392144,
+    "skinOffset": 1390896,
+    "indexOffset": 1390920,
     "indexCount": 36
    },
    "source": "Plantar cuboideonavicular ligament.l",
@@ -9361,10 +9241,10 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1392216,
+    "vertexOffset": 1390992,
     "vertexCount": 8,
-    "skinOffset": 1392264,
-    "indexOffset": 1392288,
+    "skinOffset": 1391040,
+    "indexOffset": 1391064,
     "indexCount": 36
    },
    "source": "Plantar cuboideonavicular ligament.r",
@@ -9391,10 +9271,10 @@
     "left_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1392360,
+    "vertexOffset": 1391136,
     "vertexCount": 50,
-    "skinOffset": 1392660,
-    "indexOffset": 1392812,
+    "skinOffset": 1391436,
+    "indexOffset": 1391588,
     "indexCount": 288
    },
    "source": "Plantar cuneocuboid ligament.l",
@@ -9421,10 +9301,10 @@
     "right_cuboid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1393388,
+    "vertexOffset": 1392164,
     "vertexCount": 50,
-    "skinOffset": 1393688,
-    "indexOffset": 1393840,
+    "skinOffset": 1392464,
+    "indexOffset": 1392616,
     "indexCount": 288
    },
    "source": "Plantar cuneocuboid ligament.r",
@@ -9456,10 +9336,10 @@
     "left_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1394416,
+    "vertexOffset": 1393192,
     "vertexCount": 32,
-    "skinOffset": 1394608,
-    "indexOffset": 1394704,
+    "skinOffset": 1393384,
+    "indexOffset": 1393480,
     "indexCount": 156
    },
    "source": "Plantar cuneonavicular ligaments.l",
@@ -9491,10 +9371,10 @@
     "right_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1395016,
+    "vertexOffset": 1393792,
     "vertexCount": 32,
-    "skinOffset": 1395208,
-    "indexOffset": 1395304,
+    "skinOffset": 1393984,
+    "indexOffset": 1394080,
     "indexCount": 156
    },
    "source": "Plantar cuneonavicular ligaments.r",
@@ -9523,10 +9403,10 @@
     "left_lateral_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1395616,
+    "vertexOffset": 1394392,
     "vertexCount": 16,
-    "skinOffset": 1395712,
-    "indexOffset": 1395760,
+    "skinOffset": 1394488,
+    "indexOffset": 1394536,
     "indexCount": 72
    },
    "source": "Plantar intercuneiform ligaments.l",
@@ -9556,10 +9436,10 @@
     "right_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1395904,
+    "vertexOffset": 1394680,
     "vertexCount": 16,
-    "skinOffset": 1396000,
-    "indexOffset": 1396048,
+    "skinOffset": 1394776,
+    "indexOffset": 1394824,
     "indexCount": 72
    },
    "source": "Plantar intercuneiform ligaments.r",
@@ -9573,9 +9453,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.14188,
-    0.00194,
-    0.11939
+    0.14184,
+    0.00193,
+    0.11953
    ],
    "bones": [
     "proximal_phalanx_of_left_little_toe",
@@ -9600,11 +9480,11 @@
     "middle_phalanx_of_left_fourth_toe"
    ],
    "mesh": {
-    "vertexOffset": 1396192,
-    "vertexCount": 365,
-    "skinOffset": 1398382,
-    "indexOffset": 1399480,
-    "indexCount": 2082
+    "vertexOffset": 1394968,
+    "vertexCount": 367,
+    "skinOffset": 1397170,
+    "indexOffset": 1398272,
+    "indexCount": 2094
    },
    "source": "Plantar interphalangeal ligaments.l",
    "license": "CC BY-SA 4.0"
@@ -9617,9 +9497,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.14155,
+    -0.14163,
     0.00201,
-    0.1203
+    0.12026
    ],
    "bones": [
     "proximal_phalanx_of_right_little_toe",
@@ -9640,15 +9520,15 @@
    "attached": [
     "middle_phalanx_of_right_third_toe",
     "middle_phalanx_of_right_second_toe",
-    "middle_phalanx_of_right_little_toe",
-    "middle_phalanx_of_right_fourth_toe"
+    "middle_phalanx_of_right_fourth_toe",
+    "middle_phalanx_of_right_little_toe"
    ],
    "mesh": {
-    "vertexOffset": 1403644,
-    "vertexCount": 365,
-    "skinOffset": 1405834,
-    "indexOffset": 1406932,
-    "indexCount": 2082
+    "vertexOffset": 1402460,
+    "vertexCount": 367,
+    "skinOffset": 1404662,
+    "indexOffset": 1405764,
+    "indexCount": 2094
    },
    "source": "Plantar interphalangeal ligaments.r",
    "license": "CC BY-SA 4.0"
@@ -9682,10 +9562,10 @@
     "left_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1411096,
+    "vertexOffset": 1409952,
     "vertexCount": 32,
-    "skinOffset": 1411288,
-    "indexOffset": 1411384,
+    "skinOffset": 1410144,
+    "indexOffset": 1410240,
     "indexCount": 144
    },
    "source": "Plantar metatarsal ligaments.l",
@@ -9720,10 +9600,10 @@
     "right_first_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1411672,
+    "vertexOffset": 1410528,
     "vertexCount": 32,
-    "skinOffset": 1411864,
-    "indexOffset": 1411960,
+    "skinOffset": 1410720,
+    "indexOffset": 1410816,
     "indexCount": 144
    },
    "source": "Plantar metatarsal ligaments.r",
@@ -9737,9 +9617,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.12449,
+    0.12448,
     0.00431,
-    0.09005
+    0.09004
    ],
    "bones": [
     "left_first_metatarsal_bone",
@@ -9762,11 +9642,11 @@
     "left_third_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1412248,
-    "vertexCount": 199,
-    "skinOffset": 1413442,
-    "indexOffset": 1414040,
-    "indexCount": 1134
+    "vertexOffset": 1411104,
+    "vertexCount": 200,
+    "skinOffset": 1412304,
+    "indexOffset": 1412904,
+    "indexCount": 1140
    },
    "source": "Plantar metatarsophalangeal ligaments.l",
    "license": "CC BY-SA 4.0"
@@ -9779,8 +9659,8 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.1245,
-    0.00436,
+    -0.12436,
+    0.00438,
     0.09064
    ],
    "bones": [
@@ -9804,11 +9684,11 @@
     "right_fifth_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1416308,
-    "vertexCount": 199,
-    "skinOffset": 1417502,
-    "indexOffset": 1418100,
-    "indexCount": 1134
+    "vertexOffset": 1415184,
+    "vertexCount": 200,
+    "skinOffset": 1416384,
+    "indexOffset": 1416984,
+    "indexCount": 1140
    },
    "source": "Plantar metatarsophalangeal ligaments.r",
    "license": "CC BY-SA 4.0"
@@ -9843,10 +9723,10 @@
     "left_second_metatarsal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1420368,
+    "vertexOffset": 1419264,
     "vertexCount": 60,
-    "skinOffset": 1420728,
-    "indexOffset": 1420908,
+    "skinOffset": 1419624,
+    "indexOffset": 1419804,
     "indexCount": 300
    },
    "source": "Plantar tarsometatarsal ligaments.l",
@@ -9882,10 +9762,10 @@
     "right_medial_cuneiform_bone"
    ],
    "mesh": {
-    "vertexOffset": 1421508,
+    "vertexOffset": 1420404,
     "vertexCount": 60,
-    "skinOffset": 1421868,
-    "indexOffset": 1422048,
+    "skinOffset": 1420764,
+    "indexOffset": 1420944,
     "indexCount": 300
    },
    "source": "Plantar tarsometatarsal ligaments.r",
@@ -9912,10 +9792,10 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 1422648,
+    "vertexOffset": 1421544,
     "vertexCount": 195,
-    "skinOffset": 1423818,
-    "indexOffset": 1424404,
+    "skinOffset": 1422714,
+    "indexOffset": 1423300,
     "indexCount": 1158
    },
    "source": "Popliteofibular ligament.l",
@@ -9944,10 +9824,10 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1426720,
+    "vertexOffset": 1425616,
     "vertexCount": 195,
-    "skinOffset": 1427890,
-    "indexOffset": 1428476,
+    "skinOffset": 1426786,
+    "indexOffset": 1427372,
     "indexCount": 1158
    },
    "source": "Popliteofibular ligament.r",
@@ -9961,9 +9841,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.07096,
-    0.44564,
-    -0.01108
+    0.07091,
+    0.44571,
+    -0.01105
    ],
    "bones": [
     "left_femur",
@@ -9974,11 +9854,11 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1430792,
-    "vertexCount": 171,
-    "skinOffset": 1431818,
-    "indexOffset": 1432332,
-    "indexCount": 1014
+    "vertexOffset": 1429688,
+    "vertexCount": 172,
+    "skinOffset": 1430720,
+    "indexOffset": 1431236,
+    "indexCount": 1020
    },
    "source": "Posterior cruciate ligament.l",
    "license": "CC BY-SA 4.0"
@@ -9992,8 +9872,8 @@
    "region": "membrum inferius",
    "center": [
     -0.07119,
-    0.44426,
-    -0.01162
+    0.44429,
+    -0.01161
    ],
    "bones": [
     "right_femur",
@@ -10004,11 +9884,11 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1434360,
-    "vertexCount": 171,
-    "skinOffset": 1435386,
-    "indexOffset": 1435900,
-    "indexCount": 1014
+    "vertexOffset": 1433276,
+    "vertexCount": 172,
+    "skinOffset": 1434308,
+    "indexOffset": 1434824,
+    "indexCount": 1020
    },
    "source": "Posterior cruciate ligament.r",
    "license": "CC BY-SA 4.0"
@@ -10034,10 +9914,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1437928,
+    "vertexOffset": 1436864,
     "vertexCount": 61,
-    "skinOffset": 1438294,
-    "indexOffset": 1438480,
+    "skinOffset": 1437230,
+    "indexOffset": 1437416,
     "indexCount": 354
    },
    "source": "Posterior ligament of fibular head.l",
@@ -10064,10 +9944,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1439188,
+    "vertexOffset": 1438124,
     "vertexCount": 61,
-    "skinOffset": 1439554,
-    "indexOffset": 1439740,
+    "skinOffset": 1438490,
+    "indexOffset": 1438676,
     "indexCount": 354
    },
    "source": "Posterior ligament of fibular head.r",
@@ -10081,9 +9961,9 @@
    "side": "",
    "region": "columna vertebralis",
    "center": [
-    -0.00042,
-    1.28877,
-    -0.02058
+    -0.0004,
+    1.2884,
+    -0.0206
    ],
    "bones": [
     "sacrum",
@@ -10113,11 +9993,11 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1440448,
-    "vertexCount": 1624,
-    "skinOffset": 1450192,
-    "indexOffset": 1455064,
-    "indexCount": 9732
+    "vertexOffset": 1439384,
+    "vertexCount": 1631,
+    "skinOffset": 1449170,
+    "indexOffset": 1454064,
+    "indexCount": 9774
    },
    "source": "Posterior longitudinal ligament",
    "license": "CC BY-SA 4.0"
@@ -10141,10 +10021,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1474528,
+    "vertexOffset": 1473612,
     "vertexCount": 62,
-    "skinOffset": 1474900,
-    "indexOffset": 1475088,
+    "skinOffset": 1473984,
+    "indexOffset": 1474172,
     "indexCount": 360
    },
    "source": "Posterior meniscotibial ligament (Lateral meniscus).l",
@@ -10169,10 +10049,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1475808,
+    "vertexOffset": 1474892,
     "vertexCount": 62,
-    "skinOffset": 1476180,
-    "indexOffset": 1476368,
+    "skinOffset": 1475264,
+    "indexOffset": 1475452,
     "indexCount": 360
    },
    "source": "Posterior meniscotibial ligament (Lateral meniscus).r",
@@ -10186,9 +10066,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.06254,
-    0.4383,
-    -0.01254
+    0.06249,
+    0.43829,
+    -0.01261
    ],
    "bones": [
     "left_femur",
@@ -10199,11 +10079,11 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1477088,
-    "vertexCount": 66,
-    "skinOffset": 1477484,
-    "indexOffset": 1477684,
-    "indexCount": 384
+    "vertexOffset": 1476172,
+    "vertexCount": 67,
+    "skinOffset": 1476574,
+    "indexOffset": 1476776,
+    "indexCount": 390
    },
    "source": "Posterior meniscotibial ligament (Medial meniscus).l",
    "license": "CC BY-SA 4.0"
@@ -10216,9 +10096,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.06247,
-    0.43812,
-    -0.01266
+    -0.06252,
+    0.43819,
+    -0.01254
    ],
    "bones": [
     "right_femur",
@@ -10229,11 +10109,11 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1478452,
-    "vertexCount": 66,
-    "skinOffset": 1478848,
-    "indexOffset": 1479048,
-    "indexCount": 384
+    "vertexOffset": 1477556,
+    "vertexCount": 67,
+    "skinOffset": 1477958,
+    "indexOffset": 1478160,
+    "indexCount": 390
    },
    "source": "Posterior meniscotibial ligament (Medial meniscus).r",
    "license": "CC BY-SA 4.0"
@@ -10246,9 +10126,9 @@
    "side": "left",
    "region": "columna vertebralis",
    "center": [
-    0.03064,
-    0.94922,
-    -0.0662
+    0.03065,
+    0.94936,
+    -0.06617
    ],
    "bones": [
     "sacrum",
@@ -10259,11 +10139,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1479816,
-    "vertexCount": 1126,
-    "skinOffset": 1486572,
-    "indexOffset": 1489952,
-    "indexCount": 7044
+    "vertexOffset": 1478940,
+    "vertexCount": 1132,
+    "skinOffset": 1485732,
+    "indexOffset": 1489128,
+    "indexCount": 7080
    },
    "source": "Posterior sacro-iliac ligament.l",
    "license": "CC BY-SA 4.0"
@@ -10276,9 +10156,9 @@
    "side": "right",
    "region": "columna vertebralis",
    "center": [
-    -0.03145,
-    0.94911,
-    -0.06646
+    -0.03137,
+    0.94892,
+    -0.06652
    ],
    "bones": [
     "sacrum",
@@ -10289,11 +10169,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1504040,
-    "vertexCount": 1125,
-    "skinOffset": 1510790,
-    "indexOffset": 1514168,
-    "indexCount": 7044
+    "vertexOffset": 1503288,
+    "vertexCount": 1131,
+    "skinOffset": 1510074,
+    "indexOffset": 1513468,
+    "indexCount": 7080
    },
    "source": "Posterior sacro-iliac ligament.r",
    "license": "CC BY-SA 4.0"
@@ -10319,10 +10199,10 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 1528256,
+    "vertexOffset": 1527628,
     "vertexCount": 62,
-    "skinOffset": 1528628,
-    "indexOffset": 1528816,
+    "skinOffset": 1528000,
+    "indexOffset": 1528188,
     "indexCount": 360
    },
    "source": "Posterior sternoclavicular ligament.l",
@@ -10349,10 +10229,10 @@
     "manubrium"
    ],
    "mesh": {
-    "vertexOffset": 1529536,
+    "vertexOffset": 1528908,
     "vertexCount": 62,
-    "skinOffset": 1529908,
-    "indexOffset": 1530096,
+    "skinOffset": 1529280,
+    "indexOffset": 1529468,
     "indexCount": 360
    },
    "source": "Posterior sternoclavicular ligament.r",
@@ -10379,10 +10259,10 @@
     "left_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1530816,
+    "vertexOffset": 1530188,
     "vertexCount": 42,
-    "skinOffset": 1531068,
-    "indexOffset": 1531196,
+    "skinOffset": 1530440,
+    "indexOffset": 1530568,
     "indexCount": 240
    },
    "source": "Posterior talocalcaneal ligament.l",
@@ -10409,10 +10289,10 @@
     "right_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1531676,
+    "vertexOffset": 1531048,
     "vertexCount": 42,
-    "skinOffset": 1531928,
-    "indexOffset": 1532056,
+    "skinOffset": 1531300,
+    "indexOffset": 1531428,
     "indexCount": 240
    },
    "source": "Posterior talocalcaneal ligament.r",
@@ -10441,10 +10321,10 @@
     "left_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1532536,
+    "vertexOffset": 1531908,
     "vertexCount": 18,
-    "skinOffset": 1532644,
-    "indexOffset": 1532700,
+    "skinOffset": 1532016,
+    "indexOffset": 1532072,
     "indexCount": 96
    },
    "source": "Posterior talofibular ligament.l",
@@ -10472,10 +10352,10 @@
     "right_talus"
    ],
    "mesh": {
-    "vertexOffset": 1532892,
+    "vertexOffset": 1532264,
     "vertexCount": 18,
-    "skinOffset": 1533000,
-    "indexOffset": 1533056,
+    "skinOffset": 1532372,
+    "indexOffset": 1532428,
     "indexCount": 96
    },
    "source": "Posterior talofibular ligament.r",
@@ -10502,10 +10382,10 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 1533248,
+    "vertexOffset": 1532620,
     "vertexCount": 62,
-    "skinOffset": 1533620,
-    "indexOffset": 1533808,
+    "skinOffset": 1532992,
+    "indexOffset": 1533180,
     "indexCount": 360
    },
    "source": "Posterior tibiofibular ligament.l",
@@ -10532,10 +10412,10 @@
     "right_fibula"
    ],
    "mesh": {
-    "vertexOffset": 1534528,
+    "vertexOffset": 1533900,
     "vertexCount": 62,
-    "skinOffset": 1534900,
-    "indexOffset": 1535088,
+    "skinOffset": 1534272,
+    "indexOffset": 1534460,
     "indexCount": 360
    },
    "source": "Posterior tibiofibular ligament.r",
@@ -10562,10 +10442,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1535808,
+    "vertexOffset": 1535180,
     "vertexCount": 30,
-    "skinOffset": 1535988,
-    "indexOffset": 1536080,
+    "skinOffset": 1535360,
+    "indexOffset": 1535452,
     "indexCount": 168
    },
    "source": "Posterior tibiotalar ligament.l",
@@ -10592,10 +10472,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1536416,
+    "vertexOffset": 1535788,
     "vertexCount": 30,
-    "skinOffset": 1536596,
-    "indexOffset": 1536688,
+    "skinOffset": 1535968,
+    "indexOffset": 1536060,
     "indexCount": 168
    },
    "source": "Posterior tibiotalar ligament.r",
@@ -10620,10 +10500,10 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1537024,
+    "vertexOffset": 1536396,
     "vertexCount": 8,
-    "skinOffset": 1537072,
-    "indexOffset": 1537096,
+    "skinOffset": 1536444,
+    "indexOffset": 1536468,
     "indexCount": 36
    },
    "source": "Pterygospinous ligament.l",
@@ -10648,10 +10528,10 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1537168,
+    "vertexOffset": 1536540,
     "vertexCount": 8,
-    "skinOffset": 1537216,
-    "indexOffset": 1537240,
+    "skinOffset": 1536588,
+    "indexOffset": 1536612,
     "indexCount": 36
    },
    "source": "Pterygospinous ligament.r",
@@ -10678,10 +10558,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1537312,
+    "vertexOffset": 1536684,
     "vertexCount": 91,
-    "skinOffset": 1537858,
-    "indexOffset": 1538132,
+    "skinOffset": 1537230,
+    "indexOffset": 1537504,
     "indexCount": 534
    },
    "source": "Pubic symphysis",
@@ -10708,10 +10588,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1539200,
+    "vertexOffset": 1538572,
     "vertexCount": 86,
-    "skinOffset": 1539716,
-    "indexOffset": 1539976,
+    "skinOffset": 1539088,
+    "indexOffset": 1539348,
     "indexCount": 504
    },
    "source": "Pubofemoral ligament.l",
@@ -10738,10 +10618,10 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1540984,
+    "vertexOffset": 1540356,
     "vertexCount": 86,
-    "skinOffset": 1541500,
-    "indexOffset": 1541760,
+    "skinOffset": 1540872,
+    "indexOffset": 1541132,
     "indexCount": 504
    },
    "source": "Pubofemoral ligament.r",
@@ -10768,10 +10648,10 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 1542768,
+    "vertexOffset": 1542140,
     "vertexCount": 8,
-    "skinOffset": 1542816,
-    "indexOffset": 1542840,
+    "skinOffset": 1542188,
+    "indexOffset": 1542212,
     "indexCount": 36
    },
    "source": "Quadrate ligament.l",
@@ -10798,10 +10678,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1542912,
+    "vertexOffset": 1542284,
     "vertexCount": 8,
-    "skinOffset": 1542960,
-    "indexOffset": 1542984,
+    "skinOffset": 1542332,
+    "indexOffset": 1542356,
     "indexCount": 36
    },
    "source": "Quadrate ligament.r",
@@ -10830,10 +10710,10 @@
     "left_trapezium"
    ],
    "mesh": {
-    "vertexOffset": 1543056,
+    "vertexOffset": 1542428,
     "vertexCount": 58,
-    "skinOffset": 1543404,
-    "indexOffset": 1543580,
+    "skinOffset": 1542776,
+    "indexOffset": 1542952,
     "indexCount": 360
    },
    "source": "Radial collateral ligament of wrist joint.l",
@@ -10862,10 +10742,10 @@
     "right_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1544300,
+    "vertexOffset": 1543672,
     "vertexCount": 58,
-    "skinOffset": 1544648,
-    "indexOffset": 1544824,
+    "skinOffset": 1544020,
+    "indexOffset": 1544196,
     "indexCount": 357
    },
    "source": "Radial collateral ligament of wrist joint.r",
@@ -10892,10 +10772,10 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 1545540,
+    "vertexOffset": 1544912,
     "vertexCount": 50,
-    "skinOffset": 1545840,
-    "indexOffset": 1545992,
+    "skinOffset": 1545212,
+    "indexOffset": 1545364,
     "indexCount": 288
    },
    "source": "Radial collateral ligament.l",
@@ -10922,10 +10802,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1546568,
+    "vertexOffset": 1545940,
     "vertexCount": 50,
-    "skinOffset": 1546868,
-    "indexOffset": 1547020,
+    "skinOffset": 1546240,
+    "indexOffset": 1546392,
     "indexCount": 288
    },
    "source": "Radial collateral ligament.r",
@@ -10939,8 +10819,8 @@
    "side": "left",
    "region": "membrum superius",
    "center": [
-    0.25674,
-    0.8641,
+    0.25672,
+    0.86416,
     0.0472
    ],
    "bones": [
@@ -10961,11 +10841,11 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1547596,
-    "vertexCount": 89,
-    "skinOffset": 1548130,
-    "indexOffset": 1548400,
-    "indexCount": 522
+    "vertexOffset": 1546968,
+    "vertexCount": 90,
+    "skinOffset": 1547508,
+    "indexOffset": 1547780,
+    "indexCount": 528
    },
    "source": "Radiate carpal ligament.l",
    "license": "CC BY-SA 4.0"
@@ -10978,9 +10858,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.25715,
-    0.86413,
-    0.04738
+    -0.25719,
+    0.8641,
+    0.04741
    ],
    "bones": [
     "right_lunate",
@@ -10999,11 +10879,11 @@
     "right_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1549444,
-    "vertexCount": 89,
-    "skinOffset": 1549978,
-    "indexOffset": 1550248,
-    "indexCount": 522
+    "vertexOffset": 1548836,
+    "vertexCount": 90,
+    "skinOffset": 1549376,
+    "indexOffset": 1549648,
+    "indexCount": 528
    },
    "source": "Radiate carpal ligament.r",
    "license": "CC BY-SA 4.0"
@@ -11016,9 +10896,9 @@
    "side": "left",
    "region": "thorax",
    "center": [
-    0.01595,
-    1.30848,
-    -0.02122
+    0.01594,
+    1.30895,
+    -0.02113
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -11049,11 +10929,11 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1551292,
-    "vertexCount": 778,
-    "skinOffset": 1555960,
-    "indexOffset": 1558296,
-    "indexCount": 4464
+    "vertexOffset": 1550704,
+    "vertexCount": 781,
+    "skinOffset": 1555390,
+    "indexOffset": 1557736,
+    "indexCount": 4482
    },
    "source": "Radiate ligament of head of rib.l",
    "license": "CC BY-SA 4.0"
@@ -11066,9 +10946,9 @@
    "side": "right",
    "region": "thorax",
    "center": [
-    -0.01758,
-    1.30786,
-    -0.02118
+    -0.01756,
+    1.30804,
+    -0.02121
    ],
    "bones": [
     "twelfth_thoracic_vertebra",
@@ -11099,11 +10979,11 @@
    ],
    "attached": [],
    "mesh": {
-    "vertexOffset": 1567224,
-    "vertexCount": 769,
-    "skinOffset": 1571838,
-    "indexOffset": 1574148,
-    "indexCount": 4464
+    "vertexOffset": 1566700,
+    "vertexCount": 772,
+    "skinOffset": 1571332,
+    "indexOffset": 1573648,
+    "indexCount": 4482
    },
    "source": "Radiate ligament of head of rib.r",
    "license": "CC BY-SA 4.0"
@@ -11131,10 +11011,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1583076,
+    "vertexOffset": 1582612,
     "vertexCount": 8,
-    "skinOffset": 1583124,
-    "indexOffset": 1583148,
+    "skinOffset": 1582660,
+    "indexOffset": 1582684,
     "indexCount": 36
    },
    "source": "Radiocapitate ligament.l",
@@ -11162,10 +11042,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1583220,
+    "vertexOffset": 1582756,
     "vertexCount": 8,
-    "skinOffset": 1583268,
-    "indexOffset": 1583292,
+    "skinOffset": 1582804,
+    "indexOffset": 1582828,
     "indexCount": 36
    },
    "source": "Radiocapitate ligament.r",
@@ -11194,10 +11074,10 @@
     "left_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1583364,
+    "vertexOffset": 1582900,
     "vertexCount": 12,
-    "skinOffset": 1583436,
-    "indexOffset": 1583472,
+    "skinOffset": 1582972,
+    "indexOffset": 1583008,
     "indexCount": 60
    },
    "source": "Radioscaphocapitate ligament.l",
@@ -11226,10 +11106,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1583592,
+    "vertexOffset": 1583128,
     "vertexCount": 12,
-    "skinOffset": 1583664,
-    "indexOffset": 1583700,
+    "skinOffset": 1583200,
+    "indexOffset": 1583236,
     "indexCount": 60
    },
    "source": "Radioscaphocapitate ligament.r",
@@ -11256,10 +11136,10 @@
     "sacrum"
    ],
    "mesh": {
-    "vertexOffset": 1583820,
+    "vertexOffset": 1583356,
     "vertexCount": 62,
-    "skinOffset": 1584192,
-    "indexOffset": 1584380,
+    "skinOffset": 1583728,
+    "indexOffset": 1583916,
     "indexCount": 360
    },
    "source": "Sacrococcygeal symphysis",
@@ -11287,10 +11167,10 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1585100,
+    "vertexOffset": 1584636,
     "vertexCount": 62,
-    "skinOffset": 1585472,
-    "indexOffset": 1585660,
+    "skinOffset": 1585008,
+    "indexOffset": 1585196,
     "indexCount": 360
    },
    "source": "Sacrospinous ligament.l",
@@ -11317,10 +11197,10 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1586380,
+    "vertexOffset": 1585916,
     "vertexCount": 62,
-    "skinOffset": 1586752,
-    "indexOffset": 1586940,
+    "skinOffset": 1586288,
+    "indexOffset": 1586476,
     "indexCount": 360
    },
    "source": "Sacrospinous ligament.r",
@@ -11349,10 +11229,10 @@
     "coccyx"
    ],
    "mesh": {
-    "vertexOffset": 1587660,
+    "vertexOffset": 1587196,
     "vertexCount": 143,
-    "skinOffset": 1588518,
-    "indexOffset": 1588948,
+    "skinOffset": 1588054,
+    "indexOffset": 1588484,
     "indexCount": 846
    },
    "source": "Sacrotuberous ligament.l",
@@ -11381,10 +11261,10 @@
     "coccyx"
    ],
    "mesh": {
-    "vertexOffset": 1590640,
+    "vertexOffset": 1590176,
     "vertexCount": 143,
-    "skinOffset": 1591498,
-    "indexOffset": 1591928,
+    "skinOffset": 1591034,
+    "indexOffset": 1591464,
     "indexCount": 846
    },
    "source": "Sacrotuberous ligament.r",
@@ -11411,10 +11291,10 @@
     "left_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1593620,
+    "vertexOffset": 1593156,
     "vertexCount": 8,
-    "skinOffset": 1593668,
-    "indexOffset": 1593692,
+    "skinOffset": 1593204,
+    "indexOffset": 1593228,
     "indexCount": 36
    },
    "source": "Scaphocapitate ligament.l",
@@ -11441,10 +11321,10 @@
     "right_scaphoid"
    ],
    "mesh": {
-    "vertexOffset": 1593764,
+    "vertexOffset": 1593300,
     "vertexCount": 8,
-    "skinOffset": 1593812,
-    "indexOffset": 1593836,
+    "skinOffset": 1593348,
+    "indexOffset": 1593372,
     "indexCount": 36
    },
    "source": "Scaphocapitate ligament.r",
@@ -11471,10 +11351,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1593908,
+    "vertexOffset": 1593444,
     "vertexCount": 8,
-    "skinOffset": 1593956,
-    "indexOffset": 1593980,
+    "skinOffset": 1593492,
+    "indexOffset": 1593516,
     "indexCount": 36
    },
    "source": "Scapholunate interosseous ligament.l",
@@ -11501,10 +11381,10 @@
     "right_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1594052,
+    "vertexOffset": 1593588,
     "vertexCount": 8,
-    "skinOffset": 1594100,
-    "indexOffset": 1594124,
+    "skinOffset": 1593636,
+    "indexOffset": 1593660,
     "indexCount": 36
    },
    "source": "Scapholunate interosseous ligament.r",
@@ -11535,10 +11415,10 @@
     "left_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1594196,
+    "vertexOffset": 1593732,
     "vertexCount": 62,
-    "skinOffset": 1594568,
-    "indexOffset": 1594756,
+    "skinOffset": 1594104,
+    "indexOffset": 1594292,
     "indexCount": 360
    },
    "source": "Scaphotrapeziotrapezoidal ligament.l",
@@ -11569,10 +11449,10 @@
     "right_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1595476,
+    "vertexOffset": 1595012,
     "vertexCount": 62,
-    "skinOffset": 1595848,
-    "indexOffset": 1596036,
+    "skinOffset": 1595384,
+    "indexOffset": 1595572,
     "indexCount": 360
    },
    "source": "Scaphotrapeziotrapezoidal ligament.r",
@@ -11599,10 +11479,10 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1596756,
+    "vertexOffset": 1596292,
     "vertexCount": 64,
-    "skinOffset": 1597140,
-    "indexOffset": 1597332,
+    "skinOffset": 1596676,
+    "indexOffset": 1596868,
     "indexCount": 372
    },
    "source": "Sphenomandibular ligament.l",
@@ -11629,10 +11509,10 @@
     "sphenoid_bone"
    ],
    "mesh": {
-    "vertexOffset": 1598076,
+    "vertexOffset": 1597612,
     "vertexCount": 64,
-    "skinOffset": 1598460,
-    "indexOffset": 1598652,
+    "skinOffset": 1597996,
+    "indexOffset": 1598188,
     "indexCount": 372
    },
    "source": "Sphenomandibular ligament.r",
@@ -11659,10 +11539,10 @@
     "left_temporal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1599396,
+    "vertexOffset": 1598932,
     "vertexCount": 24,
-    "skinOffset": 1599540,
-    "indexOffset": 1599612,
+    "skinOffset": 1599076,
+    "indexOffset": 1599148,
     "indexCount": 132
    },
    "source": "Stylomandibular ligament.l",
@@ -11689,10 +11569,10 @@
     "right_temporal_bone"
    ],
    "mesh": {
-    "vertexOffset": 1599876,
+    "vertexOffset": 1599412,
     "vertexCount": 24,
-    "skinOffset": 1600020,
-    "indexOffset": 1600092,
+    "skinOffset": 1599556,
+    "indexOffset": 1599628,
     "indexCount": 132
    },
    "source": "Stylomandibular ligament.r",
@@ -11719,10 +11599,10 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1600356,
+    "vertexOffset": 1599892,
     "vertexCount": 62,
-    "skinOffset": 1600728,
-    "indexOffset": 1600916,
+    "skinOffset": 1600264,
+    "indexOffset": 1600452,
     "indexCount": 360
    },
    "source": "Superficial part of tibial collateral ligament.l",
@@ -11749,10 +11629,10 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1601636,
+    "vertexOffset": 1601172,
     "vertexCount": 108,
-    "skinOffset": 1602284,
-    "indexOffset": 1602608,
+    "skinOffset": 1601820,
+    "indexOffset": 1602144,
     "indexCount": 636
    },
    "source": "Superficial part of tibial collateral ligament.r",
@@ -11779,10 +11659,10 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1603880,
+    "vertexOffset": 1603416,
     "vertexCount": 62,
-    "skinOffset": 1604252,
-    "indexOffset": 1604440,
+    "skinOffset": 1603788,
+    "indexOffset": 1603976,
     "indexCount": 360
    },
    "source": "Superior glenohumeral ligament.l",
@@ -11809,10 +11689,10 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1605160,
+    "vertexOffset": 1604696,
     "vertexCount": 62,
-    "skinOffset": 1605532,
-    "indexOffset": 1605720,
+    "skinOffset": 1605068,
+    "indexOffset": 1605256,
     "indexCount": 360
    },
    "source": "Superior glenohumeral ligament.r",
@@ -11839,10 +11719,10 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1606440,
+    "vertexOffset": 1605976,
     "vertexCount": 50,
-    "skinOffset": 1606740,
-    "indexOffset": 1606892,
+    "skinOffset": 1606276,
+    "indexOffset": 1606428,
     "indexCount": 288
    },
    "source": "Superior pubic ligament",
@@ -11867,10 +11747,10 @@
     "left_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1607468,
+    "vertexOffset": 1607004,
     "vertexCount": 8,
-    "skinOffset": 1607516,
-    "indexOffset": 1607540,
+    "skinOffset": 1607052,
+    "indexOffset": 1607076,
     "indexCount": 36
    },
    "source": "Superior transverse scapular ligament.l",
@@ -11895,10 +11775,10 @@
     "right_scapula"
    ],
    "mesh": {
-    "vertexOffset": 1607612,
+    "vertexOffset": 1607148,
     "vertexCount": 8,
-    "skinOffset": 1607660,
-    "indexOffset": 1607684,
+    "skinOffset": 1607196,
+    "indexOffset": 1607220,
     "indexCount": 36
    },
    "source": "Superior transverse scapular ligament.r",
@@ -11912,9 +11792,9 @@
    "side": "",
    "region": "columna vertebralis",
    "center": [
-    -0.0006,
-    1.25884,
-    -0.06703
+    -0.00061,
+    1.25893,
+    -0.06709
    ],
    "bones": [
     "fourth_lumbar_vertebra",
@@ -11936,14 +11816,15 @@
     "seventh_cervical_vertebra"
    ],
    "attached": [
-    "second_thoracic_vertebra"
+    "second_thoracic_vertebra",
+    "sixth_thoracic_vertebra"
    ],
    "mesh": {
-    "vertexOffset": 1607756,
-    "vertexCount": 187,
-    "skinOffset": 1608878,
-    "indexOffset": 1609440,
-    "indexCount": 1122
+    "vertexOffset": 1607292,
+    "vertexCount": 188,
+    "skinOffset": 1608420,
+    "indexOffset": 1608984,
+    "indexCount": 1128
    },
    "source": "Supraspinous ligament",
    "license": "CC BY-SA 4.0"
@@ -11969,10 +11850,10 @@
     "left_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1611684,
+    "vertexOffset": 1611240,
     "vertexCount": 95,
-    "skinOffset": 1612254,
-    "indexOffset": 1612540,
+    "skinOffset": 1611810,
+    "indexOffset": 1612096,
     "indexCount": 546
    },
    "source": "Talocalcaneal interosseous ligament.l",
@@ -11999,10 +11880,10 @@
     "right_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1613632,
+    "vertexOffset": 1613188,
     "vertexCount": 95,
-    "skinOffset": 1614202,
-    "indexOffset": 1614488,
+    "skinOffset": 1613758,
+    "indexOffset": 1614044,
     "indexCount": 546
    },
    "source": "Talocalcaneal interosseous ligament.r",
@@ -12029,10 +11910,10 @@
     "navicular_bone_of_left_foot"
    ],
    "mesh": {
-    "vertexOffset": 1615580,
+    "vertexOffset": 1615136,
     "vertexCount": 62,
-    "skinOffset": 1615952,
-    "indexOffset": 1616140,
+    "skinOffset": 1615508,
+    "indexOffset": 1615696,
     "indexCount": 360
    },
    "source": "Talonavicular ligament.l",
@@ -12059,10 +11940,10 @@
     "navicular_bone_of_right_foot"
    ],
    "mesh": {
-    "vertexOffset": 1616860,
+    "vertexOffset": 1616416,
     "vertexCount": 62,
-    "skinOffset": 1617232,
-    "indexOffset": 1617420,
+    "skinOffset": 1616788,
+    "indexOffset": 1616976,
     "indexCount": 360
    },
    "source": "Talonavicular ligament.r",
@@ -12091,10 +11972,10 @@
     "left_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1618140,
+    "vertexOffset": 1617696,
     "vertexCount": 30,
-    "skinOffset": 1618320,
-    "indexOffset": 1618412,
+    "skinOffset": 1617876,
+    "indexOffset": 1617968,
     "indexCount": 168
    },
    "source": "Tibiocalcaneal ligament.l",
@@ -12123,10 +12004,10 @@
     "right_calcaneus"
    ],
    "mesh": {
-    "vertexOffset": 1618748,
+    "vertexOffset": 1618304,
     "vertexCount": 30,
-    "skinOffset": 1618928,
-    "indexOffset": 1619020,
+    "skinOffset": 1618484,
+    "indexOffset": 1618576,
     "indexCount": 168
    },
    "source": "Tibiocalcaneal ligament.r",
@@ -12154,10 +12035,10 @@
     "left_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1619356,
+    "vertexOffset": 1618912,
     "vertexCount": 64,
-    "skinOffset": 1619740,
-    "indexOffset": 1619932,
+    "skinOffset": 1619296,
+    "indexOffset": 1619488,
     "indexCount": 360
    },
    "source": "Tibionavicular ligament.l",
@@ -12185,10 +12066,10 @@
     "right_tibia"
    ],
    "mesh": {
-    "vertexOffset": 1620652,
+    "vertexOffset": 1620208,
     "vertexCount": 64,
-    "skinOffset": 1621036,
-    "indexOffset": 1621228,
+    "skinOffset": 1620592,
+    "indexOffset": 1620784,
     "indexCount": 360
    },
    "source": "Tibionavicular ligament.r",
@@ -12215,10 +12096,10 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1621948,
+    "vertexOffset": 1621504,
     "vertexCount": 124,
-    "skinOffset": 1622692,
-    "indexOffset": 1623064,
+    "skinOffset": 1622248,
+    "indexOffset": 1622620,
     "indexCount": 732
    },
    "source": "Transverse acetabular ligament.l",
@@ -12245,10 +12126,10 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1624528,
+    "vertexOffset": 1624084,
     "vertexCount": 124,
-    "skinOffset": 1625272,
-    "indexOffset": 1625644,
+    "skinOffset": 1624828,
+    "indexOffset": 1625200,
     "indexCount": 732
    },
    "source": "Transverse acetabular ligament.r",
@@ -12273,10 +12154,10 @@
     "left_humerus"
    ],
    "mesh": {
-    "vertexOffset": 1627108,
+    "vertexOffset": 1626664,
     "vertexCount": 62,
-    "skinOffset": 1627480,
-    "indexOffset": 1627668,
+    "skinOffset": 1627036,
+    "indexOffset": 1627224,
     "indexCount": 360
    },
    "source": "Transverse humeral ligament.l",
@@ -12290,9 +12171,9 @@
    "side": "right",
    "region": "membrum superius",
    "center": [
-    -0.1764,
+    -0.17637,
     1.39265,
-    0.01614
+    0.01616
    ],
    "bones": [
     "right_humerus"
@@ -12301,11 +12182,11 @@
     "right_humerus"
    ],
    "mesh": {
-    "vertexOffset": 1628388,
-    "vertexCount": 101,
-    "skinOffset": 1628994,
-    "indexOffset": 1629300,
-    "indexCount": 594
+    "vertexOffset": 1627944,
+    "vertexCount": 102,
+    "skinOffset": 1628556,
+    "indexOffset": 1628864,
+    "indexCount": 600
    },
    "source": "Transverse humeral ligament.r",
    "license": "CC BY-SA 4.0"
@@ -12333,10 +12214,10 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1630488,
+    "vertexOffset": 1630064,
     "vertexCount": 93,
-    "skinOffset": 1631046,
-    "indexOffset": 1631328,
+    "skinOffset": 1630622,
+    "indexOffset": 1630904,
     "indexCount": 558
    },
    "source": "Transverse ligament of knee.l",
@@ -12365,10 +12246,10 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1632444,
+    "vertexOffset": 1632020,
     "vertexCount": 93,
-    "skinOffset": 1633002,
-    "indexOffset": 1633284,
+    "skinOffset": 1632578,
+    "indexOffset": 1632860,
     "indexCount": 558
    },
    "source": "Transverse ligament of knee.r",
@@ -12382,9 +12263,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.11027,
-    0.88216,
-    0.01342
+    0.11023,
+    0.88226,
+    0.01341
    ],
    "bones": [
     "left_hip_bone",
@@ -12395,11 +12276,11 @@
     "left_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1634400,
-    "vertexCount": 101,
-    "skinOffset": 1635006,
-    "indexOffset": 1635312,
-    "indexCount": 594
+    "vertexOffset": 1633976,
+    "vertexCount": 102,
+    "skinOffset": 1634588,
+    "indexOffset": 1634896,
+    "indexCount": 600
    },
    "source": "Transverse part of iliofemoral ligament.l",
    "license": "CC BY-SA 4.0"
@@ -12412,9 +12293,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.11087,
-    0.88122,
-    0.01369
+    -0.11078,
+    0.88134,
+    0.01374
    ],
    "bones": [
     "right_hip_bone",
@@ -12425,11 +12306,11 @@
     "right_hip_bone"
    ],
    "mesh": {
-    "vertexOffset": 1636500,
-    "vertexCount": 101,
-    "skinOffset": 1637106,
-    "indexOffset": 1637412,
-    "indexCount": 594
+    "vertexOffset": 1636096,
+    "vertexCount": 102,
+    "skinOffset": 1636708,
+    "indexOffset": 1637016,
+    "indexCount": 600
    },
    "source": "Transverse part of iliofemoral ligament.r",
    "license": "CC BY-SA 4.0"
@@ -12456,10 +12337,10 @@
     "left_fibula"
    ],
    "mesh": {
-    "vertexOffset": 1638600,
+    "vertexOffset": 1638216,
     "vertexCount": 54,
-    "skinOffset": 1638924,
-    "indexOffset": 1639088,
+    "skinOffset": 1638540,
+    "indexOffset": 1638704,
     "indexCount": 312
    },
    "source": "Transverse tibiofibular ligament.l",
@@ -12487,10 +12368,10 @@
     "right_fibula"
    ],
    "mesh": {
-    "vertexOffset": 1639712,
+    "vertexOffset": 1639328,
     "vertexCount": 54,
-    "skinOffset": 1640036,
-    "indexOffset": 1640200,
+    "skinOffset": 1639652,
+    "indexOffset": 1639816,
     "indexCount": 312
    },
    "source": "Transverse tibiofibular ligament.r",
@@ -12518,10 +12399,10 @@
     "left_trapezium"
    ],
    "mesh": {
-    "vertexOffset": 1640824,
+    "vertexOffset": 1640440,
     "vertexCount": 8,
-    "skinOffset": 1640872,
-    "indexOffset": 1640896,
+    "skinOffset": 1640488,
+    "indexOffset": 1640512,
     "indexCount": 36
    },
    "source": "Trapeziotrapezoidal interosseous ligament.l",
@@ -12548,10 +12429,10 @@
     "right_trapezium"
    ],
    "mesh": {
-    "vertexOffset": 1640968,
+    "vertexOffset": 1640584,
     "vertexCount": 8,
-    "skinOffset": 1641016,
-    "indexOffset": 1641040,
+    "skinOffset": 1640632,
+    "indexOffset": 1640656,
     "indexCount": 36
    },
    "source": "Trapeziotrapezoidal interosseous ligament.r",
@@ -12578,10 +12459,10 @@
     "left_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1641112,
+    "vertexOffset": 1640728,
     "vertexCount": 30,
-    "skinOffset": 1641292,
-    "indexOffset": 1641384,
+    "skinOffset": 1640908,
+    "indexOffset": 1641000,
     "indexCount": 168
    },
    "source": "Trapezoid ligament.l",
@@ -12608,10 +12489,10 @@
     "right_clavicle"
    ],
    "mesh": {
-    "vertexOffset": 1641720,
+    "vertexOffset": 1641336,
     "vertexCount": 30,
-    "skinOffset": 1641900,
-    "indexOffset": 1641992,
+    "skinOffset": 1641516,
+    "indexOffset": 1641608,
     "indexCount": 168
    },
    "source": "Trapezoid ligament.r",
@@ -12638,10 +12519,10 @@
     "left_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1642328,
+    "vertexOffset": 1641944,
     "vertexCount": 8,
-    "skinOffset": 1642376,
-    "indexOffset": 1642400,
+    "skinOffset": 1641992,
+    "indexOffset": 1642016,
     "indexCount": 36
    },
    "source": "Trapezoideocapitate interosseous ligament.l",
@@ -12668,10 +12549,10 @@
     "right_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1642472,
+    "vertexOffset": 1642088,
     "vertexCount": 8,
-    "skinOffset": 1642520,
-    "indexOffset": 1642544,
+    "skinOffset": 1642136,
+    "indexOffset": 1642160,
     "indexCount": 36
    },
    "source": "Trapezoideocapitate interosseous ligament.r",
@@ -12702,10 +12583,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1642616,
+    "vertexOffset": 1642232,
     "vertexCount": 12,
-    "skinOffset": 1642688,
-    "indexOffset": 1642724,
+    "skinOffset": 1642304,
+    "indexOffset": 1642340,
     "indexCount": 60
    },
    "source": "Triquetrocapitate ligament.l",
@@ -12736,10 +12617,10 @@
     "right_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1642844,
+    "vertexOffset": 1642460,
     "vertexCount": 12,
-    "skinOffset": 1642916,
-    "indexOffset": 1642952,
+    "skinOffset": 1642532,
+    "indexOffset": 1642568,
     "indexCount": 60
    },
    "source": "Triquetrocapitate ligament.r",
@@ -12768,10 +12649,10 @@
     "left_pisiform"
    ],
    "mesh": {
-    "vertexOffset": 1643072,
+    "vertexOffset": 1642688,
     "vertexCount": 8,
-    "skinOffset": 1643120,
-    "indexOffset": 1643144,
+    "skinOffset": 1642736,
+    "indexOffset": 1642760,
     "indexCount": 36
    },
    "source": "Triquetrohamate ligament.l",
@@ -12800,10 +12681,10 @@
     "right_pisiform"
    ],
    "mesh": {
-    "vertexOffset": 1643216,
+    "vertexOffset": 1642832,
     "vertexCount": 8,
-    "skinOffset": 1643264,
-    "indexOffset": 1643288,
+    "skinOffset": 1642880,
+    "indexOffset": 1642904,
     "indexCount": 36
    },
    "source": "Triquetrohamate ligament.r",
@@ -12817,9 +12698,9 @@
    "side": "left",
    "region": "membrum inferius",
    "center": [
-    0.06648,
-    0.89349,
-    -0.00469
+    0.06642,
+    0.89354,
+    -0.00487
    ],
    "bones": [
     "left_hip_bone",
@@ -12830,11 +12711,11 @@
     "left_femur"
    ],
    "mesh": {
-    "vertexOffset": 1643360,
-    "vertexCount": 345,
-    "skinOffset": 1645430,
-    "indexOffset": 1646468,
-    "indexCount": 2070
+    "vertexOffset": 1642976,
+    "vertexCount": 347,
+    "skinOffset": 1645058,
+    "indexOffset": 1646100,
+    "indexCount": 2082
    },
    "source": "Triradiate cartilage.l",
    "license": "CC BY-SA 4.0"
@@ -12847,9 +12728,9 @@
    "side": "right",
    "region": "membrum inferius",
    "center": [
-    -0.06541,
-    0.89257,
-    -0.00429
+    -0.06534,
+    0.89262,
+    -0.00447
    ],
    "bones": [
     "right_hip_bone",
@@ -12860,11 +12741,11 @@
     "right_femur"
    ],
    "mesh": {
-    "vertexOffset": 1650608,
-    "vertexCount": 345,
-    "skinOffset": 1652678,
-    "indexOffset": 1653716,
-    "indexCount": 2070
+    "vertexOffset": 1650264,
+    "vertexCount": 347,
+    "skinOffset": 1652346,
+    "indexOffset": 1653388,
+    "indexCount": 2082
    },
    "source": "Triradiate cartilage.r",
    "license": "CC BY-SA 4.0"
@@ -12894,10 +12775,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1657856,
+    "vertexOffset": 1657552,
     "vertexCount": 62,
-    "skinOffset": 1658228,
-    "indexOffset": 1658416,
+    "skinOffset": 1657924,
+    "indexOffset": 1658112,
     "indexCount": 360
    },
    "source": "Ulnar collateral ligament of wrist joint.l",
@@ -12928,10 +12809,10 @@
     "right_pisiform"
    ],
    "mesh": {
-    "vertexOffset": 1659136,
+    "vertexOffset": 1658832,
     "vertexCount": 62,
-    "skinOffset": 1659508,
-    "indexOffset": 1659696,
+    "skinOffset": 1659204,
+    "indexOffset": 1659392,
     "indexCount": 360
    },
    "source": "Ulnar collateral ligament of wrist joint.r",
@@ -12960,10 +12841,10 @@
     "left_radius"
    ],
    "mesh": {
-    "vertexOffset": 1660416,
+    "vertexOffset": 1660112,
     "vertexCount": 62,
-    "skinOffset": 1660788,
-    "indexOffset": 1660976,
+    "skinOffset": 1660484,
+    "indexOffset": 1660672,
     "indexCount": 360
    },
    "source": "Ulnar collateral ligament.l",
@@ -12992,10 +12873,10 @@
     "right_radius"
    ],
    "mesh": {
-    "vertexOffset": 1661696,
+    "vertexOffset": 1661392,
     "vertexCount": 62,
-    "skinOffset": 1662068,
-    "indexOffset": 1662256,
+    "skinOffset": 1661764,
+    "indexOffset": 1661952,
     "indexCount": 360
    },
    "source": "Ulnar collateral ligament.r",
@@ -13027,10 +12908,10 @@
     "left_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1662976,
+    "vertexOffset": 1662672,
     "vertexCount": 62,
-    "skinOffset": 1663348,
-    "indexOffset": 1663536,
+    "skinOffset": 1663044,
+    "indexOffset": 1663232,
     "indexCount": 360
    },
    "source": "Ulnocapitate ligament.l",
@@ -13061,10 +12942,10 @@
     "right_capitate"
    ],
    "mesh": {
-    "vertexOffset": 1664256,
+    "vertexOffset": 1663952,
     "vertexCount": 62,
-    "skinOffset": 1664628,
-    "indexOffset": 1664816,
+    "skinOffset": 1664324,
+    "indexOffset": 1664512,
     "indexCount": 360
    },
    "source": "Ulnocapitate ligament.r",
@@ -13095,10 +12976,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1665536,
+    "vertexOffset": 1665232,
     "vertexCount": 54,
-    "skinOffset": 1665860,
-    "indexOffset": 1666024,
+    "skinOffset": 1665556,
+    "indexOffset": 1665720,
     "indexCount": 312
    },
    "source": "Ulnolunate ligament.l",
@@ -13129,10 +13010,10 @@
     "right_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1666648,
+    "vertexOffset": 1666344,
     "vertexCount": 54,
-    "skinOffset": 1666972,
-    "indexOffset": 1667136,
+    "skinOffset": 1666668,
+    "indexOffset": 1666832,
     "indexCount": 312
    },
    "source": "Ulnolunate ligament.r",
@@ -13161,10 +13042,10 @@
     "right_ulna"
    ],
    "mesh": {
-    "vertexOffset": 1667760,
+    "vertexOffset": 1667456,
     "vertexCount": 8,
-    "skinOffset": 1667808,
-    "indexOffset": 1667832,
+    "skinOffset": 1667504,
+    "indexOffset": 1667528,
     "indexCount": 36
    },
    "source": "Ulnopisiform ligament",
@@ -13194,10 +13075,10 @@
     "left_triquetral"
    ],
    "mesh": {
-    "vertexOffset": 1667904,
+    "vertexOffset": 1667600,
     "vertexCount": 8,
-    "skinOffset": 1667952,
-    "indexOffset": 1667976,
+    "skinOffset": 1667648,
+    "indexOffset": 1667672,
     "indexCount": 36
    },
    "source": "Ulnopisiform ligament.l",
@@ -13226,10 +13107,10 @@
     "left_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1668048,
+    "vertexOffset": 1667744,
     "vertexCount": 30,
-    "skinOffset": 1668228,
-    "indexOffset": 1668320,
+    "skinOffset": 1667924,
+    "indexOffset": 1668016,
     "indexCount": 168
    },
    "source": "Ulnotriquetral ligament.l",
@@ -13258,10 +13139,10 @@
     "right_lunate"
    ],
    "mesh": {
-    "vertexOffset": 1668656,
+    "vertexOffset": 1668352,
     "vertexCount": 30,
-    "skinOffset": 1668836,
-    "indexOffset": 1668928,
+    "skinOffset": 1668532,
+    "indexOffset": 1668624,
     "indexCount": 168
    },
    "source": "Ulnotriquetral ligament.r",
@@ -13451,6 +13332,8 @@
    "Lateral head of gastrocnemius.r",
    "Lateral head of triceps brachii.l",
    "Lateral head of triceps brachii.r",
+   "Lateral meniscus.l",
+   "Lateral meniscus.r",
    "Lateral rectus muscle.l",
    "Lateral rectus muscle.r",
    "Lateral thyrohyoid ligament.l",
@@ -13491,6 +13374,8 @@
    "Medial head of gastrocnemius.r",
    "Medial head of triceps brachii.l",
    "Medial head of triceps brachii.r",
+   "Medial meniscus.l",
+   "Medial meniscus.r",
    "Medial pterygoid muscle.l",
    "Medial pterygoid muscle.r",
    "Medial rectus muscle.l",

@@ -1,5 +1,5 @@
 {
- "source": "BodyParts3D 4.0 и 3.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0); структуры 3.0 перенесены на скелет 4.0 (tools/bp3d30_align.py), у них source — «3.0:FMA…»",
+ "source": "BodyParts3D 4.0 и 3.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0); структуры 3.0 перенесены на скелет 4.0 (tools/bp3d30_align.py), у них source — «3.0:FMA…»; мениски — Human Reference Atlas, колено Visible Human Male (CC BY 4.0), перенесены на кости skeleton26 (tools/hra_knee.py), у них source — «HRA:…»",
  "unit": 2.5e-05,
  "meshFile": "meshes/soft.bin",
  "structures": [
@@ -19090,6 +19090,126 @@
    },
    "source": [
     "3.0:FMA74141"
+   ]
+  },
+  {
+   "id": "left_medial_meniscus",
+   "latin": "Meniscus medialis sinister",
+   "english": "left medial meniscus",
+   "fma": "",
+   "system": "cartilago",
+   "side": "left",
+   "region": "membrum inferius",
+   "center": [
+    0.05367,
+    0.43708,
+    0.0026
+   ],
+   "bones": [
+    "left_tibia"
+   ],
+   "attached": [
+    "left_tibia"
+   ],
+   "mesh": {
+    "vertexOffset": 6114520,
+    "vertexCount": 140,
+    "skinOffset": 6115360,
+    "indexOffset": 6115780,
+    "indexCount": 828
+   },
+   "source": [
+    "HRA:VH_M_meniscus_L"
+   ]
+  },
+  {
+   "id": "left_lateral_meniscus",
+   "latin": "Meniscus lateralis sinister",
+   "english": "left lateral meniscus",
+   "fma": "",
+   "system": "cartilago",
+   "side": "left",
+   "region": "membrum inferius",
+   "center": [
+    0.08932,
+    0.44122,
+    -0.0035
+   ],
+   "bones": [
+    "left_tibia"
+   ],
+   "attached": [
+    "left_tibia"
+   ],
+   "mesh": {
+    "vertexOffset": 6117436,
+    "vertexCount": 161,
+    "skinOffset": 6118402,
+    "indexOffset": 6118888,
+    "indexCount": 954
+   },
+   "source": [
+    "HRA:VH_M_meniscus_L"
+   ]
+  },
+  {
+   "id": "right_medial_meniscus",
+   "latin": "Meniscus medialis dexter",
+   "english": "right medial meniscus",
+   "fma": "",
+   "system": "cartilago",
+   "side": "right",
+   "region": "membrum inferius",
+   "center": [
+    -0.05371,
+    0.43678,
+    0.00242
+   ],
+   "bones": [
+    "right_tibia"
+   ],
+   "attached": [
+    "right_tibia"
+   ],
+   "mesh": {
+    "vertexOffset": 6120796,
+    "vertexCount": 140,
+    "skinOffset": 6121636,
+    "indexOffset": 6122056,
+    "indexCount": 828
+   },
+   "source": [
+    "HRA:VH_M_meniscus_R"
+   ]
+  },
+  {
+   "id": "right_lateral_meniscus",
+   "latin": "Meniscus lateralis dexter",
+   "english": "right lateral meniscus",
+   "fma": "",
+   "system": "cartilago",
+   "side": "right",
+   "region": "membrum inferius",
+   "center": [
+    -0.08932,
+    0.44122,
+    -0.00341
+   ],
+   "bones": [
+    "right_tibia"
+   ],
+   "attached": [
+    "right_tibia"
+   ],
+   "mesh": {
+    "vertexOffset": 6123712,
+    "vertexCount": 161,
+    "skinOffset": 6124678,
+    "indexOffset": 6125164,
+    "indexCount": 954
+   },
+   "source": [
+    "HRA:VH_M_meniscus_R"
    ]
   }
  ]

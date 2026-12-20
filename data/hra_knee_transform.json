@@ -1,0 +1,263 @@
+{
+ "about": "Human Reference Atlas, колено Visible Human Male v1.2 (CC BY 4.0) -> кости BodyParts3D 4.0, исходные координаты BodyParts3D в метрах: p = scale * v @ rotation + shift по костям в шаре 8 см вокруг центра сустава, смесь и поле остаточных сдвигов (tools/hra_knee.py).",
+ "region_m": 0.08,
+ "clearance_m": 0.0003,
+ "sides": {
+  "left": {
+   "bones": {
+    "femur": {
+     "scale": 0.9036,
+     "rotation": [
+      [
+       0.988759,
+       0.017638,
+       -0.148476
+      ],
+      [
+       -0.013893,
+       0.99956,
+       0.026224
+      ],
+      [
+       0.148873,
+       -0.023866,
+       0.988568
+      ]
+     ],
+     "shift": [
+      0.003416,
+      -0.108429,
+      0.762772
+     ],
+     "errorBefore_mm": 13.62,
+     "error_mm": 4.93,
+     "watertight": true
+    },
+    "tibia": {
+     "scale": 0.9009,
+     "rotation": [
+      [
+       0.998828,
+       0.020356,
+       -0.043921
+      ],
+      [
+       -0.028794,
+       0.979169,
+       -0.200995
+      ],
+      [
+       0.038915,
+       0.202024,
+       0.978607
+      ]
+     ],
+     "shift": [
+      -0.044664,
+      -0.023757,
+      0.753163
+     ],
+     "errorBefore_mm": 5.66,
+     "error_mm": 2.95,
+     "watertight": true
+    },
+    "fibula": {
+     "scale": 0.921,
+     "rotation": [
+      [
+       0.975708,
+       0.099693,
+       -0.195075
+      ],
+      [
+       -0.123522,
+       0.985767,
+       -0.114045
+      ],
+      [
+       0.180929,
+       0.135371,
+       0.974135
+      ]
+     ],
+     "shift": [
+      0.015025,
+      -0.066761,
+      0.786852
+     ],
+     "errorBefore_mm": 3.77,
+     "error_mm": 2.95,
+     "watertight": true
+    },
+    "patella": {
+     "scale": 0.9343,
+     "rotation": [
+      [
+       0.983199,
+       -0.08511,
+       -0.161482
+      ],
+      [
+       0.132948,
+       0.940068,
+       0.314002
+      ],
+      [
+       0.12508,
+       -0.330195,
+       0.935589
+      ]
+     ],
+     "shift": [
+      -0.009699,
+      -0.188315,
+      0.752694
+     ],
+     "errorBefore_mm": 30.75,
+     "error_mm": 2.96,
+     "watertight": true
+    }
+   },
+   "meniscus": {
+    "insideTibiaBefore": 0.255,
+    "deepestBefore_mm": 1.97,
+    "inside_femur_after": 0.0,
+    "inside_tibia_after": 0.0,
+    "inside_fibula_after": 0.0,
+    "inside_patella_after": 0.0,
+    "femurClearanceMin_mm": 0.59,
+    "medialVertices": 348,
+    "lateralVertices": 400,
+    "medialIsMedial": true
+   }
+  },
+  "right": {
+   "bones": {
+    "femur": {
+     "scale": 0.9155,
+     "rotation": [
+      [
+       0.986789,
+       -0.015635,
+       0.161252
+      ],
+      [
+       0.015556,
+       0.999877,
+       0.001748
+      ],
+      [
+       -0.16126,
+       0.000783,
+       0.986912
+      ]
+     ],
+     "shift": [
+      -0.011963,
+      -0.096229,
+      0.767536
+     ],
+     "errorBefore_mm": 13.53,
+     "error_mm": 4.76,
+     "watertight": true
+    },
+    "tibia": {
+     "scale": 0.9021,
+     "rotation": [
+      [
+       0.999306,
+       0.001645,
+       0.03721
+      ],
+      [
+       0.005557,
+       0.981257,
+       -0.192622
+      ],
+      [
+       -0.03683,
+       0.192696,
+       0.980567
+      ]
+     ],
+     "shift": [
+      0.041452,
+      -0.021289,
+      0.751272
+     ],
+     "errorBefore_mm": 5.64,
+     "error_mm": 2.87,
+     "watertight": true
+    },
+    "fibula": {
+     "scale": 0.9116,
+     "rotation": [
+      [
+       0.985729,
+       -0.083882,
+       0.145952
+      ],
+      [
+       0.10245,
+       0.986886,
+       -0.124739
+      ],
+      [
+       -0.133574,
+       0.137912,
+       0.981396
+      ]
+     ],
+     "shift": [
+      0.001976,
+      -0.058366,
+      0.77524
+     ],
+     "errorBefore_mm": 3.5,
+     "error_mm": 2.99,
+     "watertight": true
+    },
+    "patella": {
+     "scale": 0.9375,
+     "rotation": [
+      [
+       0.995108,
+       0.078363,
+       0.060152
+      ],
+      [
+       -0.093766,
+       0.940911,
+       0.325414
+      ],
+      [
+       -0.031097,
+       -0.329462,
+       0.943656
+      ]
+     ],
+     "shift": [
+      0.04186,
+      -0.186575,
+      0.742703
+     ],
+     "errorBefore_mm": 30.3,
+     "error_mm": 2.82,
+     "watertight": true
+    }
+   },
+   "meniscus": {
+    "insideTibiaBefore": 0.273,
+    "deepestBefore_mm": 2.12,
+    "inside_femur_after": 0.0,
+    "inside_tibia_after": 0.0,
+    "inside_fibula_after": 0.0,
+    "inside_patella_after": 0.0,
+    "femurClearanceMin_mm": 0.68,
+    "medialVertices": 348,
+    "lateralVertices": 400,
+    "medialIsMedial": true
+   }
+  }
+ }
+}
