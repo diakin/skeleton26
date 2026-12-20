@@ -8,6 +8,7 @@
 - Данные: `data/robot_minimal.json` — размеры, суставы, оси, пределы, отклонения от скелета.
 - Модель для симуляторов: `data/robot_minimal.urdf` (ROS: x — вперёд, y — влево, z — вверх).
 - Рисунок: `docs/robot_minimal.svg`.
+- Расширенный вариант на 33 степени свободы — [ROBOT_EXTENDED.md](ROBOT_EXTENDED.md).
 
 ![кинематическая схема](robot_minimal.svg)
 

@@ -35,6 +35,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 - Свободное движение (сальто, подтягивание, стойка на руках, удар по мячу, вращение, приземление):
   какие суставы добавить к схеме, моменты, скорости и мощности приводов, энергетика:
   [docs/ROBOT_MOTIONS.md](docs/ROBOT_MOTIONS.md).
+- Расширенная схема — 33 степени свободы: корпус, шея, поворот плеча, пронация, кисть, хват, пальцы
+  стопы; звенья de Leva, требования к приводам в URDF: [docs/ROBOT_EXTENDED.md](docs/ROBOT_EXTENDED.md).
 
 ![мышцы](docs/viewer_muscles.png)
 
