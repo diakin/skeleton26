@@ -38,6 +38,7 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 - Анимация движений робота (ходьба, приседания, бег): приводы на местах мышц, моменты в суставах, реакция
   опоры — страница `web/dist/robot_motion.html`, описание [docs/ROBOT_WALK.md](docs/ROBOT_WALK.md) и
   [docs/ROBOT_SQUAT_RUN.md](docs/ROBOT_SQUAT_RUN.md).
+- Проверка центра масс туловища в схемах робота (смещён вперёд на 3,4–4,3 см): [docs/TRUNK_COM.md](docs/TRUNK_COM.md).
 - Расширенная схема — 33 степени свободы: корпус, шея, поворот плеча, пронация, кисть, хват, пальцы
   стопы; звенья de Leva, требования к приводам в URDF: [docs/ROBOT_EXTENDED.md](docs/ROBOT_EXTENDED.md).
 
