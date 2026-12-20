@@ -34,7 +34,9 @@ def main():
     if os.path.exists(softPath):		# этап 8: хрящи, связки, мышцы
         soft = json.load(open(softPath))
         for structure in soft['structures']:
-            structure.pop('source', None)
+            source = structure.pop('source', None) or ['']
+            if source[0].startswith('3.0:'):	# сетка из BodyParts3D 3.0, перенесённая на скелет 4.0
+                structure['release'] = '3.0'
         payload['soft'] = soft
         payload['softMesh'] = base64.b64encode(open(os.path.join(REPO, soft['meshFile']), 'rb').read()).decode('ascii')
     zaPath = os.path.join(REPO, 'meshes', 'z-anatomy', 'structures.json')

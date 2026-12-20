@@ -13,6 +13,11 @@
 - Загрузка: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
 - Исходный архив: `isa_BP3D_4.0_obj_99.zip` (BodyParts3D 4.0), списки частей
   `isa_parts_list_e.txt`, `isa_element_parts.txt` и связанные.
+- Мышцы и хрящи, которых нет в 4.0 (широчайшая мышца спины, мышцы брюшной стенки, жевательные,
+  мимические и др.): `BodyParts3D_3.0_obj_99.zip` и `parts_list_e.txt` выпуска 3.0
+  (https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/; лицензия CC BY 4.0 — README_e.html
+  этого выпуска, раздел 3.1). Сетки перенесены на скелет 4.0 (`tools/bp3d30_align.py`), у них в
+  `data/soft.json` поле `source` начинается с `3.0:`.
 - Изменения в проекте: выбраны кости, части одной кости сведены вместе, сетки упрощены и
   переведены в оси сегментов скелета.
 

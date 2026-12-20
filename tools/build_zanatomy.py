@@ -248,8 +248,12 @@ def main():
                 skipped['пустая сетка'].append(name)
                 continue
             part_match = re.match(r'^.+? (part|head|belly|parts) of (.+)$', base)
+            # шейная, грудная, поясничная часть мышцы, которая в слое BodyParts3D есть целиком
+            # (многораздельная из BodyParts3D 3.0 — от крестца до шеи)
+            region_match = re.match(r'^(\w+) (colli|thoracis|lumborum) muscles?$', base)
             if (name_key(base) in existing_keys or name_key(base) in whole_of_parts or base in DUPLICATE_GROUPS
-                    or (part_match and name_key(part_match.group(2)) in existing_keys)):
+                    or (part_match and name_key(part_match.group(2)) in existing_keys)
+                    or (region_match and name_key(region_match.group(1)) in existing_keys)):
                 skipped['уже есть в слое BodyParts3D (название)'].append(name)
                 continue
             vertices = warp(vertices)

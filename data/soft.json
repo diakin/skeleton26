@@ -1,5 +1,5 @@
 {
- "source": "BodyParts3D 4.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0)",
+ "source": "BodyParts3D 4.0 и 3.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0); структуры 3.0 перенесены на скелет 4.0 (tools/bp3d30_align.py), у них source — «3.0:FMA…»",
  "unit": 2.5e-05,
  "meshFile": "meshes/soft.bin",
  "structures": [
@@ -16305,6 +16305,2791 @@
    },
    "source": [
     "FJ2763"
+   ]
+  },
+  {
+   "id": "left_eighth_to_tenth_costal_cartilages",
+   "latin": "Cartilagines costales VIII–X sinistrae",
+   "english": "left eighth to tenth costal cartilages",
+   "fma": "BP24",
+   "system": "cartilago",
+   "side": "left",
+   "region": "thorax",
+   "center": [
+    0.10076,
+    1.12231,
+    0.08003
+   ],
+   "bones": [
+    "left_tenth_rib",
+    "left_ninth_rib",
+    "left_eighth_rib"
+   ],
+   "attached": [
+    "left_eighth_rib",
+    "left_ninth_rib",
+    "left_tenth_rib"
+   ],
+   "mesh": {
+    "vertexOffset": 4752072,
+    "vertexCount": 805,
+    "skinOffset": 4756902,
+    "indexOffset": 4759320,
+    "indexCount": 4503
+   },
+   "source": [
+    "3.0:BP24"
+   ]
+  },
+  {
+   "id": "right_eighth_to_tenth_costal_cartilages",
+   "latin": "Cartilagines costales VIII–X dextrae",
+   "english": "right eighth to tenth costal cartilages",
+   "fma": "BP28",
+   "system": "cartilago",
+   "side": "right",
+   "region": "thorax",
+   "center": [
+    -0.10072,
+    1.12206,
+    0.07776
+   ],
+   "bones": [
+    "right_tenth_rib",
+    "right_ninth_rib",
+    "right_eighth_rib"
+   ],
+   "attached": [
+    "right_ninth_rib",
+    "right_eighth_rib",
+    "right_tenth_rib"
+   ],
+   "mesh": {
+    "vertexOffset": 4768328,
+    "vertexCount": 846,
+    "skinOffset": 4773404,
+    "indexOffset": 4775944,
+    "indexCount": 4527
+   },
+   "source": [
+    "3.0:BP28"
+   ]
+  },
+  {
+   "id": "right_latissimus_dorsi",
+   "latin": "Musculus latissimus dorsi dexter",
+   "english": "right latissimus dorsi",
+   "fma": "FMA13358",
+   "system": "musculus",
+   "side": "right",
+   "region": "membrum superius",
+   "center": [
+    -0.07264,
+    1.16555,
+    -0.05527
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "right_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "eleventh_thoracic_vertebra",
+    "right_eleventh_rib",
+    "tenth_thoracic_vertebra",
+    "right_tenth_rib",
+    "ninth_thoracic_vertebra",
+    "eighth_thoracic_vertebra",
+    "seventh_thoracic_vertebra",
+    "right_scapula",
+    "right_humerus"
+   ],
+   "attached": [
+    "right_scapula",
+    "right_humerus",
+    "right_tenth_rib",
+    "right_hip_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 4785000,
+    "vertexCount": 4242,
+    "skinOffset": 4810452,
+    "indexOffset": 4823180,
+    "indexCount": 20181
+   },
+   "source": [
+    "3.0:FMA13358"
+   ]
+  },
+  {
+   "id": "left_latissimus_dorsi",
+   "latin": "Musculus latissimus dorsi sinister",
+   "english": "left latissimus dorsi",
+   "fma": "FMA13359",
+   "system": "musculus",
+   "side": "left",
+   "region": "membrum superius",
+   "center": [
+    0.06845,
+    1.1603,
+    -0.05533
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "left_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "eleventh_thoracic_vertebra",
+    "left_eleventh_rib",
+    "tenth_thoracic_vertebra",
+    "ninth_thoracic_vertebra",
+    "eighth_thoracic_vertebra",
+    "seventh_thoracic_vertebra",
+    "left_scapula",
+    "left_humerus"
+   ],
+   "attached": [
+    "left_humerus",
+    "left_scapula",
+    "left_eleventh_rib",
+    "left_hip_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 4863544,
+    "vertexCount": 3947,
+    "skinOffset": 4887226,
+    "indexOffset": 4899068,
+    "indexCount": 18723
+   },
+   "source": [
+    "3.0:FMA13359"
+   ]
+  },
+  {
+   "id": "right_rectus_abdominis",
+   "latin": "Musculus rectus abdominis dexter",
+   "english": "right rectus abdominis",
+   "fma": "FMA13377",
+   "system": "musculus",
+   "side": "right",
+   "region": "thorax",
+   "center": [
+    -0.03841,
+    1.12003,
+    0.11429
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "right_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "body_of_sternum",
+    "xiphoid_process"
+   ],
+   "attached": [
+    "xiphoid_process",
+    "body_of_sternum",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 4936516,
+    "vertexCount": 3385,
+    "skinOffset": 4956826,
+    "indexOffset": 4966984,
+    "indexCount": 15090
+   },
+   "source": [
+    "3.0:FMA13377"
+   ]
+  },
+  {
+   "id": "left_rectus_abdominis",
+   "latin": "Musculus rectus abdominis sinister",
+   "english": "left rectus abdominis",
+   "fma": "FMA13378",
+   "system": "musculus",
+   "side": "left",
+   "region": "thorax",
+   "center": [
+    0.03849,
+    1.11933,
+    0.11402
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "left_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "left_seventh_rib",
+    "left_sixth_rib",
+    "body_of_sternum",
+    "xiphoid_process"
+   ],
+   "attached": [
+    "left_sixth_rib",
+    "third_lumbar_vertebra",
+    "xiphoid_process",
+    "second_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 4997164,
+    "vertexCount": 2951,
+    "skinOffset": 5014870,
+    "indexOffset": 5023724,
+    "indexCount": 14898
+   },
+   "source": [
+    "3.0:FMA13378"
+   ]
+  },
+  {
+   "id": "intervertebral_disk_of_twelfth_thoracic_vertebra",
+   "latin": "Discus intervertebralis T12–L1",
+   "english": "intervertebral disk of twelfth thoracic vertebra",
+   "fma": "FMA13509",
+   "system": "cartilago",
+   "side": "",
+   "region": "columna vertebralis",
+   "center": [
+    -0.00066,
+    1.14091,
+    0.00233
+   ],
+   "bones": [
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra"
+   ],
+   "attached": [
+    "twelfth_thoracic_vertebra",
+    "first_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5053520,
+    "vertexCount": 1052,
+    "skinOffset": 5059832,
+    "indexOffset": 5062988,
+    "indexCount": 3900
+   },
+   "source": [
+    "3.0:FMA13509"
+   ]
+  },
+  {
+   "id": "right_internal_oblique",
+   "latin": "Musculus obliquus internus abdominis dexter",
+   "english": "right internal oblique",
+   "fma": "FMA13892",
+   "system": "musculus",
+   "side": "right",
+   "region": "thorax",
+   "center": [
+    -0.06319,
+    1.07719,
+    0.08001
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "right_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "right_twelfth_rib",
+    "eleventh_thoracic_vertebra",
+    "right_eleventh_rib"
+   ],
+   "attached": [
+    "right_eleventh_rib",
+    "right_hip_bone",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5070788,
+    "vertexCount": 6706,
+    "skinOffset": 5111024,
+    "indexOffset": 5131144,
+    "indexCount": 21024
+   },
+   "source": [
+    "3.0:FMA13892"
+   ]
+  },
+  {
+   "id": "left_internal_oblique",
+   "latin": "Musculus obliquus internus abdominis sinister",
+   "english": "left internal oblique",
+   "fma": "FMA13893",
+   "system": "musculus",
+   "side": "left",
+   "region": "thorax",
+   "center": [
+    0.06579,
+    1.07547,
+    0.07842
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "left_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "left_twelfth_rib",
+    "eleventh_thoracic_vertebra",
+    "left_eleventh_rib"
+   ],
+   "attached": [
+    "left_eleventh_rib",
+    "left_hip_bone",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5173192,
+    "vertexCount": 6001,
+    "skinOffset": 5209198,
+    "indexOffset": 5227204,
+    "indexCount": 20847
+   },
+   "source": [
+    "3.0:FMA13893"
+   ]
+  },
+  {
+   "id": "right_inguinal_ligament",
+   "latin": "Ligamentum inguinale dextrum",
+   "english": "right inguinal ligament",
+   "fma": "FMA21964",
+   "system": "ligamentum",
+   "side": "right",
+   "region": "membrum inferius",
+   "center": [
+    -0.09106,
+    0.92843,
+    0.06086
+   ],
+   "bones": [
+    "right_hip_bone"
+   ],
+   "attached": [
+    "right_hip_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5268900,
+    "vertexCount": 1735,
+    "skinOffset": 5279310,
+    "indexOffset": 5284516,
+    "indexCount": 3174
+   },
+   "source": [
+    "3.0:FMA21964"
+   ]
+  },
+  {
+   "id": "left_inguinal_ligament",
+   "latin": "Ligamentum inguinale sinistrum",
+   "english": "left inguinal ligament",
+   "fma": "FMA21965",
+   "system": "ligamentum",
+   "side": "left",
+   "region": "membrum inferius",
+   "center": [
+    0.09086,
+    0.92878,
+    0.06071
+   ],
+   "bones": [
+    "left_hip_bone"
+   ],
+   "attached": [
+    "left_hip_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5290864,
+    "vertexCount": 1144,
+    "skinOffset": 5297728,
+    "indexOffset": 5301160,
+    "indexCount": 3075
+   },
+   "source": [
+    "3.0:FMA21965"
+   ]
+  },
+  {
+   "id": "right_transversus_abdominis",
+   "latin": "Musculus transversus abdominis dexter",
+   "english": "right transversus abdominis",
+   "fma": "FMA22344",
+   "system": "musculus",
+   "side": "right",
+   "region": "membrum inferius",
+   "center": [
+    -0.07392,
+    1.0845,
+    0.05743
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "right_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "right_twelfth_rib",
+    "eleventh_thoracic_vertebra",
+    "right_eleventh_rib",
+    "right_tenth_rib",
+    "right_ninth_rib",
+    "right_eighth_rib",
+    "right_seventh_rib"
+   ],
+   "attached": [
+    "right_hip_bone",
+    "right_eighth_rib",
+    "right_seventh_rib",
+    "right_tenth_rib"
+   ],
+   "mesh": {
+    "vertexOffset": 5307312,
+    "vertexCount": 5143,
+    "skinOffset": 5338170,
+    "indexOffset": 5353600,
+    "indexCount": 24723
+   },
+   "source": [
+    "3.0:FMA22344"
+   ]
+  },
+  {
+   "id": "left_transversus_abdominis",
+   "latin": "Musculus transversus abdominis sinister",
+   "english": "left transversus abdominis",
+   "fma": "FMA22345",
+   "system": "musculus",
+   "side": "left",
+   "region": "membrum inferius",
+   "center": [
+    0.07415,
+    1.08688,
+    0.05473
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "left_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "left_twelfth_rib",
+    "eleventh_thoracic_vertebra",
+    "left_eleventh_rib",
+    "left_tenth_rib",
+    "left_ninth_rib",
+    "left_eighth_rib",
+    "left_seventh_rib"
+   ],
+   "attached": [
+    "left_hip_bone",
+    "left_eighth_rib",
+    "left_seventh_rib",
+    "left_ninth_rib"
+   ],
+   "mesh": {
+    "vertexOffset": 5403048,
+    "vertexCount": 5085,
+    "skinOffset": 5433558,
+    "indexOffset": 5448816,
+    "indexCount": 24693
+   },
+   "source": [
+    "3.0:FMA22345"
+   ]
+  },
+  {
+   "id": "right_quadratus_lumborum",
+   "latin": "Musculus quadratus lumborum dexter",
+   "english": "right quadratus lumborum",
+   "fma": "FMA22348",
+   "system": "musculus",
+   "side": "right",
+   "region": "thorax",
+   "center": [
+    -0.03728,
+    1.07337,
+    -0.03716
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "right_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "right_twelfth_rib"
+   ],
+   "attached": [
+    "right_twelfth_rib",
+    "right_hip_bone",
+    "third_lumbar_vertebra",
+    "fourth_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5498204,
+    "vertexCount": 490,
+    "skinOffset": 5501144,
+    "indexOffset": 5502616,
+    "indexCount": 2037
+   },
+   "source": [
+    "3.0:FMA22348"
+   ]
+  },
+  {
+   "id": "left_quadratus_lumborum",
+   "latin": "Musculus quadratus lumborum sinister",
+   "english": "left quadratus lumborum",
+   "fma": "FMA22349",
+   "system": "musculus",
+   "side": "left",
+   "region": "thorax",
+   "center": [
+    0.03453,
+    1.07838,
+    -0.03807
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "left_hip_bone",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "left_twelfth_rib",
+    "right_twelfth_rib"
+   ],
+   "attached": [
+    "left_twelfth_rib",
+    "left_hip_bone",
+    "second_lumbar_vertebra",
+    "third_lumbar_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5506692,
+    "vertexCount": 493,
+    "skinOffset": 5509650,
+    "indexOffset": 5511132,
+    "indexCount": 2016
+   },
+   "source": [
+    "3.0:FMA22349"
+   ]
+  },
+  {
+   "id": "right_spinalis_cervicis",
+   "latin": "Musculus spinalis cervicis dexter",
+   "english": "right spinalis cervicis",
+   "fma": "FMA22781",
+   "system": "musculus",
+   "side": "right",
+   "region": "columna vertebralis",
+   "center": [
+    -0.00417,
+    1.45382,
+    -0.0457
+   ],
+   "bones": [
+    "second_thoracic_vertebra",
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "sixth_cervical_vertebra",
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra",
+    "third_cervical_vertebra",
+    "axis"
+   ],
+   "attached": [
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5515164,
+    "vertexCount": 184,
+    "skinOffset": 5516268,
+    "indexOffset": 5516820,
+    "indexCount": 621
+   },
+   "source": [
+    "3.0:FMA22781"
+   ]
+  },
+  {
+   "id": "left_spinalis_cervicis",
+   "latin": "Musculus spinalis cervicis sinister",
+   "english": "left spinalis cervicis",
+   "fma": "FMA22782",
+   "system": "musculus",
+   "side": "left",
+   "region": "columna vertebralis",
+   "center": [
+    0.00295,
+    1.45928,
+    -0.04418
+   ],
+   "bones": [
+    "second_thoracic_vertebra",
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "sixth_cervical_vertebra",
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra",
+    "third_cervical_vertebra",
+    "axis"
+   ],
+   "attached": [
+    "seventh_cervical_vertebra",
+    "third_cervical_vertebra",
+    "first_thoracic_vertebra",
+    "axis"
+   ],
+   "mesh": {
+    "vertexOffset": 5518064,
+    "vertexCount": 199,
+    "skinOffset": 5519258,
+    "indexOffset": 5519856,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA22782"
+   ]
+  },
+  {
+   "id": "right_multifidus",
+   "latin": "Musculus multifidus dexter",
+   "english": "right multifidus",
+   "fma": "FMA22878",
+   "system": "musculus",
+   "side": "right",
+   "region": "columna vertebralis",
+   "center": [
+    -0.01413,
+    1.23976,
+    -0.04748
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "eleventh_thoracic_vertebra",
+    "tenth_thoracic_vertebra",
+    "ninth_thoracic_vertebra",
+    "eighth_thoracic_vertebra",
+    "seventh_thoracic_vertebra",
+    "sixth_thoracic_vertebra",
+    "fifth_thoracic_vertebra",
+    "fourth_thoracic_vertebra",
+    "third_thoracic_vertebra",
+    "second_thoracic_vertebra",
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "sixth_cervical_vertebra",
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra"
+   ],
+   "attached": [],
+   "mesh": {
+    "vertexOffset": 5520816,
+    "vertexCount": 1670,
+    "skinOffset": 5530836,
+    "indexOffset": 5535848,
+    "indexCount": 5577
+   },
+   "source": [
+    "3.0:FMA22878"
+   ]
+  },
+  {
+   "id": "left_multifidus",
+   "latin": "Musculus multifidus sinister",
+   "english": "left multifidus",
+   "fma": "FMA22879",
+   "system": "musculus",
+   "side": "left",
+   "region": "columna vertebralis",
+   "center": [
+    0.0137,
+    1.25176,
+    -0.04778
+   ],
+   "bones": [
+    "sacrum",
+    "fifth_lumbar_vertebra",
+    "fourth_lumbar_vertebra",
+    "third_lumbar_vertebra",
+    "second_lumbar_vertebra",
+    "first_lumbar_vertebra",
+    "twelfth_thoracic_vertebra",
+    "eleventh_thoracic_vertebra",
+    "tenth_thoracic_vertebra",
+    "ninth_thoracic_vertebra",
+    "eighth_thoracic_vertebra",
+    "seventh_thoracic_vertebra",
+    "sixth_thoracic_vertebra",
+    "fifth_thoracic_vertebra",
+    "fourth_thoracic_vertebra",
+    "third_thoracic_vertebra",
+    "second_thoracic_vertebra",
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "sixth_cervical_vertebra",
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra"
+   ],
+   "attached": [],
+   "mesh": {
+    "vertexOffset": 5547004,
+    "vertexCount": 1595,
+    "skinOffset": 5556574,
+    "indexOffset": 5561360,
+    "indexCount": 5715
+   },
+   "source": [
+    "3.0:FMA22879"
+   ]
+  },
+  {
+   "id": "superior_oblique_part_of_right_longus_colli",
+   "latin": "Musculus longus colli dexter, pars obliqua superior",
+   "english": "superior oblique part of right longus colli",
+   "fma": "FMA46283",
+   "system": "musculus",
+   "side": "right",
+   "region": "columna vertebralis",
+   "center": [
+    -0.01558,
+    1.51865,
+    0.00504
+   ],
+   "bones": [
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra",
+    "third_cervical_vertebra",
+    "axis",
+    "atlas"
+   ],
+   "attached": [
+    "axis",
+    "atlas",
+    "third_cervical_vertebra",
+    "fourth_cervical_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5572792,
+    "vertexCount": 290,
+    "skinOffset": 5574532,
+    "indexOffset": 5575404,
+    "indexCount": 840
+   },
+   "source": [
+    "3.0:FMA46283"
+   ]
+  },
+  {
+   "id": "vertical_intermediate_part_of_right_longus_colli",
+   "latin": "Musculus longus colli dexter, pars verticalis",
+   "english": "vertical intermediate part of right longus colli",
+   "fma": "FMA46285",
+   "system": "musculus",
+   "side": "right",
+   "region": "columna vertebralis",
+   "center": [
+    -0.00684,
+    1.47882,
+    0.0091
+   ],
+   "bones": [
+    "second_thoracic_vertebra",
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "sixth_cervical_vertebra",
+    "fifth_cervical_vertebra",
+    "fourth_cervical_vertebra",
+    "third_cervical_vertebra",
+    "axis",
+    "atlas"
+   ],
+   "attached": [
+    "third_cervical_vertebra",
+    "axis",
+    "seventh_cervical_vertebra",
+    "first_thoracic_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5577084,
+    "vertexCount": 391,
+    "skinOffset": 5579430,
+    "indexOffset": 5580604,
+    "indexCount": 1644
+   },
+   "source": [
+    "3.0:FMA46285"
+   ]
+  },
+  {
+   "id": "inferior_oblique_part_of_right_longus_colli",
+   "latin": "Musculus longus colli dexter, pars obliqua inferior",
+   "english": "inferior oblique part of right longus colli",
+   "fma": "FMA46287",
+   "system": "musculus",
+   "side": "right",
+   "region": "columna vertebralis",
+   "center": [
+    -0.0136,
+    1.42637,
+    0.00331
+   ],
+   "bones": [
+    "third_thoracic_vertebra",
+    "second_thoracic_vertebra",
+    "first_thoracic_vertebra",
+    "seventh_cervical_vertebra",
+    "sixth_cervical_vertebra"
+   ],
+   "attached": [
+    "sixth_cervical_vertebra",
+    "third_thoracic_vertebra",
+    "second_thoracic_vertebra",
+    "seventh_cervical_vertebra"
+   ],
+   "mesh": {
+    "vertexOffset": 5583892,
+    "vertexCount": 246,
+    "skinOffset": 5585368,
+    "indexOffset": 5586108,
+    "indexCount": 963
+   },
+   "source": [
+    "3.0:FMA46287"
+   ]
+  },
+  {
+   "id": "right_frontalis",
+   "latin": "Musculus occipitofrontalis dexter, venter frontalis",
+   "english": "right frontalis",
+   "fma": "FMA46759",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.02785,
+    1.62707,
+    0.08663
+   ],
+   "bones": [
+    "left_nasal_bone",
+    "right_maxilla",
+    "right_nasal_bone",
+    "right_zygomatic_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "frontal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5588036,
+    "vertexCount": 1166,
+    "skinOffset": 5595032,
+    "indexOffset": 5598532,
+    "indexCount": 4236
+   },
+   "source": [
+    "3.0:FMA46759"
+   ]
+  },
+  {
+   "id": "left_frontalis",
+   "latin": "Musculus occipitofrontalis sinister, venter frontalis",
+   "english": "left frontalis",
+   "fma": "FMA46760",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.029,
+    1.63077,
+    0.08496
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_nasal_bone",
+    "left_zygomatic_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "frontal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5607004,
+    "vertexCount": 950,
+    "skinOffset": 5612704,
+    "indexOffset": 5615556,
+    "indexCount": 4215
+   },
+   "source": [
+    "3.0:FMA46760"
+   ]
+  },
+  {
+   "id": "right_occipitalis",
+   "latin": "Musculus occipitofrontalis dexter, venter occipitalis",
+   "english": "right occipitalis",
+   "fma": "FMA46761",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.04278,
+    1.59899,
+    -0.07761
+   ],
+   "bones": [
+    "occipital_bone",
+    "right_parietal_bone"
+   ],
+   "attached": [
+    "occipital_bone",
+    "right_parietal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5623988,
+    "vertexCount": 496,
+    "skinOffset": 5626964,
+    "indexOffset": 5628452,
+    "indexCount": 1941
+   },
+   "source": [
+    "3.0:FMA46761"
+   ]
+  },
+  {
+   "id": "left_occipitalis",
+   "latin": "Musculus occipitofrontalis sinister, venter occipitalis",
+   "english": "left occipitalis",
+   "fma": "FMA46762",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.04047,
+    1.59899,
+    -0.07749
+   ],
+   "bones": [
+    "occipital_bone",
+    "left_parietal_bone"
+   ],
+   "attached": [
+    "occipital_bone",
+    "left_parietal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5632336,
+    "vertexCount": 515,
+    "skinOffset": 5635426,
+    "indexOffset": 5636972,
+    "indexCount": 1926
+   },
+   "source": [
+    "3.0:FMA46762"
+   ]
+  },
+  {
+   "id": "right_temporoparietalis",
+   "latin": "Musculus temporoparietalis dexter",
+   "english": "right temporoparietalis",
+   "fma": "FMA46763",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.06397,
+    1.62636,
+    -0.02697
+   ],
+   "bones": [
+    "occipital_bone",
+    "right_parietal_bone",
+    "right_temporal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "right_parietal_bone",
+    "right_temporal_bone",
+    "occipital_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5640824,
+    "vertexCount": 3065,
+    "skinOffset": 5659214,
+    "indexOffset": 5668412,
+    "indexCount": 8778
+   },
+   "source": [
+    "3.0:FMA46763"
+   ]
+  },
+  {
+   "id": "left_temporoparietalis",
+   "latin": "Musculus temporoparietalis sinister",
+   "english": "left temporoparietalis",
+   "fma": "FMA46764",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.06349,
+    1.62884,
+    -0.02124
+   ],
+   "bones": [
+    "occipital_bone",
+    "left_parietal_bone",
+    "left_temporal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "left_parietal_bone",
+    "left_temporal_bone",
+    "occipital_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5685968,
+    "vertexCount": 2556,
+    "skinOffset": 5701304,
+    "indexOffset": 5708972,
+    "indexCount": 8754
+   },
+   "source": [
+    "3.0:FMA46764"
+   ]
+  },
+  {
+   "id": "aponeurosis_of_epicranius",
+   "latin": "Aponeurosis epicranialis",
+   "english": "aponeurosis of epicranius",
+   "fma": "FMA46768",
+   "system": "musculus",
+   "side": "",
+   "region": "cranium",
+   "center": [
+    -0.00513,
+    1.6688,
+    -0.03323
+   ],
+   "bones": [
+    "occipital_bone",
+    "left_parietal_bone",
+    "right_parietal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "right_parietal_bone",
+    "left_parietal_bone",
+    "frontal_bone",
+    "occipital_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5726480,
+    "vertexCount": 6445,
+    "skinOffset": 5765150,
+    "indexOffset": 5784488,
+    "indexCount": 30402
+   },
+   "source": [
+    "3.0:FMA46768"
+   ]
+  },
+  {
+   "id": "orbital_part_of_right_orbicularis_oculi",
+   "latin": "Musculus orbicularis oculi dexter, pars orbitalis",
+   "english": "orbital part of right orbicularis oculi",
+   "fma": "FMA46782",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.03022,
+    1.58879,
+    0.08333
+   ],
+   "bones": [
+    "right_maxilla",
+    "right_lacrimal_bone"
+   ],
+   "attached": [
+    "right_maxilla",
+    "right_lacrimal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5845292,
+    "vertexCount": 158,
+    "skinOffset": 5846240,
+    "indexOffset": 5846716,
+    "indexCount": 630
+   },
+   "source": [
+    "3.0:FMA46782"
+   ]
+  },
+  {
+   "id": "orbital_part_of_left_orbicularis_oculi",
+   "latin": "Musculus orbicularis oculi sinister, pars orbitalis",
+   "english": "orbital part of left orbicularis oculi",
+   "fma": "FMA46783",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.02891,
+    1.58734,
+    0.0838
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_lacrimal_bone"
+   ],
+   "attached": [
+    "left_maxilla",
+    "left_lacrimal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5847976,
+    "vertexCount": 161,
+    "skinOffset": 5848942,
+    "indexOffset": 5849428,
+    "indexCount": 591
+   },
+   "source": [
+    "3.0:FMA46783"
+   ]
+  },
+  {
+   "id": "palpebral_part_of_right_orbicularis_oculi",
+   "latin": "Musculus orbicularis oculi dexter, pars palpebralis",
+   "english": "palpebral part of right orbicularis oculi",
+   "fma": "FMA46785",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.03623,
+    1.59251,
+    0.08082
+   ],
+   "bones": [
+    "right_maxilla",
+    "right_lacrimal_bone",
+    "right_zygomatic_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "right_zygomatic_bone",
+    "frontal_bone",
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5850612,
+    "vertexCount": 351,
+    "skinOffset": 5852718,
+    "indexOffset": 5853772,
+    "indexCount": 1713
+   },
+   "source": [
+    "3.0:FMA46785"
+   ]
+  },
+  {
+   "id": "palpebral_part_of_left_orbicularis_oculi",
+   "latin": "Musculus orbicularis oculi sinister, pars palpebralis",
+   "english": "palpebral part of left orbicularis oculi",
+   "fma": "FMA46786",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.03557,
+    1.59243,
+    0.08122
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_lacrimal_bone",
+    "left_zygomatic_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "left_zygomatic_bone",
+    "frontal_bone",
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5857200,
+    "vertexCount": 305,
+    "skinOffset": 5859030,
+    "indexOffset": 5859948,
+    "indexCount": 1653
+   },
+   "source": [
+    "3.0:FMA46786"
+   ]
+  },
+  {
+   "id": "right_corrugator_supercilii",
+   "latin": "Musculus corrugator supercilii dexter",
+   "english": "right corrugator supercilii",
+   "fma": "FMA46796",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.02472,
+    1.61279,
+    0.09056
+   ],
+   "bones": [
+    "right_maxilla",
+    "frontal_bone"
+   ],
+   "attached": [
+    "frontal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5863256,
+    "vertexCount": 361,
+    "skinOffset": 5865422,
+    "indexOffset": 5866508,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA46796"
+   ]
+  },
+  {
+   "id": "left_corrugator_supercilii",
+   "latin": "Musculus corrugator supercilii sinister",
+   "english": "left corrugator supercilii",
+   "fma": "FMA46797",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.02448,
+    1.61346,
+    0.09081
+   ],
+   "bones": [
+    "left_maxilla",
+    "frontal_bone"
+   ],
+   "attached": [
+    "frontal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5867464,
+    "vertexCount": 354,
+    "skinOffset": 5869588,
+    "indexOffset": 5870652,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46797"
+   ]
+  },
+  {
+   "id": "right_levator_labii_superioris_alaeque_nasi",
+   "latin": "Musculus levator labii superioris alaeque nasi dexter",
+   "english": "right levator labii superioris alaeque nasi",
+   "fma": "FMA46803",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.01454,
+    1.56928,
+    0.09121
+   ],
+   "bones": [
+    "right_maxilla",
+    "right_lacrimal_bone"
+   ],
+   "attached": [
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5871612,
+    "vertexCount": 193,
+    "skinOffset": 5872770,
+    "indexOffset": 5873352,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46803"
+   ]
+  },
+  {
+   "id": "left_levator_labii_superioris_alaeque_nasi",
+   "latin": "Musculus levator labii superioris alaeque nasi sinister",
+   "english": "left levator labii superioris alaeque nasi",
+   "fma": "FMA46804",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.01359,
+    1.56865,
+    0.09183
+   ],
+   "bones": [
+    "left_inferior_nasal_concha",
+    "left_maxilla",
+    "left_lacrimal_bone"
+   ],
+   "attached": [
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5874312,
+    "vertexCount": 168,
+    "skinOffset": 5875320,
+    "indexOffset": 5875824,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46804"
+   ]
+  },
+  {
+   "id": "right_levator_labii_superioris",
+   "latin": "Musculus levator labii superioris dexter",
+   "english": "right levator labii superioris",
+   "fma": "FMA46806",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.02587,
+    1.56352,
+    0.0865
+   ],
+   "bones": [
+    "right_maxilla",
+    "right_zygomatic_bone"
+   ],
+   "attached": [
+    "right_maxilla",
+    "right_zygomatic_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5876784,
+    "vertexCount": 143,
+    "skinOffset": 5877642,
+    "indexOffset": 5878072,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46806"
+   ]
+  },
+  {
+   "id": "left_levator_labii_superioris",
+   "latin": "Musculus levator labii superioris sinister",
+   "english": "left levator labii superioris",
+   "fma": "FMA46807",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.02624,
+    1.56502,
+    0.08559
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_zygomatic_bone"
+   ],
+   "attached": [
+    "left_maxilla",
+    "left_zygomatic_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5879032,
+    "vertexCount": 145,
+    "skinOffset": 5879902,
+    "indexOffset": 5880340,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46807"
+   ]
+  },
+  {
+   "id": "right_zygomaticus_major",
+   "latin": "Musculus zygomaticus major dexter",
+   "english": "right zygomaticus major",
+   "fma": "FMA46812",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.04318,
+    1.55089,
+    0.07333
+   ],
+   "bones": [
+    "right_maxilla",
+    "right_zygomatic_bone"
+   ],
+   "attached": [
+    "right_maxilla",
+    "right_zygomatic_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5881300,
+    "vertexCount": 385,
+    "skinOffset": 5883610,
+    "indexOffset": 5884768,
+    "indexCount": 807
+   },
+   "source": [
+    "3.0:FMA46812"
+   ]
+  },
+  {
+   "id": "left_zygomaticus_major",
+   "latin": "Musculus zygomaticus major sinister",
+   "english": "left zygomaticus major",
+   "fma": "FMA46813",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.03899,
+    1.5452,
+    0.07488
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_zygomatic_bone"
+   ],
+   "attached": [
+    "left_maxilla",
+    "left_zygomatic_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5886384,
+    "vertexCount": 244,
+    "skinOffset": 5887848,
+    "indexOffset": 5888580,
+    "indexCount": 723
+   },
+   "source": [
+    "3.0:FMA46813"
+   ]
+  },
+  {
+   "id": "right_zygomaticus_minor",
+   "latin": "Musculus zygomaticus minor dexter",
+   "english": "right zygomaticus minor",
+   "fma": "FMA46814",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.03668,
+    1.56303,
+    0.08109
+   ],
+   "bones": [
+    "right_maxilla",
+    "right_zygomatic_bone"
+   ],
+   "attached": [
+    "right_zygomatic_bone",
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5890028,
+    "vertexCount": 159,
+    "skinOffset": 5890982,
+    "indexOffset": 5891460,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA46814"
+   ]
+  },
+  {
+   "id": "left_zygomaticus_minor",
+   "latin": "Musculus zygomaticus minor sinister",
+   "english": "left zygomaticus minor",
+   "fma": "FMA46815",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.03639,
+    1.56483,
+    0.08052
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_zygomatic_bone"
+   ],
+   "attached": [
+    "left_zygomatic_bone",
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5892416,
+    "vertexCount": 173,
+    "skinOffset": 5893454,
+    "indexOffset": 5893976,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA46815"
+   ]
+  },
+  {
+   "id": "right_depressor_labii_inferioris",
+   "latin": "Musculus depressor labii inferioris dexter",
+   "english": "right depressor labii inferioris",
+   "fma": "FMA46817",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.02336,
+    1.50829,
+    0.07879
+   ],
+   "bones": [
+    "mandible"
+   ],
+   "attached": [
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5894932,
+    "vertexCount": 391,
+    "skinOffset": 5897278,
+    "indexOffset": 5898452,
+    "indexCount": 714
+   },
+   "source": [
+    "3.0:FMA46817"
+   ]
+  },
+  {
+   "id": "left_depressor_labii_inferioris",
+   "latin": "Musculus depressor labii inferioris sinister",
+   "english": "left depressor labii inferioris",
+   "fma": "FMA46818",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.01869,
+    1.50991,
+    0.08327
+   ],
+   "bones": [
+    "mandible"
+   ],
+   "attached": [
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5899880,
+    "vertexCount": 226,
+    "skinOffset": 5901236,
+    "indexOffset": 5901916,
+    "indexCount": 705
+   },
+   "source": [
+    "3.0:FMA46818"
+   ]
+  },
+  {
+   "id": "right_levator_anguli_oris",
+   "latin": "Musculus levator anguli oris dexter",
+   "english": "right levator anguli oris",
+   "fma": "FMA46823",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.02174,
+    1.55425,
+    0.08641
+   ],
+   "bones": [
+    "right_maxilla"
+   ],
+   "attached": [
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5903328,
+    "vertexCount": 362,
+    "skinOffset": 5905500,
+    "indexOffset": 5906588,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46823"
+   ]
+  },
+  {
+   "id": "left_levator_anguli_oris",
+   "latin": "Musculus levator anguli oris sinister",
+   "english": "left levator anguli oris",
+   "fma": "FMA46824",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.02196,
+    1.55511,
+    0.0857
+   ],
+   "bones": [
+    "left_inferior_nasal_concha",
+    "left_maxilla"
+   ],
+   "attached": [
+    "left_maxilla",
+    "left_inferior_nasal_concha"
+   ],
+   "mesh": {
+    "vertexOffset": 5907548,
+    "vertexCount": 387,
+    "skinOffset": 5909870,
+    "indexOffset": 5911032,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46824"
+   ]
+  },
+  {
+   "id": "right_mentalis",
+   "latin": "Musculus mentalis dexter",
+   "english": "right mentalis",
+   "fma": "FMA46826",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.008,
+    1.50096,
+    0.08997
+   ],
+   "bones": [
+    "mandible"
+   ],
+   "attached": [
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5911992,
+    "vertexCount": 258,
+    "skinOffset": 5913540,
+    "indexOffset": 5914316,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA46826"
+   ]
+  },
+  {
+   "id": "left_mentalis",
+   "latin": "Musculus mentalis sinister",
+   "english": "left mentalis",
+   "fma": "FMA46827",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.00662,
+    1.50082,
+    0.08994
+   ],
+   "bones": [
+    "mandible"
+   ],
+   "attached": [
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5915272,
+    "vertexCount": 210,
+    "skinOffset": 5916532,
+    "indexOffset": 5917164,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA46827"
+   ]
+  },
+  {
+   "id": "right_depressor_anguli_oris",
+   "latin": "Musculus depressor anguli oris dexter",
+   "english": "right depressor anguli oris",
+   "fma": "FMA46829",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.0251,
+    1.50075,
+    0.07186
+   ],
+   "bones": [
+    "mandible",
+    "right_maxilla"
+   ],
+   "attached": [
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5918120,
+    "vertexCount": 394,
+    "skinOffset": 5920484,
+    "indexOffset": 5921668,
+    "indexCount": 570
+   },
+   "source": [
+    "3.0:FMA46829"
+   ]
+  },
+  {
+   "id": "left_depressor_anguli_oris",
+   "latin": "Musculus depressor anguli oris sinister",
+   "english": "left depressor anguli oris",
+   "fma": "FMA46830",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.02369,
+    1.50392,
+    0.0742
+   ],
+   "bones": [
+    "mandible",
+    "left_maxilla"
+   ],
+   "attached": [
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5922808,
+    "vertexCount": 232,
+    "skinOffset": 5924200,
+    "indexOffset": 5924896,
+    "indexCount": 501
+   },
+   "source": [
+    "3.0:FMA46830"
+   ]
+  },
+  {
+   "id": "right_buccinator",
+   "latin": "Musculus buccinator dexter",
+   "english": "right buccinator",
+   "fma": "FMA46835",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.03106,
+    1.52923,
+    0.06919
+   ],
+   "bones": [
+    "mandible",
+    "right_maxilla",
+    "right_palatine_bone"
+   ],
+   "attached": [
+    "mandible",
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5925900,
+    "vertexCount": 140,
+    "skinOffset": 5926740,
+    "indexOffset": 5927160,
+    "indexCount": 633
+   },
+   "source": [
+    "3.0:FMA46835"
+   ]
+  },
+  {
+   "id": "left_buccinator",
+   "latin": "Musculus buccinator sinister",
+   "english": "left buccinator",
+   "fma": "FMA46836",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.0316,
+    1.53329,
+    0.06673
+   ],
+   "bones": [
+    "mandible",
+    "left_maxilla",
+    "left_palatine_bone"
+   ],
+   "attached": [
+    "mandible",
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5928428,
+    "vertexCount": 132,
+    "skinOffset": 5929220,
+    "indexOffset": 5929616,
+    "indexCount": 630
+   },
+   "source": [
+    "3.0:FMA46836"
+   ]
+  },
+  {
+   "id": "right_risorius",
+   "latin": "Musculus risorius dexter",
+   "english": "right risorius",
+   "fma": "FMA46839",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.04396,
+    1.52708,
+    0.05993
+   ],
+   "bones": [
+    "mandible",
+    "right_maxilla"
+   ],
+   "attached": [
+    "mandible",
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5930876,
+    "vertexCount": 277,
+    "skinOffset": 5932538,
+    "indexOffset": 5933372,
+    "indexCount": 483
+   },
+   "source": [
+    "3.0:FMA46839"
+   ]
+  },
+  {
+   "id": "left_risorius",
+   "latin": "Musculus risorius sinister",
+   "english": "left risorius",
+   "fma": "FMA46840",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.04246,
+    1.52817,
+    0.06004
+   ],
+   "bones": [
+    "mandible",
+    "left_maxilla"
+   ],
+   "attached": [
+    "mandible",
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5934340,
+    "vertexCount": 230,
+    "skinOffset": 5935720,
+    "indexOffset": 5936412,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA46840"
+   ]
+  },
+  {
+   "id": "orbicularis_oris",
+   "latin": "Musculus orbicularis oris",
+   "english": "orbicularis oris",
+   "fma": "FMA46841",
+   "system": "musculus",
+   "side": "",
+   "region": "cranium",
+   "center": [
+    -0.00264,
+    1.52638,
+    0.09379
+   ],
+   "bones": [
+    "mandible",
+    "left_maxilla",
+    "right_maxilla"
+   ],
+   "attached": [
+    "mandible",
+    "right_maxilla",
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 5937372,
+    "vertexCount": 705,
+    "skinOffset": 5941602,
+    "indexOffset": 5943720,
+    "indexCount": 3099
+   },
+   "source": [
+    "3.0:FMA46841"
+   ]
+  },
+  {
+   "id": "superficial_part_of_right_masseter",
+   "latin": "Musculus masseter dexter, pars superficialis",
+   "english": "superficial part of right masseter",
+   "fma": "FMA49001",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.05204,
+    1.54605,
+    0.03582
+   ],
+   "bones": [
+    "right_temporal_bone",
+    "mandible",
+    "right_zygomatic_bone"
+   ],
+   "attached": [
+    "mandible",
+    "right_temporal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5949920,
+    "vertexCount": 171,
+    "skinOffset": 5950946,
+    "indexOffset": 5951460,
+    "indexCount": 738
+   },
+   "source": [
+    "3.0:FMA49001"
+   ]
+  },
+  {
+   "id": "superficial_part_of_left_masseter",
+   "latin": "Musculus masseter sinister, pars superficialis",
+   "english": "superficial part of left masseter",
+   "fma": "FMA49002",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.0545,
+    1.55631,
+    0.03311
+   ],
+   "bones": [
+    "left_temporal_bone",
+    "mandible",
+    "left_zygomatic_bone"
+   ],
+   "attached": [
+    "left_temporal_bone",
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5952936,
+    "vertexCount": 223,
+    "skinOffset": 5954274,
+    "indexOffset": 5954944,
+    "indexCount": 720
+   },
+   "source": [
+    "3.0:FMA49002"
+   ]
+  },
+  {
+   "id": "deep_part_of_right_masseter",
+   "latin": "Musculus masseter dexter, pars profunda",
+   "english": "deep part of right masseter",
+   "fma": "FMA49004",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.05321,
+    1.55035,
+    0.0523
+   ],
+   "bones": [
+    "right_temporal_bone",
+    "mandible",
+    "right_maxilla",
+    "right_zygomatic_bone"
+   ],
+   "attached": [
+    "right_zygomatic_bone",
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 5956384,
+    "vertexCount": 431,
+    "skinOffset": 5958970,
+    "indexOffset": 5960264,
+    "indexCount": 1014
+   },
+   "source": [
+    "3.0:FMA49004"
+   ]
+  },
+  {
+   "id": "deep_part_of_left_masseter",
+   "latin": "Musculus masseter sinister, pars profunda",
+   "english": "deep part of left masseter",
+   "fma": "FMA49005",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.05153,
+    1.54808,
+    0.04892
+   ],
+   "bones": [
+    "left_temporal_bone",
+    "mandible",
+    "left_maxilla",
+    "left_zygomatic_bone"
+   ],
+   "attached": [
+    "left_zygomatic_bone",
+    "mandible",
+    "left_temporal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5962292,
+    "vertexCount": 418,
+    "skinOffset": 5964800,
+    "indexOffset": 5966056,
+    "indexCount": 1014
+   },
+   "source": [
+    "3.0:FMA49005"
+   ]
+  },
+  {
+   "id": "right_temporalis",
+   "latin": "Musculus temporalis dexter",
+   "english": "right temporalis",
+   "fma": "FMA49007",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.05877,
+    1.59719,
+    0.02755
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "right_parietal_bone",
+    "right_temporal_bone",
+    "mandible",
+    "right_zygomatic_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "right_temporal_bone",
+    "mandible",
+    "right_parietal_bone",
+    "frontal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 5968084,
+    "vertexCount": 2703,
+    "skinOffset": 5984302,
+    "indexOffset": 5992412,
+    "indexCount": 7650
+   },
+   "source": [
+    "3.0:FMA49007"
+   ]
+  },
+  {
+   "id": "left_temporalis",
+   "latin": "Musculus temporalis sinister",
+   "english": "left temporalis",
+   "fma": "FMA49008",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.05976,
+    1.60417,
+    0.02104
+   ],
+   "bones": [
+    "occipital_bone",
+    "sphenoid_bone",
+    "left_parietal_bone",
+    "left_temporal_bone",
+    "mandible",
+    "left_zygomatic_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "left_parietal_bone",
+    "left_temporal_bone",
+    "mandible",
+    "frontal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6007712,
+    "vertexCount": 2309,
+    "skinOffset": 6021566,
+    "indexOffset": 6028496,
+    "indexCount": 7653
+   },
+   "source": [
+    "3.0:FMA49008"
+   ]
+  },
+  {
+   "id": "right_medial_pterygoid",
+   "latin": "Musculus pterygoideus medialis dexter",
+   "english": "right medial pterygoid",
+   "fma": "FMA49012",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.02716,
+    1.53989,
+    0.03315
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "mandible",
+    "right_maxilla",
+    "right_palatine_bone"
+   ],
+   "attached": [
+    "mandible",
+    "sphenoid_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6043804,
+    "vertexCount": 234,
+    "skinOffset": 6045208,
+    "indexOffset": 6045912,
+    "indexCount": 534
+   },
+   "source": [
+    "3.0:FMA49012"
+   ]
+  },
+  {
+   "id": "left_medial_pterygoid",
+   "latin": "Musculus pterygoideus medialis sinister",
+   "english": "left medial pterygoid",
+   "fma": "FMA49013",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.03052,
+    1.54301,
+    0.03388
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "mandible",
+    "left_maxilla",
+    "left_palatine_bone"
+   ],
+   "attached": [
+    "mandible",
+    "sphenoid_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6046980,
+    "vertexCount": 225,
+    "skinOffset": 6048330,
+    "indexOffset": 6049008,
+    "indexCount": 525
+   },
+   "source": [
+    "3.0:FMA49013"
+   ]
+  },
+  {
+   "id": "lower_head_of_right_lateral_pterygoid",
+   "latin": "Musculus pterygoideus lateralis dexter, caput inferius",
+   "english": "lower head of right lateral pterygoid",
+   "fma": "FMA49022",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.0311,
+    1.56144,
+    0.03458
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "right_temporal_bone",
+    "mandible"
+   ],
+   "attached": [
+    "sphenoid_bone",
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 6050060,
+    "vertexCount": 292,
+    "skinOffset": 6051812,
+    "indexOffset": 6052688,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA49022"
+   ]
+  },
+  {
+   "id": "lower_head_of_left_lateral_pterygoid",
+   "latin": "Musculus pterygoideus lateralis sinister, caput inferius",
+   "english": "lower head of left lateral pterygoid",
+   "fma": "FMA49023",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.03161,
+    1.56558,
+    0.03087
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "left_temporal_bone",
+    "mandible"
+   ],
+   "attached": [
+    "sphenoid_bone",
+    "mandible",
+    "left_temporal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6053648,
+    "vertexCount": 231,
+    "skinOffset": 6055034,
+    "indexOffset": 6055728,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA49023"
+   ]
+  },
+  {
+   "id": "upper_head_of_right_lateral_pterygoid",
+   "latin": "Musculus pterygoideus lateralis dexter, caput superius",
+   "english": "upper head of right lateral pterygoid",
+   "fma": "FMA49024",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.0354,
+    1.57415,
+    0.02818
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "right_temporal_bone",
+    "mandible"
+   ],
+   "attached": [
+    "sphenoid_bone",
+    "right_temporal_bone",
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 6056688,
+    "vertexCount": 133,
+    "skinOffset": 6057486,
+    "indexOffset": 6057888,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA49024"
+   ]
+  },
+  {
+   "id": "upper_head_of_left_lateral_pterygoid",
+   "latin": "Musculus pterygoideus lateralis sinister, caput superius",
+   "english": "upper head of left lateral pterygoid",
+   "fma": "FMA49025",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.03503,
+    1.57456,
+    0.027
+   ],
+   "bones": [
+    "sphenoid_bone",
+    "left_temporal_bone",
+    "mandible"
+   ],
+   "attached": [
+    "sphenoid_bone",
+    "left_temporal_bone",
+    "mandible"
+   ],
+   "mesh": {
+    "vertexOffset": 6058848,
+    "vertexCount": 135,
+    "skinOffset": 6059658,
+    "indexOffset": 6060064,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA49025"
+   ]
+  },
+  {
+   "id": "right_extensor_digitorum_brevis",
+   "latin": "Musculus extensor digitorum brevis dexter",
+   "english": "right extensor digitorum brevis",
+   "fma": "FMA51142",
+   "system": "musculus",
+   "side": "right",
+   "region": "membrum inferius",
+   "center": [
+    -0.11521,
+    0.03513,
+    0.05996
+   ],
+   "bones": [
+    "right_talus",
+    "right_calcaneus",
+    "navicular_bone_of_right_foot",
+    "right_cuboid_bone",
+    "right_intermediate_cuneiform_bone",
+    "right_lateral_cuneiform_bone",
+    "right_second_metatarsal_bone",
+    "right_third_metatarsal_bone",
+    "right_fourth_metatarsal_bone",
+    "proximal_phalanx_of_right_fourth_toe",
+    "proximal_phalanx_of_right_second_toe",
+    "proximal_phalanx_of_right_third_toe",
+    "middle_phalanx_of_right_fourth_toe",
+    "middle_phalanx_of_right_second_toe",
+    "middle_phalanx_of_right_third_toe"
+   ],
+   "attached": [
+    "right_second_metatarsal_bone",
+    "right_lateral_cuneiform_bone",
+    "right_third_metatarsal_bone",
+    "right_cuboid_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6061020,
+    "vertexCount": 693,
+    "skinOffset": 6065178,
+    "indexOffset": 6067260,
+    "indexCount": 2934
+   },
+   "source": [
+    "3.0:FMA51142"
+   ]
+  },
+  {
+   "id": "left_extensor_digitorum_brevis",
+   "latin": "Musculus extensor digitorum brevis sinister",
+   "english": "left extensor digitorum brevis",
+   "fma": "FMA51143",
+   "system": "musculus",
+   "side": "left",
+   "region": "membrum inferius",
+   "center": [
+    0.11485,
+    0.03508,
+    0.05736
+   ],
+   "bones": [
+    "left_talus",
+    "left_calcaneus",
+    "navicular_bone_of_left_foot",
+    "left_cuboid_bone",
+    "left_intermediate_cuneiform_bone",
+    "left_lateral_cuneiform_bone",
+    "left_second_metatarsal_bone",
+    "left_third_metatarsal_bone",
+    "left_fourth_metatarsal_bone",
+    "proximal_phalanx_of_left_fourth_toe",
+    "proximal_phalanx_of_left_second_toe",
+    "proximal_phalanx_of_left_third_toe",
+    "middle_phalanx_of_left_fourth_toe",
+    "middle_phalanx_of_left_second_toe",
+    "middle_phalanx_of_left_third_toe"
+   ],
+   "attached": [
+    "left_third_metatarsal_bone",
+    "left_second_metatarsal_bone",
+    "left_cuboid_bone",
+    "left_calcaneus"
+   ],
+   "mesh": {
+    "vertexOffset": 6073128,
+    "vertexCount": 507,
+    "skinOffset": 6076170,
+    "indexOffset": 6077692,
+    "indexCount": 2349
+   },
+   "source": [
+    "3.0:FMA51143"
+   ]
+  },
+  {
+   "id": "right_nasalis",
+   "latin": "Musculus nasalis dexter",
+   "english": "right nasalis",
+   "fma": "FMA55606",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.01056,
+    1.57695,
+    0.09913
+   ],
+   "bones": [
+    "left_nasal_bone",
+    "right_maxilla",
+    "right_lacrimal_bone",
+    "right_nasal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "right_maxilla",
+    "right_nasal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6082392,
+    "vertexCount": 170,
+    "skinOffset": 6083412,
+    "indexOffset": 6083924,
+    "indexCount": 603
+   },
+   "source": [
+    "3.0:FMA55606"
+   ]
+  },
+  {
+   "id": "left_nasalis",
+   "latin": "Musculus nasalis sinister",
+   "english": "left nasalis",
+   "fma": "FMA55607",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.00839,
+    1.57743,
+    0.10092
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_lacrimal_bone",
+    "left_nasal_bone",
+    "right_nasal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "left_maxilla",
+    "left_nasal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6085132,
+    "vertexCount": 144,
+    "skinOffset": 6085996,
+    "indexOffset": 6086428,
+    "indexCount": 525
+   },
+   "source": [
+    "3.0:FMA55607"
+   ]
+  },
+  {
+   "id": "right_depressor_septi_nasi",
+   "latin": "Musculus depressor septi nasi dexter",
+   "english": "right depressor septi nasi",
+   "fma": "FMA55608",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.00608,
+    1.54323,
+    0.09816
+   ],
+   "bones": [
+    "left_maxilla",
+    "right_maxilla"
+   ],
+   "attached": [
+    "right_maxilla",
+    "left_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 6087480,
+    "vertexCount": 179,
+    "skinOffset": 6088554,
+    "indexOffset": 6089092,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA55608"
+   ]
+  },
+  {
+   "id": "left_depressor_septi_nasi",
+   "latin": "Musculus depressor septi nasi sinister",
+   "english": "left depressor septi nasi",
+   "fma": "FMA55609",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.00711,
+    1.54296,
+    0.09806
+   ],
+   "bones": [
+    "left_maxilla",
+    "right_maxilla"
+   ],
+   "attached": [
+    "left_maxilla",
+    "right_maxilla"
+   ],
+   "mesh": {
+    "vertexOffset": 6090052,
+    "vertexCount": 153,
+    "skinOffset": 6090970,
+    "indexOffset": 6091432,
+    "indexCount": 477
+   },
+   "source": [
+    "3.0:FMA55609"
+   ]
+  },
+  {
+   "id": "right_procerus",
+   "latin": "Musculus procerus dexter",
+   "english": "right procerus",
+   "fma": "FMA55610",
+   "system": "musculus",
+   "side": "right",
+   "region": "cranium",
+   "center": [
+    -0.01176,
+    1.6162,
+    0.09721
+   ],
+   "bones": [
+    "left_nasal_bone",
+    "right_maxilla",
+    "right_nasal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "frontal_bone",
+    "right_nasal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6092388,
+    "vertexCount": 183,
+    "skinOffset": 6093486,
+    "indexOffset": 6094036,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA55610"
+   ]
+  },
+  {
+   "id": "left_procerus",
+   "latin": "Musculus procerus sinister",
+   "english": "left procerus",
+   "fma": "FMA55611",
+   "system": "musculus",
+   "side": "left",
+   "region": "cranium",
+   "center": [
+    0.01236,
+    1.61598,
+    0.09686
+   ],
+   "bones": [
+    "left_maxilla",
+    "left_nasal_bone",
+    "right_nasal_bone",
+    "frontal_bone"
+   ],
+   "attached": [
+    "frontal_bone",
+    "left_nasal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6094996,
+    "vertexCount": 248,
+    "skinOffset": 6096484,
+    "indexOffset": 6097228,
+    "indexCount": 480
+   },
+   "source": [
+    "3.0:FMA55611"
+   ]
+  },
+  {
+   "id": "set_of_dorsal_interossei_of_right_foot",
+   "latin": "Musculi interossei dorsales pedis dextri",
+   "english": "set of dorsal interossei of right foot",
+   "fma": "FMA74140",
+   "system": "musculus",
+   "side": "right",
+   "region": "membrum inferius",
+   "center": [
+    -0.11463,
+    0.02703,
+    0.07424
+   ],
+   "bones": [
+    "right_medial_cuneiform_bone",
+    "right_first_metatarsal_bone",
+    "right_second_metatarsal_bone",
+    "right_third_metatarsal_bone",
+    "right_fourth_metatarsal_bone",
+    "right_fifth_metatarsal_bone",
+    "proximal_phalanx_of_right_second_toe",
+    "proximal_phalanx_of_right_third_toe",
+    "proximal_phalanx_of_right_big_toe"
+   ],
+   "attached": [
+    "right_second_metatarsal_bone",
+    "right_third_metatarsal_bone",
+    "right_fourth_metatarsal_bone",
+    "right_first_metatarsal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6098188,
+    "vertexCount": 507,
+    "skinOffset": 6101230,
+    "indexOffset": 6102752,
+    "indexCount": 1641
+   },
+   "source": [
+    "3.0:FMA74140"
+   ]
+  },
+  {
+   "id": "set_of_dorsal_interossei_of_left_foot",
+   "latin": "Musculi interossei dorsales pedis sinistri",
+   "english": "set of dorsal interossei of left foot",
+   "fma": "FMA74141",
+   "system": "musculus",
+   "side": "left",
+   "region": "membrum inferius",
+   "center": [
+    0.11591,
+    0.0274,
+    0.07037
+   ],
+   "bones": [
+    "left_medial_cuneiform_bone",
+    "left_first_metatarsal_bone",
+    "left_second_metatarsal_bone",
+    "left_third_metatarsal_bone",
+    "left_fourth_metatarsal_bone",
+    "left_fifth_metatarsal_bone",
+    "proximal_phalanx_of_left_second_toe",
+    "proximal_phalanx_of_left_third_toe"
+   ],
+   "attached": [
+    "left_second_metatarsal_bone",
+    "left_third_metatarsal_bone",
+    "left_fourth_metatarsal_bone",
+    "left_fifth_metatarsal_bone"
+   ],
+   "mesh": {
+    "vertexOffset": 6106036,
+    "vertexCount": 531,
+    "skinOffset": 6109222,
+    "indexOffset": 6110816,
+    "indexCount": 1851
+   },
+   "source": [
+    "3.0:FMA74141"
    ]
   }
  ]
