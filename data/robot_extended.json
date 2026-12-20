@@ -1,0 +1,1714 @@
+{
+ "about": "Расширенная кинематическая схема человекообразного робота по skeleton26 (tools/robot_extended.py), 33 степени свободы. Оси: X — влево, Y — вверх, Z — вперёд, метры, пол Y = 0. Цепи: таз → бедро → голень → стопа → пальцы; таз → корпус (поясница) → голова (шея); корпус → плечо → предплечье → кисть → пальцы. requirement — требования к приводу (docs/ROBOT_DYNAMICS.md, docs/ROBOT_MOTIONS.md), 0 — не определено.",
+ "geometry": {
+  "pelvisHalfWidth": 0.08743,
+  "thigh": 0.41243,
+  "shank": 0.40873,
+  "ankleHeight": 0.06077,
+  "hipHeight": 0.88193,
+  "sole": {
+   "heel": -0.05226,
+   "toe": 0.17033,
+   "medial": -0.01548,
+   "lateral": 0.06653,
+   "length": 0.22258,
+   "width": 0.08201
+  },
+  "shoulder": [
+   0.16113,
+   1.38536,
+   0.0
+  ],
+  "upperArm": 0.26783,
+  "forearm": 0.25171,
+  "hand": 0.17547,
+  "neck": [
+   0.0,
+   1.55001,
+   -0.0075
+  ],
+  "headTop": 1.70718,
+  "footHeel": [
+   0.08281,
+   0.02427,
+   -0.05226
+  ],
+  "footToe": [
+   0.08281,
+   0.00236,
+   0.17028
+  ],
+  "ballOffset": 0.10707,
+  "waist": [
+   0.0,
+   1.04621,
+   -0.01805
+  ],
+  "xiphoidHeight": 1.23492,
+  "met3": 0.09123,
+  "fingers": 0.08424,
+  "mtp": [
+   0.11338,
+   0.00932,
+   0.10507
+  ],
+  "toes": 0.06521
+ },
+ "human": {
+  "hip": [
+   0.08743,
+   0.88151,
+   -2e-05
+  ],
+  "knee": [
+   0.07872,
+   0.46918,
+   -0.00295
+  ],
+  "ankle": [
+   0.06312,
+   0.06077,
+   0.0011
+  ],
+  "subtalar": [
+   0.07013,
+   0.04624,
+   -0.00993
+  ],
+  "shoulder": [
+   0.16113,
+   1.38494,
+   -0.0033
+  ],
+  "elbow": [
+   0.20671,
+   1.12122,
+   -0.01373
+  ],
+  "wrist": [
+   0.25636,
+   0.87956,
+   0.0362
+  ],
+  "fingertip": [
+   0.27635,
+   0.72384,
+   0.11456
+  ],
+  "heel": [
+   0.06428,
+   0.02427,
+   -0.05473
+  ],
+  "toe": [
+   0.1384,
+   0.00236,
+   0.1551
+  ],
+  "toeOutDeg": 19.45517,
+  "height": 1.7067
+ },
+ "joints": [
+  {
+   "number": 1,
+   "name": "left_hip_yaw",
+   "side": "left",
+   "limb": "leg",
+   "motion": "тазобедренный: поворот внутрь / наружу",
+   "human": "Articulatio coxae — rotatio",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -45,
+    40
+   ],
+   "limitsDeg": [
+    -45,
+    40
+   ],
+   "position": [
+    0.08743,
+    0.88193,
+    0.0
+   ],
+   "chainIndex": 1,
+   "requirement": {
+    "torqueNm": 72,
+    "speedRadS": 0,
+    "source": "бег (ROBOT_DYNAMICS.md)"
+   }
+  },
+  {
+   "number": 2,
+   "name": "left_hip_roll",
+   "side": "left",
+   "limb": "leg",
+   "motion": "тазобедренный: отведение / приведение",
+   "human": "Articulatio coxae — abductio",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "humanAxis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -20,
+    45
+   ],
+   "limitsDeg": [
+    -20,
+    45
+   ],
+   "position": [
+    0.08743,
+    0.88193,
+    0.0
+   ],
+   "chainIndex": 2,
+   "requirement": {
+    "torqueNm": 233,
+    "speedRadS": 0,
+    "source": "бег"
+   }
+  },
+  {
+   "number": 3,
+   "name": "left_hip_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "тазобедренный: сгибание / разгибание",
+   "human": "Articulatio coxae — flexio",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    120
+   ],
+   "limitsDeg": [
+    -30,
+    120
+   ],
+   "position": [
+    0.08743,
+    0.88193,
+    0.0
+   ],
+   "chainIndex": 3,
+   "requirement": {
+    "torqueNm": 317,
+    "speedRadS": 14,
+    "source": "бег; группировка в сальто за 0,3 с (ROBOT_MOTIONS.md)"
+   }
+  },
+  {
+   "number": 4,
+   "name": "left_knee_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "коленный: сгибание",
+   "human": "Articulatio genus — flexio (ось надмыщелков бедра)",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.99078,
+    -0.10632,
+    0.08402
+   ],
+   "axisDeviationDeg": 7.8,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    140
+   ],
+   "limitsDeg": [
+    0,
+    140
+   ],
+   "position": [
+    0.08743,
+    0.4695,
+    0.0
+   ],
+   "chainIndex": 4,
+   "requirement": {
+    "torqueNm": 252,
+    "speedRadS": 33,
+    "source": "бег, прыжок; скорость — удар по мячу"
+   }
+  },
+  {
+   "number": 5,
+   "name": "left_ankle_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "голеностопный: тыльное / подошвенное сгибание",
+   "human": "Articulatio talocruralis — dorsiflexio (ось лодыжек)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.77146,
+    0.34773,
+    0.53285
+   ],
+   "axisDeviationDeg": 39.5,
+   "axisDeviationFootDeg": 25.2,
+   "humanLimitsDeg": [
+    -50,
+    20
+   ],
+   "limitsDeg": [
+    -50,
+    20
+   ],
+   "position": [
+    0.08743,
+    0.06077,
+    0.0
+   ],
+   "chainIndex": 5,
+   "requirement": {
+    "torqueNm": 283,
+    "speedRadS": 11.7,
+    "source": "бег"
+   }
+  },
+  {
+   "number": 6,
+   "name": "left_ankle_roll",
+   "side": "left",
+   "limb": "leg",
+   "motion": "голеностопный: инверсия / эверсия",
+   "human": "Articulatio subtalaris + tarsi transversa — inversio (ось Inman)",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.07244,
+    -0.66913,
+    -0.73961
+   ],
+   "axisDeviationDeg": 42.3,
+   "axisDeviationFootDeg": 47.7,
+   "humanLimitsDeg": [
+    -15,
+    35
+   ],
+   "limitsDeg": [
+    -15,
+    35
+   ],
+   "position": [
+    0.08743,
+    0.06077,
+    0.0
+   ],
+   "chainIndex": 6,
+   "requirement": {
+    "torqueNm": 44,
+    "speedRadS": 0,
+    "source": "бег"
+   }
+  },
+  {
+   "name": "left_toe_pitch",
+   "side": "left",
+   "limb": "leg",
+   "motion": "плюснефаланговые: сгибание / разгибание пальцев стопы",
+   "human": "Articulationes metatarsophalangeae — flexio (ось I пальца)",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.91811,
+    0.0,
+    -0.39631
+   ],
+   "axisDeviationDeg": 23.3,
+   "axisDeviationFootDeg": 3.9,
+   "humanLimitsDeg": [
+    -70,
+    45
+   ],
+   "limitsDeg": [
+    -70,
+    45
+   ],
+   "position": [
+    0.11338,
+    0.00932,
+    0.10507
+   ],
+   "number": 7,
+   "chainIndex": 7,
+   "requirement": {
+    "torqueNm": 14,
+    "speedRadS": 0,
+    "source": "сила сгибателей пальцев человека; нагрузку держат упор и пружина"
+   }
+  },
+  {
+   "number": 8,
+   "name": "right_hip_yaw",
+   "side": "right",
+   "limb": "leg",
+   "motion": "тазобедренный: поворот внутрь / наружу",
+   "human": "Articulatio coxae — rotatio",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -45,
+    40
+   ],
+   "limitsDeg": [
+    -45,
+    40
+   ],
+   "position": [
+    -0.08743,
+    0.88193,
+    0.0
+   ],
+   "chainIndex": 1,
+   "requirement": {
+    "torqueNm": 72,
+    "speedRadS": 0,
+    "source": "бег (ROBOT_DYNAMICS.md)"
+   }
+  },
+  {
+   "number": 9,
+   "name": "right_hip_roll",
+   "side": "right",
+   "limb": "leg",
+   "motion": "тазобедренный: отведение / приведение",
+   "human": "Articulatio coxae — abductio",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -20,
+    45
+   ],
+   "limitsDeg": [
+    -20,
+    45
+   ],
+   "position": [
+    -0.08743,
+    0.88193,
+    0.0
+   ],
+   "chainIndex": 2,
+   "requirement": {
+    "torqueNm": 233,
+    "speedRadS": 0,
+    "source": "бег"
+   }
+  },
+  {
+   "number": 10,
+   "name": "right_hip_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "тазобедренный: сгибание / разгибание",
+   "human": "Articulatio coxae — flexio",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    120
+   ],
+   "limitsDeg": [
+    -30,
+    120
+   ],
+   "position": [
+    -0.08743,
+    0.88193,
+    0.0
+   ],
+   "chainIndex": 3,
+   "requirement": {
+    "torqueNm": 317,
+    "speedRadS": 14,
+    "source": "бег; группировка в сальто за 0,3 с (ROBOT_MOTIONS.md)"
+   }
+  },
+  {
+   "number": 11,
+   "name": "right_knee_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "коленный: сгибание",
+   "human": "Articulatio genus — flexio (ось надмыщелков бедра)",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.99078,
+    0.10632,
+    -0.08402
+   ],
+   "axisDeviationDeg": 7.8,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    140
+   ],
+   "limitsDeg": [
+    0,
+    140
+   ],
+   "position": [
+    -0.08743,
+    0.4695,
+    0.0
+   ],
+   "chainIndex": 4,
+   "requirement": {
+    "torqueNm": 252,
+    "speedRadS": 33,
+    "source": "бег, прыжок; скорость — удар по мячу"
+   }
+  },
+  {
+   "number": 12,
+   "name": "right_ankle_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "голеностопный: тыльное / подошвенное сгибание",
+   "human": "Articulatio talocruralis — dorsiflexio (ось лодыжек)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.77146,
+    -0.34773,
+    -0.53285
+   ],
+   "axisDeviationDeg": 39.5,
+   "axisDeviationFootDeg": 25.2,
+   "humanLimitsDeg": [
+    -50,
+    20
+   ],
+   "limitsDeg": [
+    -50,
+    20
+   ],
+   "position": [
+    -0.08743,
+    0.06077,
+    0.0
+   ],
+   "chainIndex": 5,
+   "requirement": {
+    "torqueNm": 283,
+    "speedRadS": 11.7,
+    "source": "бег"
+   }
+  },
+  {
+   "number": 13,
+   "name": "right_ankle_roll",
+   "side": "right",
+   "limb": "leg",
+   "motion": "голеностопный: инверсия / эверсия",
+   "human": "Articulatio subtalaris + tarsi transversa — inversio (ось Inman)",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "humanAxis": [
+    0.07244,
+    0.66913,
+    0.73961
+   ],
+   "axisDeviationDeg": 42.3,
+   "axisDeviationFootDeg": 47.7,
+   "humanLimitsDeg": [
+    -15,
+    35
+   ],
+   "limitsDeg": [
+    -15,
+    35
+   ],
+   "position": [
+    -0.08743,
+    0.06077,
+    0.0
+   ],
+   "chainIndex": 6,
+   "requirement": {
+    "torqueNm": 44,
+    "speedRadS": 0,
+    "source": "бег"
+   }
+  },
+  {
+   "name": "right_toe_pitch",
+   "side": "right",
+   "limb": "leg",
+   "motion": "плюснефаланговые: сгибание / разгибание пальцев стопы",
+   "human": "Articulationes metatarsophalangeae — flexio (ось I пальца)",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.91811,
+    -0.0,
+    0.39631
+   ],
+   "axisDeviationDeg": 23.3,
+   "axisDeviationFootDeg": 3.9,
+   "humanLimitsDeg": [
+    -70,
+    45
+   ],
+   "limitsDeg": [
+    -70,
+    45
+   ],
+   "position": [
+    -0.11338,
+    0.00932,
+    0.10507
+   ],
+   "number": 14,
+   "chainIndex": 7,
+   "requirement": {
+    "torqueNm": 14,
+    "speedRadS": 0,
+    "source": "сила сгибателей пальцев человека; нагрузку держат упор и пружина"
+   }
+  },
+  {
+   "number": 15,
+   "name": "left_shoulder_pitch",
+   "side": "left",
+   "limb": "arm",
+   "motion": "плечевой: сгибание / разгибание",
+   "human": "Articulatio humeri — flexio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -60,
+    180
+   ],
+   "limitsDeg": [
+    -60,
+    180
+   ],
+   "position": [
+    0.16113,
+    1.38536,
+    0.0
+   ],
+   "chainIndex": 1,
+   "requirement": {
+    "torqueNm": 100,
+    "speedRadS": 19,
+    "source": "подтягивание; мах руками в сальто"
+   }
+  },
+  {
+   "number": 16,
+   "name": "left_shoulder_roll",
+   "side": "left",
+   "limb": "arm",
+   "motion": "плечевой: отведение / приведение",
+   "human": "Articulatio humeri — abductio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "humanAxis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    180
+   ],
+   "limitsDeg": [
+    -30,
+    180
+   ],
+   "position": [
+    0.16113,
+    1.38536,
+    0.0
+   ],
+   "chainIndex": 2,
+   "requirement": {
+    "torqueNm": 100,
+    "speedRadS": 0,
+    "source": "подтягивание широким хватом"
+   }
+  },
+  {
+   "name": "left_shoulder_yaw",
+   "side": "left",
+   "limb": "arm",
+   "motion": "плечевой: поворот внутрь / наружу",
+   "human": "Articulatio humeri — rotatio",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -90,
+    70
+   ],
+   "limitsDeg": [
+    -90,
+    70
+   ],
+   "position": [
+    0.16113,
+    1.38536,
+    0.0
+   ],
+   "number": 17,
+   "chainIndex": 3,
+   "requirement": {
+    "torqueNm": 35,
+    "speedRadS": 0,
+    "source": "наибольшая сила поворота плеча (оценка)"
+   }
+  },
+  {
+   "number": 18,
+   "name": "left_elbow_pitch",
+   "side": "left",
+   "limb": "arm",
+   "motion": "локтевой: сгибание",
+   "human": "Articulatio cubiti — flexio (ось надмыщелков плеча)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.99149,
+    -0.08037,
+    0.10245
+   ],
+   "axisDeviationDeg": 7.5,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    145
+   ],
+   "limitsDeg": [
+    0,
+    145
+   ],
+   "position": [
+    0.16113,
+    1.11753,
+    0.0
+   ],
+   "chainIndex": 4,
+   "requirement": {
+    "torqueNm": 92,
+    "speedRadS": 0,
+    "source": "подтягивание"
+   }
+  },
+  {
+   "name": "left_forearm_roll",
+   "side": "left",
+   "limb": "arm",
+   "motion": "лучелоктевые: пронация (0 — супинация)",
+   "human": "Articulationes radioulnares — pronatio",
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.07966,
+    -0.9758,
+    0.20364
+   ],
+   "axisDeviationDeg": 12.6,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    0,
+    160
+   ],
+   "limitsDeg": [
+    0,
+    160
+   ],
+   "position": [
+    0.16113,
+    1.11753,
+    0.0
+   ],
+   "number": 19,
+   "chainIndex": 5,
+   "requirement": {
+    "torqueNm": 10,
+    "speedRadS": 0,
+    "source": "отжимание"
+   }
+  },
+  {
+   "name": "left_wrist_pitch",
+   "side": "left",
+   "limb": "arm",
+   "motion": "кисть: сгибание / разгибание",
+   "human": "Articulatio radiocarpalis + mediocarpalis — flexio (орган управления carpus.flexio)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -70,
+    80
+   ],
+   "limitsDeg": [
+    -70,
+    80
+   ],
+   "position": [
+    0.16113,
+    0.86582,
+    0.0
+   ],
+   "number": 20,
+   "chainIndex": 6,
+   "requirement": {
+    "torqueNm": 30,
+    "speedRadS": 0,
+    "source": "стойка на руках, колесо; нагрузку держит упор"
+   }
+  },
+  {
+   "name": "left_hand_grip",
+   "side": "left",
+   "limb": "arm",
+   "motion": "пястно-фаланговые II–V: сгибание пальцев (хват)",
+   "human": "Articulationes metacarpophalangeae II–V — flexio (ось III пальца)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.98239,
+    -0.18683,
+    0.0
+   ],
+   "axisDeviationDeg": 10.8,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    90
+   ],
+   "limitsDeg": [
+    0,
+    90
+   ],
+   "position": [
+    0.16113,
+    0.77459,
+    0.0
+   ],
+   "number": 21,
+   "chainIndex": 7,
+   "requirement": {
+    "torqueNm": 28,
+    "speedRadS": 0,
+    "source": "хват 700 Н на кисть при плече 0,04 м (допущение)"
+   }
+  },
+  {
+   "number": 22,
+   "name": "right_shoulder_pitch",
+   "side": "right",
+   "limb": "arm",
+   "motion": "плечевой: сгибание / разгибание",
+   "human": "Articulatio humeri — flexio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -60,
+    180
+   ],
+   "limitsDeg": [
+    -60,
+    180
+   ],
+   "position": [
+    -0.16113,
+    1.38536,
+    0.0
+   ],
+   "chainIndex": 1,
+   "requirement": {
+    "torqueNm": 100,
+    "speedRadS": 19,
+    "source": "подтягивание; мах руками в сальто"
+   }
+  },
+  {
+   "number": 23,
+   "name": "right_shoulder_roll",
+   "side": "right",
+   "limb": "arm",
+   "motion": "плечевой: отведение / приведение",
+   "human": "Articulatio humeri — abductio (относительно грудины, с ритмом лопатки)",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    180
+   ],
+   "limitsDeg": [
+    -30,
+    180
+   ],
+   "position": [
+    -0.16113,
+    1.38536,
+    0.0
+   ],
+   "chainIndex": 2,
+   "requirement": {
+    "torqueNm": 100,
+    "speedRadS": 0,
+    "source": "подтягивание широким хватом"
+   }
+  },
+  {
+   "name": "right_shoulder_yaw",
+   "side": "right",
+   "limb": "arm",
+   "motion": "плечевой: поворот внутрь / наружу",
+   "human": "Articulatio humeri — rotatio",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -90,
+    70
+   ],
+   "limitsDeg": [
+    -90,
+    70
+   ],
+   "position": [
+    -0.16113,
+    1.38536,
+    0.0
+   ],
+   "number": 24,
+   "chainIndex": 3,
+   "requirement": {
+    "torqueNm": 35,
+    "speedRadS": 0,
+    "source": "наибольшая сила поворота плеча (оценка)"
+   }
+  },
+  {
+   "number": 25,
+   "name": "right_elbow_pitch",
+   "side": "right",
+   "limb": "arm",
+   "motion": "локтевой: сгибание",
+   "human": "Articulatio cubiti — flexio (ось надмыщелков плеча)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.99149,
+    0.08037,
+    -0.10245
+   ],
+   "axisDeviationDeg": 7.5,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -5,
+    145
+   ],
+   "limitsDeg": [
+    0,
+    145
+   ],
+   "position": [
+    -0.16113,
+    1.11753,
+    0.0
+   ],
+   "chainIndex": 4,
+   "requirement": {
+    "torqueNm": 92,
+    "speedRadS": 0,
+    "source": "подтягивание"
+   }
+  },
+  {
+   "name": "right_forearm_roll",
+   "side": "right",
+   "limb": "arm",
+   "motion": "лучелоктевые: пронация (0 — супинация)",
+   "human": "Articulationes radioulnares — pronatio",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.07966,
+    0.9758,
+    -0.20364
+   ],
+   "axisDeviationDeg": 12.6,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    0,
+    160
+   ],
+   "limitsDeg": [
+    0,
+    160
+   ],
+   "position": [
+    -0.16113,
+    1.11753,
+    0.0
+   ],
+   "number": 26,
+   "chainIndex": 5,
+   "requirement": {
+    "torqueNm": 10,
+    "speedRadS": 0,
+    "source": "отжимание"
+   }
+  },
+  {
+   "name": "right_wrist_pitch",
+   "side": "right",
+   "limb": "arm",
+   "motion": "кисть: сгибание / разгибание",
+   "human": "Articulatio radiocarpalis + mediocarpalis — flexio (орган управления carpus.flexio)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -70,
+    80
+   ],
+   "limitsDeg": [
+    -70,
+    80
+   ],
+   "position": [
+    -0.16113,
+    0.86582,
+    0.0
+   ],
+   "number": 27,
+   "chainIndex": 6,
+   "requirement": {
+    "torqueNm": 30,
+    "speedRadS": 0,
+    "source": "стойка на руках, колесо; нагрузку держит упор"
+   }
+  },
+  {
+   "name": "right_hand_grip",
+   "side": "right",
+   "limb": "arm",
+   "motion": "пястно-фаланговые II–V: сгибание пальцев (хват)",
+   "human": "Articulationes metacarpophalangeae II–V — flexio (ось III пальца)",
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    -0.98239,
+    0.18683,
+    -0.0
+   ],
+   "axisDeviationDeg": 10.8,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30,
+    90
+   ],
+   "limitsDeg": [
+    0,
+    90
+   ],
+   "position": [
+    -0.16113,
+    0.77459,
+    0.0
+   ],
+   "number": 28,
+   "chainIndex": 7,
+   "requirement": {
+    "torqueNm": 28,
+    "speedRadS": 0,
+    "source": "хват 700 Н на кисть при плече 0,04 м (допущение)"
+   }
+  },
+  {
+   "number": 29,
+   "name": "waist_yaw",
+   "side": "center",
+   "limb": "waist",
+   "motion": "поясничный отдел (L3–L4): поворот корпуса влево / вправо",
+   "human": "Columna thoracica + lumbalis — rotatio (17 уровней)",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -43.5,
+    43.5
+   ],
+   "limitsDeg": [
+    -43.5,
+    43.5
+   ],
+   "position": [
+    0.0,
+    1.04621,
+    -0.01805
+   ],
+   "requirement": {
+    "torqueNm": 51,
+    "speedRadS": 10,
+    "source": "разгон верхней части тела (оценка)"
+   }
+  },
+  {
+   "number": 30,
+   "name": "waist_roll",
+   "side": "center",
+   "limb": "waist",
+   "motion": "поясничный отдел: наклон корпуса влево / вправо",
+   "human": "Columna thoracica + lumbalis — inclinatio lateralis",
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "humanAxis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -36.0,
+    36.0
+   ],
+   "limitsDeg": [
+    -36.0,
+    36.0
+   ],
+   "position": [
+    0.0,
+    1.04621,
+    -0.01805
+   ],
+   "requirement": {
+    "torqueNm": 0,
+    "speedRadS": 0,
+    "source": "не определено"
+   }
+  },
+  {
+   "number": 31,
+   "name": "waist_pitch",
+   "side": "center",
+   "limb": "waist",
+   "motion": "поясничный отдел: наклон вперёд / назад",
+   "human": "Columna thoracica + lumbalis — flexio",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -30.0,
+    84.0
+   ],
+   "limitsDeg": [
+    -30.0,
+    84.0
+   ],
+   "position": [
+    0.0,
+    1.04621,
+    -0.01805
+   ],
+   "requirement": {
+    "torqueNm": 250,
+    "speedRadS": 0,
+    "source": "наибольшая сила разгибания корпуса человека"
+   }
+  },
+  {
+   "number": 32,
+   "name": "neck_yaw",
+   "side": "center",
+   "limb": "neck",
+   "motion": "шея: поворот головы влево / вправо",
+   "human": "Articulationes atlantooccipitalis, atlantoaxialis, C2–C3 … C7–T1 — rotatio",
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "humanAxis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -75.0,
+    75.0
+   ],
+   "limitsDeg": [
+    -75.0,
+    75.0
+   ],
+   "position": [
+    0.0,
+    1.55001,
+    -0.0075
+   ],
+   "requirement": {
+    "torqueNm": 10,
+    "speedRadS": 0,
+    "source": "оценка"
+   }
+  },
+  {
+   "number": 33,
+   "name": "neck_pitch",
+   "side": "center",
+   "limb": "neck",
+   "motion": "шея: наклон головы вперёд / назад",
+   "human": "те же уровни — flexio",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "humanAxis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axisDeviationDeg": 0.0,
+   "axisDeviationFootDeg": null,
+   "humanLimitsDeg": [
+    -62.0,
+    56.0
+   ],
+   "limitsDeg": [
+    -62.0,
+    56.0
+   ],
+   "position": [
+    0.0,
+    1.55001,
+    -0.0075
+   ],
+   "requirement": {
+    "torqueNm": 10,
+    "speedRadS": 0,
+    "source": "оценка"
+   }
+  }
+ ],
+ "dynamics": {
+  "about": "Человеческие звенья de Leva (1996), мужчины; туловище — три части de Leva; пальцы кисти и стопы — по доле объёма костей skeleton26. Центры масс и тензоры — в осях skeleton26 для нулевой позы, левая сторона (правая — отражение X).",
+  "bodyMass": 70.15,
+  "bodies": {
+   "pelvis": {
+    "mass": 7.8358,
+    "com": [
+     0.0,
+     0.94575,
+     0.00759
+    ],
+    "inertia": [
+     [
+      0.081115,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.073775,
+      0.001031
+     ],
+     [
+      0.0,
+      0.001031,
+      0.065234
+     ]
+    ],
+    "segment": "OMPH → MIDH (пупок — середина центров тазобедренных)"
+   },
+   "torso": {
+    "mass": 22.6514,
+    "com": [
+     0.0,
+     1.24707,
+     0.04344
+    ],
+    "inertia": [
+     [
+      0.465445,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.188381,
+      -0.021801
+     ],
+     [
+      0.0,
+      -0.021801,
+      0.369047
+     ]
+    ],
+    "segment": "SUPR → XYPH (яремная вырезка — мечевидный отросток) + XYPH → OMPH (мечевидный отросток — пупок)"
+   },
+   "head": {
+    "mass": 4.8685,
+    "com": [
+     0.0,
+     1.59627,
+     0.01228
+    ],
+    "inertia": [
+     [
+      0.022439,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.016825,
+      0.001074
+     ],
+     [
+      0.0,
+      0.001074,
+      0.024052
+     ]
+    ],
+    "segment": "VERT → MIDG (макушка — середина углов нижней челюсти)"
+   },
+   "thigh": {
+    "mass": 9.9335,
+    "com": [
+     0.08743,
+     0.71304,
+     0.0
+    ],
+    "inertia": [
+     [
+      0.182894,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.037513,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.182894
+     ]
+    ],
+    "segment": "HJC → KJC (центры тазобедренного и коленного)"
+   },
+   "shank": {
+    "mass": 3.0376,
+    "com": [
+     0.08743,
+     0.28765,
+     0.0
+    ],
+    "inertia": [
+     [
+      0.03285,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.00536,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.031322
+     ]
+    ],
+    "segment": "KJC → LMAL (центр коленного — латеральная лодыжка)"
+   },
+   "upper_arm": {
+    "mass": 1.9011,
+    "com": [
+     0.16113,
+     1.23077,
+     0.0
+    ],
+    "inertia": [
+     [
+      0.011077,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.003404,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.009868
+     ]
+    ],
+    "segment": "SJC → EJC (центры плечевого и локтевого)"
+   },
+   "forearm": {
+    "mass": 1.1364,
+    "com": [
+     0.16113,
+     1.0024,
+     0.0
+    ],
+    "inertia": [
+     [
+      0.005485,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.001054,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.005056
+     ]
+    ],
+    "segment": "EJC → WJC (центры локтевого и лучезапястного)"
+   },
+   "palm": {
+    "mass": 0.3071,
+    "com": [
+     0.16113,
+     0.81785,
+     0.0
+    ],
+    "inertia": [
+     [
+      0.000697,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.000504,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.000169
+     ]
+    ],
+    "segment": "кисть de Leva без пальцев II–V",
+    "fingerShare": 0.2823
+   },
+   "fingers": {
+    "mass": 0.1208,
+    "com": [
+     0.16113,
+     0.73247,
+     0.0
+    ],
+    "inertia": [
+     [
+      7.5e-05,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      6.8e-05,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.000136
+     ]
+    ],
+    "segment": "пальцы II–V: доля массы кисти по объёму костей, однородный брус 80 × длина × 20 мм"
+   },
+   "rearfoot": {
+    "mass": 0.8907,
+    "com": [
+     0.08039,
+     0.01541,
+     0.03875
+    ],
+    "inertia": [
+     [
+      0.0025,
+      -2.4e-05,
+      0.000213
+     ],
+     [
+      -2.4e-05,
+      0.00209,
+      0.000137
+     ],
+     [
+      0.000213,
+      0.000137,
+      0.000638
+     ]
+    ],
+    "segment": "стопа de Leva без пальцев",
+    "toeShare": 0.0732
+   },
+   "toes": {
+    "mass": 0.0704,
+    "com": [
+     0.11338,
+     0.00432,
+     0.13768
+    ],
+    "inertia": [
+     [
+      2.7e-05,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      6.4e-05,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      4.2e-05
+     ]
+    ],
+    "segment": "пальцы стопы: доля массы стопы по объёму костей, однородный брус ширина стопы × 20 мм × длина"
+   }
+  },
+  "whole": {
+   "mass": 70.151,
+   "com": [
+    0.0,
+    0.95521,
+    0.01699
+   ]
+  },
+  "check": {
+   "trunkComMinimal": [
+    0.0,
+    1.1644,
+    0.03361
+   ],
+   "trunkComExtended": [
+    0.0,
+    1.16962,
+    0.03423
+   ],
+   "wholeComMinimal": [
+    0.0,
+    0.95294,
+    0.01672
+   ]
+  }
+ }
+}
