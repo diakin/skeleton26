@@ -12,7 +12,7 @@
   </link>
   <!-- корпус: масса и инерция туловища de Leva (таз + позвоночник + грудная клетка) -->
   <link name="torso">
-    <inertial><origin xyz="0.03361 0 0.28247" rpy="0 0 0"/><mass value="30.4880"/><inertia ixx="0.967486" ixy="0.000000" ixz="-0.079886" iyy="1.122838" iyz="0.000000" izz="0.305508"/></inertial>
+    <inertial><origin xyz="0 0 0.28247" rpy="0 0 0"/><mass value="30.4880"/><inertia ixx="0.963355" ixy="0.000000" ixz="0.000000" iyy="1.107167" iyz="0.000000" izz="0.291873"/></inertial>
     <visual><origin xyz="0 0 0.25171" rpy="0 0 0"/><geometry><box size="0.16 0.262 0.403"/></geometry></visual>
   </link>
   <joint name="torso_fixed" type="fixed">

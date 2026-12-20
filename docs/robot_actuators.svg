@@ -550,7 +550,7 @@
 <text x="960" y="678.0" font-size="11.5" font-weight="bold" fill="#222222">R2</text>
 <text x="984" y="678.0" font-size="11.5" fill="#222222">поворот корпуса</text>
 <text x="1352" y="678.0" font-size="11.5" fill="#222222">waist_yaw</text>
-<text x="1460" y="678.0" font-size="11.5" fill="#222222">51</text>
+<text x="1460" y="678.0" font-size="11.5" fill="#222222">50</text>
 <text x="960" y="694.5" font-size="11.5" font-weight="bold" fill="#222222">R3</text>
 <text x="984" y="694.5" font-size="11.5" fill="#222222">поворот головы</text>
 <text x="1352" y="694.5" font-size="11.5" fill="#222222">neck_yaw</text>

@@ -80,7 +80,7 @@ REQUIREMENTS = {
     'ankle_pitch': (283, 11.7, 'бег'),
     'ankle_roll': (44, 0, 'бег'),
     'toe_pitch': (14, 0, 'сила сгибателей пальцев человека; нагрузку держат упор и пружина'),
-    'waist_yaw': (51, 10, 'разгон верхней части тела (оценка)'),
+    'waist_yaw': (50, 10, 'разгон верхней части тела (оценка)'),
     'waist_roll': (0, 0, 'не определено'),
     'waist_pitch': (250, 0, 'наибольшая сила разгибания корпуса человека'),
     'neck_yaw': (10, 0, 'оценка'),
@@ -171,7 +171,7 @@ def build():
     waist[0] = 0.0
     xiphoid = points('xiphoid_process')
     xiphoid_height = float(xiphoid[:, 1].min() + lift)
-    supr = numpy.array(old['trunk']['landmarks']['SUPR'])
+    supr = numpy.array(old['trunk']['landmarks']['SUPR на оси'])  # SUPR на вертикальной оси корпуса (docs/TRUNK_COM.md)
     midh = numpy.array(old['trunk']['landmarks']['MIDH'])
 
     def on_trunk_line(height):
