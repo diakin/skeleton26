@@ -43,6 +43,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 
 **Открыть:** скачать [web/dist/skeleton26.html](web/dist/skeleton26.html) и открыть двойным
 щелчком — без сервера и без интернета.
+В клоне репозитория то же открывает [index.html](index.html) в корне — он нужен и как главный
+файл проекта в unIDE (тип WebSite, папка — корень репозитория).
 
 ![skeleton26](docs/viewer_main.png)
 
