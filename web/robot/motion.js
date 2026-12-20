@@ -134,7 +134,7 @@ DATA.motions.forEach((item, index) => {
   option.textContent = item.title;
   select.appendChild(option);
 });
-select.addEventListener('change', () => { motion = DATA.motions[+select.value]; time = 0; describe(); });
+select.addEventListener('change', () => { motion = DATA.motions[+select.value]; time = 0; describe(); setView(currentView); });
 
 const temp = { position: new THREE.Vector3(), next: new THREE.Vector3(), quaternion: new THREE.Quaternion(), other: new THREE.Quaternion() };
 function sample(phase) {
@@ -290,7 +290,12 @@ function drawChart(phase) {
   context.fillText('опора правой', x(0.02), height - 2);
   // вертикальная реакция (вес тела)
   const weight = DATA.mass * 9.81;
-  const yWeight = (value) => bottom - value / 1.5 * (bottom - top);
+  let peakWeight = 1.5;
+  for (const frame of frames) {
+    const total = ['left', 'right'].reduce((sum, side) => sum + (frame.ground[side] ? frame.ground[side].force[1] : 0), 0) / weight;
+    peakWeight = Math.max(peakWeight, Math.ceil(total * 2) / 2);
+  }
+  const yWeight = (value) => bottom - value / peakWeight * (bottom - top);
   context.strokeStyle = '#4f8fd8';
   context.setLineDash([4, 3]);
   context.beginPath();
@@ -303,7 +308,9 @@ function drawChart(phase) {
   context.setLineDash([]);
   context.fillStyle = '#4f8fd8';
   context.fillText('реакция, вес тела', right - 96, 12);
-  for (const value of [0.5, 1, 1.5]) context.fillText(value.toFixed(1).replace('.', ','), right + 6, yWeight(value) + 4);
+  for (let value = 0.5; value <= peakWeight + 1e-6; value += peakWeight > 2 ? 1 : 0.5) {
+    context.fillText(value.toFixed(1).replace('.', ','), right + 6, yWeight(value) + 4);
+  }
   for (const [name, color, label] of SERIES) {
     context.strokeStyle = color;
     context.lineWidth = 1.6;
@@ -382,7 +389,9 @@ document.getElementById('showBones').addEventListener('change', (event) => {
   }
 });
 const VIEWS = { side: [4.2, 0.15, 0.0], front: [0.0, 0.2, 4.4], three: [3.0, 0.6, 3.0], back: [0.0, 0.2, -4.4] };
+let currentView = 'side';
 function setView(name) {
+  currentView = name;
   const center = linkGroups.pelvis.position;
   const offset = VIEWS[name];
   controls.target.set(0, 0.85, center.z);
@@ -422,4 +431,4 @@ function animate(now) {
   requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);
-window.ROBOT_VIEW = { setView, get time() { return time; }, set time(value) { time = value; }, pause() { playing = false; } };
+window.ROBOT_VIEW = { setView, select(index) { select.value = index; select.dispatchEvent(new Event('change')); }, get time() { return time; }, set time(value) { time = value; }, pause() { playing = false; } };
