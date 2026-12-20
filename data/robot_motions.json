@@ -1,9 +1,9 @@
 {
  "about": "Оценки для свободного движения (tools/robot_motions.py, docs/ROBOT_MOTIONS.md); масса тела 70.15 кг; моменты — Н·м, скорости — рад/с, мощности — Вт.",
  "backflip": {
-  "inertiaLayoutArmsUp": 14.040458998894806,
-  "inertiaStanding": 10.86243810902682,
-  "inertiaTuck": 4.049881526621425,
+  "inertiaLayoutArmsUp": 14.009644598360088,
+  "inertiaStanding": 10.831623708492103,
+  "inertiaTuck": 4.1759617752905465,
   "tuckPose": {
    "trunk": 30,
    "hip": 120,
@@ -17,43 +17,43 @@
     "takeoffSpeed": 2.62,
     "apexRise": 0.3498674821610602,
     "flightTime": 0.5341488277268094,
-    "angularMomentum": 52.155738120910584,
-    "tuckAngularVelocity": 12.87833675579666,
+    "angularMomentum": 53.58254787312041,
+    "tuckAngularVelocity": 12.831187342320046,
     "meanVerticalForceBW": 2.0682976554536188,
-    "meanLeverArm": 0.14657245596979387
+    "meanLeverArm": 0.15058219712422308
    },
    {
     "takeoffSpeed": 3.0,
     "apexRise": 0.4587155963302752,
     "flightTime": 0.6116207951070336,
-    "angularMomentum": 45.549344625595246,
-    "tuckAngularVelocity": 11.247080766729084,
+    "angularMomentum": 46.79542514252516,
+    "tuckAngularVelocity": 11.205903612292841,
     "meanVerticalForceBW": 2.223241590214067,
-    "meanLeverArm": 0.11908547218192037
+    "meanLeverArm": 0.12234325970784464
    },
    {
     "takeoffSpeed": 3.5,
     "apexRise": 0.6243628950050968,
     "flightTime": 0.7135575942915392,
-    "angularMomentum": 39.042295393367354,
-    "tuckAngularVelocity": 9.640354942910644,
+    "angularMomentum": 40.110364407878706,
+    "tuckAngularVelocity": 9.605060239108148,
     "meanVerticalForceBW": 2.4271151885830786,
-    "meanLeverArm": 0.09349927935276953
+    "meanLeverArm": 0.09605711264995828
    }
   ],
   "legsInertiaAboutHip": 4.600151903734179,
-  "upperInertiaAboutHip": 6.635635396395803,
-  "reducedInertia": 2.71675940330972,
+  "upperInertiaAboutHip": 6.585524172931002,
+  "reducedInertia": 2.7083219068353146,
   "tucking": [
    {
     "duration": 0.2,
     "peakSpeed": 20.94395102393195,
-    "hipTorquePerSide": 284.4983794336268
+    "hipTorquePerSide": 283.61480686900404
    },
    {
     "duration": 0.3,
     "peakSpeed": 13.962634015954636,
-    "hipTorquePerSide": 126.44372419272305
+    "hipTorquePerSide": 126.05102527511295
    }
   ]
  },
@@ -102,11 +102,11 @@
   }
  },
  "trunkYaw": {
-  "inertia": 0.5123436997938999,
+  "inertia": 0.4987086997938999,
   "peakSpeed": 10.0,
   "duration": 0.2,
-  "torque": 51.234369979389996,
-  "peakPower": 512.3436997939
+  "torque": 49.870869979389994,
+  "peakPower": 498.70869979389994
  },
  "landing": [
   {

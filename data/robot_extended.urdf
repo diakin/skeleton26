@@ -10,7 +10,7 @@
   <link name="base_link"/>
   <!-- таз: нижняя часть туловища de Leva (пупок — тазобедренные) -->
   <link name="pelvis">
-    <inertial><origin xyz="0.00759 0 0.06382" rpy="0 0 0"/><mass value="7.8358"/><inertia ixx="0.065234" ixy="0.000000" ixz="0.001031" iyy="0.081115" iyz="0.000000" izz="0.073775"/></inertial>
+    <inertial><origin xyz="0 0 0.06382" rpy="0 0 0"/><mass value="7.8358"/><inertia ixx="0.064203" ixy="0.000000" ixz="0.000000" iyy="0.079984" iyz="0.000000" izz="0.072866"/></inertial>
     <visual><origin xyz="0 0 0.03" rpy="0 0 0"/><geometry><box size="0.12 0.235 0.12"/></geometry></visual>
   </link>
   <joint name="pelvis_fixed" type="fixed">
@@ -23,7 +23,7 @@
     <parent link="pelvis"/><child link="waist_yaw_link"/>
     <origin xyz="-0.01805 0 0.16428" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-0.75922" upper="0.75922" effort="51" velocity="10"/>
+    <limit lower="-0.75922" upper="0.75922" effort="50" velocity="10"/>
   </joint>
   <link name="waist_roll_link"/>
   <joint name="waist_roll" type="revolute">
@@ -34,7 +34,7 @@
   </joint>
   <!-- корпус: верхняя и средняя части туловища de Leva -->
   <link name="torso">
-    <inertial><origin xyz="0.06149 0 0.20086" rpy="0 0 0"/><mass value="22.6514"/><inertia ixx="0.369047" ixy="0.000000" ixz="-0.021801" iyy="0.465445" iyz="0.000000" izz="0.188381"/></inertial>
+    <inertial><origin xyz="0.01805 0 0.20086" rpy="0 0 0"/><mass value="22.6514"/><inertia ixx="0.366454" ixy="0.000000" ixz="0.000000" iyy="0.458950" iyz="0.000000" izz="0.183196"/></inertial>
     <visual><origin xyz="0 0 0.16957" rpy="0 0 0"/><geometry><box size="0.16 0.262 0.339"/></geometry></visual>
   </link>
   <joint name="waist_pitch" type="revolute">

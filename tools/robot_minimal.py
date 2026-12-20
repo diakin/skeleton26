@@ -175,13 +175,18 @@ def dynamics(geometry, points, pivot, bones, mass):
                         'deLeva': {'massShare': table['mass'], 'comShare': table['com'], 'radii': list(table['radii'])},
                         'landmarks': landmarks}
 
-    # корпус: таз + позвоночник + грудная клетка (жёсткое звено робота)
+    # корпус: таз + позвоночник + грудная клетка (жёсткое звено робота).
+    # У de Leva концы звена — проекции ориентиров на продольную ось, центр масс задан только вдоль оси.
+    # Ось корпуса — вертикаль через MIDH; SUPR (яремная вырезка на передней поверхности грудины) проецируется
+    # на неё (docs/TRUNK_COM.md)
     mid_hip = numpy.array([0.0, hip_height, 0.0])
-    length = float(numpy.linalg.norm(suprasternale - mid_hip))
-    com = suprasternale + DE_LEVA['trunk']['com'] * (mid_hip - suprasternale)
+    suprasternale_axis = numpy.array([0.0, suprasternale[1], 0.0])
+    length = float(suprasternale_axis[1] - mid_hip[1])
+    com = suprasternale_axis + DE_LEVA['trunk']['com'] * (mid_hip - suprasternale_axis)
     moments = principal_inertia(DE_LEVA['trunk']['mass'] * mass, length, DE_LEVA['trunk']['radii'])
-    add('trunk', 'trunk', com, frame_inertia(moments, suprasternale - mid_hip, [1, 0, 0]), length,
-        {'SUPR': suprasternale.round(5).tolist(), 'MIDH': mid_hip.round(5).tolist()})
+    add('trunk', 'trunk', com, frame_inertia(moments, [0, 1, 0], [1, 0, 0]), length,
+        {'SUPR': suprasternale.round(5).tolist(), 'SUPR на оси': suprasternale_axis.round(5).tolist(),
+         'MIDH': mid_hip.round(5).tolist()})
     # голова
     length = float(numpy.linalg.norm(vertex - mid_gonion))
     com = vertex + DE_LEVA['head']['com'] * (mid_gonion - vertex)
