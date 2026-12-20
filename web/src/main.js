@@ -707,7 +707,9 @@ function updateInfo() {
       el('div', { class: 'bone-title', text: boneName(structure) }),
       el('div', { class: 'muted', text: app.language === 'latin' ? structure.english : structure.latin }),
       el('div', { class: 'meta', text: `${systemLabel[1]} · ${structure.region}` + (structure.fma ? ` · ${structure.fma}` : '') }),
-      el('div', { class: 'meta', text: `Сетка: ${SOURCES[structure.layer].label}${structure.release === '3.0' ? ' 3.0 (перенесена на скелет 4.0)' : ''}, ${SOURCES[structure.layer].license}` }),
+      el('div', { class: 'meta', text: structure.release === 'hra'
+        ? 'Сетка: Human Reference Atlas (Visible Human Male), перенесена на кости skeleton26, CC BY 4.0'
+        : `Сетка: ${SOURCES[structure.layer].label}${structure.release === '3.0' ? ' 3.0 (перенесена на скелет 4.0)' : ''}, ${SOURCES[structure.layer].license}` }),
     );
     const list = el('div', { class: 'small' }, ['Привязана к костям: ']);
     structure.attached.forEach((id, index) => { if (index) list.append(', '); list.append(softLink(id)); });

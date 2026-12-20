@@ -3,11 +3,12 @@
 skeleton26, этап 8: хрящи, связки и мышцы из BodyParts3D.
 
 Использование:
-    python3 tools/build_soft.py <каталог BodyParts3D 4.0> [<каталог BodyParts3D 3.0>]
+    python3 tools/build_soft.py <каталог BodyParts3D 4.0> [<каталог BodyParts3D 3.0> [<каталог колена HRA>]]
 
 С каталогом 3.0 в слой добавляются структуры выпуска 3.0, которых нет в 4.0 (широчайшая мышца спины,
 мышцы брюшной стенки, жевательные, мимические и др.), перенесённые на скелет 4.0 программой
-tools/bp3d30_align.py (сначала запустить её: нужен data/bp3d30_transform.json).
+tools/bp3d30_align.py (сначала запустить её: нужен data/bp3d30_transform.json). С каталогом колена
+Human Reference Atlas (два файла .glb, см. tools/hra_knee.py) добавляются мениски.
 
 Нужны data/skeleton.json и meshes/skeleton.bin (этапы 2–3). Выход:
     data/soft.json     — структуры: латинское и английское название, система, сторона, область,
@@ -102,7 +103,8 @@ LIMB = {('hand', 'right'): 'manus dextrae', ('hand', 'left'): 'manus sinistrae',
 CARTILAGE = {'cricoid cartilage': ('Cartilago cricoidea', 'f'), 'thyroid cartilage': ('Cartilago thyroidea', 'f'),
              'arytenoid cartilage': ('Cartilago arytenoidea', 'f'), 'corniculate cartilage': ('Cartilago corniculata', 'f'),
              'cuneiform cartilage': ('Cartilago cuneiformis', 'f'), 'lateral nasal cartilage': ('Cartilago nasi lateralis', 'f'),
-             'major alar cartilage': ('Cartilago alaris major', 'f'), 'septal nasal cartilage': ('Cartilago septi nasi', 'f')}
+             'major alar cartilage': ('Cartilago alaris major', 'f'), 'septal nasal cartilage': ('Cartilago septi nasi', 'f'),
+             'medial meniscus': ('Meniscus medialis', 'm'), 'lateral meniscus': ('Meniscus lateralis', 'm')}
 LIGAMENT = {'interosseous membrane of forearm': ('Membrana interossea antebrachii', 'f'),
             'interosseous membrane of leg': ('Membrana interossea cruris', 'f'),
             'flexor retinaculum of wrist': ('Retinaculum musculorum flexorum manus', 'n'),
@@ -420,6 +422,14 @@ def main():
     structures = select_structures(root, boneMeshes)
     if len(sys.argv) > 2:
         structures += structures_30(root, sys.argv[2], structures)
+    if len(sys.argv) > 3:
+        import hra_knee
+        for item in hra_knee.menisci(root, sys.argv[3]):
+            # мениски прикреплены рогами к большеберцовой кости и при сгибании идут с ней; привязка и к бедру
+            # тянула бы задние части менисков вслед за мыщелками
+            structures.append({'system': 'cartilago', 'fma': '', 'english': item['english'], 'meshes': [item['source']],
+                               'raw': (item['vertices'] * 1000.0, item['faces']),
+                               'bindTo': [item['english'].split()[0] + '_tibia']})
     out = bytearray()
     records = []
     unsure = []
@@ -477,6 +487,8 @@ def main():
         # и кости на пути между местами прикрепления по дереву скелета: портняжная мышца (таз →
         # большеберцовая) лежит над бедренной, её середина должна идти с бедром
         allowed = with_paths(allowed, parentIndex)
+        if structure.get('bindTo'):
+            allowed = [indexOf[bone] for bone in structure['bindTo']]
         boneDistance = numpy.stack([boneTrees[bone].query(vertices)[0] for bone in allowed], axis=1)
         order = numpy.argsort(boneDistance, axis=1)
         rows = numpy.arange(len(vertices))
@@ -538,6 +550,9 @@ def main():
     if len(sys.argv) > 2:
         origin = ('BodyParts3D 4.0 и 3.0 (CC BY 4.0) — сетки; привязка и названия — skeleton26 (CC0); структуры 3.0 '
                   'перенесены на скелет 4.0 (tools/bp3d30_align.py), у них source — «3.0:FMA…»')
+    if len(sys.argv) > 3:
+        origin += ('; мениски — Human Reference Atlas, колено Visible Human Male (CC BY 4.0), перенесены на кости '
+                   'skeleton26 (tools/hra_knee.py), у них source — «HRA:…»')
     summary = {'source': origin,
                'unit': UNIT, 'meshFile': 'meshes/soft.bin', 'structures': records}
     with open(os.path.join(REPO, 'data', 'soft.json'), 'w') as target:

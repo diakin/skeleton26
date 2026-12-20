@@ -18,6 +18,23 @@
   (https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/; лицензия CC BY 4.0 — README_e.html
   этого выпуска, раздел 3.1). Сетки перенесены на скелет 4.0 (`tools/bp3d30_align.py`), у них в
   `data/soft.json` поле `source` начинается с `3.0:`.
+
+## Human Reference Atlas
+
+Мениски коленного сустава (4 структуры в `data/soft.json` и `meshes/soft.bin`, поле `source`
+начинается с `HRA:`) — производные эталонного органа «knee» (мужское левое и правое колено, v1.2)
+библиотеки эталонных объектов 3D Human Reference Atlas, построенного по Visible Human Male
+(National Library of Medicine).
+
+> HuBMAP CCF 3D Reference Object Library, Human Reference Atlas (https://humanatlas.io/3d-reference-library), licensed under CC BY 4.0.
+
+- Лицензия: CC BY 4.0, https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html
+  (раздел License).
+- Файлы: https://cdn.humanatlas.io/digital-objects/ref-organ/knee-male-left/v1.2/assets/3d-vh-m-knee-l.glb,
+  https://cdn.humanatlas.io/digital-objects/ref-organ/knee-male-right/v1.2/assets/3d-vh-m-knee-r.glb
+- Изменения в проекте: из файла взят только мениск; он перенесён на кости BodyParts3D
+  (`tools/hra_knee.py`), разделён на медиальный и латеральный, вершины, попавшие внутрь
+  большеберцовой кости, вынесены на её поверхность, сетка упрощена и привязана к большеберцовой кости.
 - Изменения в проекте: выбраны кости, части одной кости сведены вместе, сетки упрощены и
   переведены в оси сегментов скелета.
 
