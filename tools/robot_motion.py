@@ -1,0 +1,869 @@
+"""Движения расширенной схемы робота (33 степени свободы): кинематика и обратная динамика.
+
+Движение задаётся следами стоп и позой таза; суставы ног находятся обратной кинематикой (стопа в опоре
+не скользит), остальные суставы заданы функциями фазы. Обратная динамика (Pinocchio, RNEA) даёт моменты
+во всех суставах; реакция опоры распределена между стопами по фазе шага (в двойной опоре — плавная
+передача веса), точка приложения на стопе — из условия равновесия. Если центр давления уходит вперёд
+головок плюсневых костей, реакция приложена к пальцам — тогда работает привод пальцев.
+
+Пока одно движение: ходьба 0,93 м/с.
+
+Использование: python3 tools/robot_motion.py
+Выход: data/robot_motion.json (для страницы web/dist/robot_motion.html)
+"""
+import json
+import math
+import os
+import sys
+
+import numpy
+import pinocchio as pin
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.join(HERE, '..')
+sys.path.insert(0, HERE)
+from robot_actuators_figure import LINEAR  # noqa: E402
+
+SIDES = ('left', 'right')
+VISUAL_LINKS = ['pelvis', 'torso', 'head'] + [f'{side}_{name}' for side in SIDES for name in
+                                               ('thigh', 'shank', 'foot', 'toes', 'upper_arm', 'forearm', 'palm', 'fingers')]
+ROS_TO_SKELETON = numpy.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]])  # (x вперёд, y влево, z вверх) -> (X, Y, Z)
+
+
+def smooth(value):
+    """Плавный переход 0 -> 1 с нулевыми первой и второй производными на концах."""
+    value = min(max(value, 0.0), 1.0)
+    return value ** 3 * (10 - 15 * value + 6 * value ** 2)
+
+
+def rotation_y(angle):
+    cos, sin = math.cos(angle), math.sin(angle)
+    return numpy.array([[cos, 0.0, sin], [0.0, 1.0, 0.0], [-sin, 0.0, cos]])
+
+
+def rotation_rpy(roll, pitch, yaw):
+    return pin.rpy.rpyToMatrix(roll, pitch, yaw)
+
+
+# ---------------------------------------------------------------- тело для рисования
+
+def body_geometry(scheme):
+    """Примитивы костей и точки приводов в нулевой позе (оси skeleton26, левая сторона; правая — отражение X)."""
+    geometry = scheme['geometry']
+    half, hip_y = geometry['pelvisHalfWidth'], geometry['hipHeight']
+    knee_y = geometry['ankleHeight'] + geometry['shank']
+    ankle_y = geometry['ankleHeight']
+    shoulder_x, shoulder_y = geometry['shoulder'][0], geometry['shoulder'][1]
+    elbow_y = shoulder_y - geometry['upperArm']
+    wrist_y = elbow_y - geometry['forearm']
+    mcp_y = wrist_y - geometry['met3']
+    tip_y = mcp_y - geometry['fingers']
+    mtp = geometry['mtp']
+    heel_z = geometry['sole']['heel']
+    toe_z = geometry['sole']['toe']
+    waist = geometry['waist']
+    neck = geometry['neck']
+    hip = [half, hip_y, 0.0]
+    knee = [half, knee_y, 0.0]
+    ankle = [half, ankle_y, 0.0]
+    shoulder = [shoulder_x, shoulder_y, 0.0]
+    elbow = [shoulder_x, elbow_y, 0.0]
+    wrist = [shoulder_x, wrist_y, 0.0]
+    # примитивы: ('capsule', a, b, радиус) | ('ellipsoid', центр, радиусы) | ('box', центр, размеры) | ('sphere', центр, r)
+    center = {
+        'pelvis': [('capsule', [0.14, hip_y + 0.12, -0.01], [0.045, hip_y + 0.10, -0.085], 0.012),
+                   ('capsule', [0.14, hip_y + 0.12, -0.01], [0.12, hip_y + 0.06, 0.05], 0.012),
+                   ('capsule', [0.12, hip_y + 0.06, 0.05], [0.02, hip_y - 0.05, 0.05], 0.011),
+                   ('capsule', [0.02, hip_y - 0.05, 0.05], [0.06, hip_y - 0.08, -0.03], 0.011),
+                   ('capsule', [0.06, hip_y - 0.08, -0.03], [half, hip_y - 0.02, -0.01], 0.012),
+                   ('sphere', [half, hip_y, 0.0], 0.026)],
+        'torso': [('capsule', waist, [0.0, 1.20, -0.05], 0.02), ('capsule', [0.0, 1.20, -0.05], [0.0, 1.38, -0.06], 0.018),
+                  ('capsule', [0.0, 1.38, -0.06], neck, 0.014),
+                  ('ellipsoid', [0.0, 1.275, 0.015], [0.135, 0.165, 0.105]),
+                  ('capsule', [0.02, 1.43, 0.06], [0.175, 1.435, 0.0], 0.008),
+                  ('box', [0.09, 1.33, -0.085], [0.09, 0.13, 0.012]),
+                  ('sphere', shoulder, 0.024)],
+        'head': [('ellipsoid', [0.0, neck[1] + 0.1, 0.02], [0.075, 0.105, 0.095]),
+                 ('capsule', [0.0, neck[1] + 0.03, 0.06], [0.0, neck[1] + 0.03, 0.10], 0.025)],
+    }
+    limbs = {
+        'thigh': [('capsule', hip, knee, 0.017), ('capsule', hip, [half + 0.05, hip_y - 0.015, 0.0], 0.013),
+                  ('sphere', [half, knee_y + 0.005, 0.045], 0.018)],
+        'shank': [('capsule', knee, ankle, 0.015), ('capsule', [half + 0.035, knee_y - 0.02, -0.01],
+                                                     [half + 0.035, ankle_y - 0.005, -0.01], 0.007)],
+        'foot': [('capsule', [half, ankle_y, 0.0], [half - 0.005, 0.025, heel_z + 0.02], 0.022),
+                 ('capsule', [half - 0.005, 0.025, heel_z + 0.02], [mtp[0] - 0.01, 0.018, mtp[2]], 0.02),
+                 ('capsule', [half, ankle_y, 0.0], [mtp[0] - 0.01, 0.018, mtp[2]], 0.02),
+                 ('capsule', [half - 0.03, 0.02, mtp[2] - 0.01], [half + 0.04, 0.018, mtp[2] - 0.01], 0.014)],
+        'toes': [('capsule', [half - 0.025, 0.012, mtp[2] + 0.005], [half - 0.025, 0.010, toe_z - 0.012], 0.012),
+                 ('capsule', [half + 0.035, 0.010, mtp[2] + 0.002], [half + 0.035, 0.008, toe_z - 0.04], 0.009)],
+        'upper_arm': [('capsule', shoulder, elbow, 0.015)],
+        'forearm': [('capsule', elbow, wrist, 0.012), ('capsule', [shoulder_x - 0.02, elbow_y, -0.01],
+                                                         [shoulder_x - 0.018, wrist_y, 0.0], 0.008)],
+        'palm': [('box', [shoulder_x, (wrist_y + mcp_y) / 2, 0.0], [0.072, geometry['met3'], 0.022])],
+        'fingers': [('box', [shoulder_x, (mcp_y + tip_y) / 2, 0.0], [0.068, geometry['fingers'], 0.016])],
+    }
+    # приводы: (номер, сустав без стороны, знак момента, сторона или 'both', [(звено, точка)...]):
+    # точки — начало корпуса, конец корпуса, блоки..., место крепления
+    lin = {number: (number, name, joint) for number, name, joint, _, _ in LINEAR}
+    def pt(link, xyz):
+        return [link, list(xyz)]
+    leg = [
+        (1, 'hip_pitch', 1, [pt('pelvis', [0.06, hip_y + 0.15, -0.01]), pt('pelvis', [0.08, hip_y + 0.05, 0.04]),
+                             pt('pelvis', [0.085, hip_y - 0.02, 0.055]), pt('thigh', [0.09, hip_y - 0.055, 0.015])]),
+        (2, 'hip_pitch', -1, [pt('pelvis', [0.07, hip_y + 0.10, -0.10]), pt('pelvis', [0.09, hip_y - 0.03, -0.095]),
+                              pt('thigh', [0.10, hip_y - 0.09, -0.02])]),
+        (3, 'knee_pitch', -1, [pt('thigh', [half, hip_y - 0.06, 0.045]), pt('thigh', [half, knee_y + 0.09, 0.045]),
+                               pt('thigh', [half, knee_y + 0.005, 0.05]), pt('shank', [half, knee_y - 0.05, 0.028])]),
+        (4, 'knee_pitch', 1, [pt('thigh', [half, hip_y - 0.08, -0.045]), pt('thigh', [half, knee_y + 0.10, -0.045]),
+                              pt('thigh', [half, knee_y + 0.01, -0.04]), pt('shank', [half, knee_y - 0.05, -0.025])]),
+        (5, 'ankle_pitch', -1, [pt('shank', [half, knee_y - 0.03, -0.045]), pt('shank', [half, ankle_y + 0.19, -0.05]),
+                                pt('foot', [half, 0.03, heel_z - 0.004])]),
+        (6, 'ankle_pitch', 1, [pt('shank', [half, knee_y - 0.04, 0.03]), pt('shank', [half, ankle_y + 0.18, 0.032]),
+                               pt('shank', [half, ankle_y + 0.03, 0.035]), pt('foot', [half, 0.045, 0.07])]),
+        (7, 'toe_pitch', 1, [pt('shank', [half - 0.008, ankle_y + 0.24, -0.012]), pt('shank', [half - 0.008, ankle_y + 0.09, -0.016]),
+                             pt('shank', [half - 0.012, ankle_y - 0.005, -0.035]), pt('foot', [half + 0.005, 0.012, 0.02]),
+                             pt('foot', [mtp[0] - 0.01, 0.004, mtp[2]]), pt('toes', [mtp[0] - 0.01, 0.004, toe_z - 0.015])]),
+        (21, 'ankle_roll', 1, [pt('shank', [half - 0.018, ankle_y + 0.30, -0.01]), pt('shank', [half - 0.022, ankle_y + 0.10, -0.01]),
+                               pt('shank', [half - 0.028, ankle_y - 0.005, -0.01]), pt('foot', [half - 0.03, 0.022, 0.04])]),
+        (22, 'ankle_roll', -1, [pt('shank', [half + 0.03, ankle_y + 0.30, -0.012]), pt('shank', [half + 0.033, ankle_y + 0.10, -0.015]),
+                                pt('shank', [half + 0.036, ankle_y - 0.005, -0.02]), pt('foot', [half + 0.042, 0.015, 0.05])]),
+        (19, 'hip_roll', 1, [pt('pelvis', [0.14, hip_y + 0.11, -0.01]), pt('pelvis', [0.15, hip_y + 0.03, -0.01]),
+                             pt('thigh', [half + 0.065, hip_y - 0.015, 0.0]), pt('thigh', [half + 0.045, hip_y - 0.06, 0.0])]),
+        (20, 'hip_roll', -1, [pt('pelvis', [0.03, hip_y - 0.055, 0.02]), pt('thigh', [half - 0.03, hip_y - 0.24, 0.01]),
+                              pt('thigh', [half - 0.018, hip_y - 0.30, 0.0])]),
+        (12, 'shoulder_pitch', 1, [pt('torso', [0.07, 1.41, 0.09]), pt('torso', [0.12, 1.385, 0.06]),
+                                   pt('torso', [shoulder_x, shoulder_y + 0.02, 0.035]), pt('upper_arm', [shoulder_x + 0.004, shoulder_y - 0.08, 0.014])]),
+        (13, 'shoulder_pitch', -1, [pt('torso', [0.08, 1.19, -0.08]), pt('torso', [0.12, 1.32, -0.06]),
+                                    pt('torso', [shoulder_x, shoulder_y - 0.01, -0.035]), pt('upper_arm', [shoulder_x, shoulder_y - 0.04, -0.014])]),
+        (24, 'shoulder_roll', 1, [pt('torso', [0.175, 1.445, 0.0]), pt('torso', [0.20, 1.40, 0.0]),
+                                  pt('upper_arm', [shoulder_x + 0.038, shoulder_y - 0.01, 0.0]), pt('upper_arm', [shoulder_x + 0.014, shoulder_y - 0.12, 0.0])]),
+        (25, 'shoulder_roll', -1, [pt('torso', [0.10, 1.11, 0.02]), pt('torso', [0.12, 1.27, 0.02]),
+                                   pt('torso', [shoulder_x - 0.03, shoulder_y - 0.05, 0.0]), pt('upper_arm', [shoulder_x - 0.012, shoulder_y - 0.04, 0.0])]),
+        (14, 'elbow_pitch', 1, [pt('upper_arm', [shoulder_x, shoulder_y - 0.04, 0.03]), pt('upper_arm', [shoulder_x, elbow_y + 0.065, 0.032]),
+                                pt('upper_arm', [shoulder_x, elbow_y, 0.032]), pt('forearm', [shoulder_x, elbow_y - 0.03, 0.016])]),
+        (15, 'elbow_pitch', -1, [pt('upper_arm', [shoulder_x, shoulder_y - 0.04, -0.03]), pt('upper_arm', [shoulder_x, elbow_y + 0.08, -0.03]),
+                                 pt('upper_arm', [shoulder_x, elbow_y, -0.022]), pt('forearm', [shoulder_x, elbow_y + 0.015, -0.012])]),
+        (16, 'wrist_pitch', 1, [pt('forearm', [shoulder_x + 0.01, elbow_y - 0.02, 0.022]), pt('forearm', [shoulder_x + 0.01, elbow_y - 0.125, 0.022]),
+                                pt('forearm', [shoulder_x + 0.01, wrist_y, 0.02]), pt('palm', [shoulder_x + 0.01, wrist_y - 0.032, 0.01])]),
+        (17, 'wrist_pitch', -1, [pt('forearm', [shoulder_x + 0.01, elbow_y - 0.02, -0.022]), pt('forearm', [shoulder_x + 0.01, elbow_y - 0.125, -0.022]),
+                                 pt('forearm', [shoulder_x + 0.01, wrist_y, -0.02]), pt('palm', [shoulder_x + 0.01, wrist_y - 0.032, -0.01])]),
+        (18, 'hand_grip', 1, [pt('forearm', [shoulder_x - 0.008, elbow_y - 0.075, 0.008]), pt('forearm', [shoulder_x - 0.008, elbow_y - 0.19, 0.01]),
+                              pt('forearm', [shoulder_x - 0.008, wrist_y, 0.012]), pt('palm', [shoulder_x - 0.008, mcp_y, 0.013]),
+                              pt('fingers', [shoulder_x - 0.008, tip_y + 0.008, 0.007])]),
+        # корпус и шея: по приводу на каждой стороне
+        (8, 'waist_pitch', -1, [pt('pelvis', [0.035, hip_y + 0.06, -0.095]), pt('torso', [0.035, 1.18, -0.088]),
+                                pt('torso', [0.035, 1.32, -0.11])]),
+        (9, 'waist_pitch', 1, [pt('pelvis', [0.03, hip_y - 0.02, 0.07]), pt('torso', [0.035, 1.08, 0.12]),
+                               pt('torso', [0.04, 1.20, 0.105])]),
+        (23, 'waist_roll', 1, [pt('pelvis', [0.13, hip_y + 0.13, 0.0]), pt('torso', [0.125, 1.08, 0.0]),
+                               pt('torso', [0.13, 1.13, 0.0])]),
+        (10, 'neck_pitch', -1, [pt('torso', [0.02, 1.44, -0.105]), pt('torso', [0.02, 1.51, -0.095]),
+                                pt('head', [0.02, neck[1] + 0.017, -0.075])]),
+        (11, 'neck_pitch', 1, [pt('torso', [0.025, 1.445, 0.07]), pt('torso', [0.025, 1.51, 0.05]),
+                               pt('head', [0.03, neck[1] + 0.007, 0.03])]),
+    ]
+    rotary = [
+        ('R1', 'hip_yaw', 'pelvis', hip, 0.03),
+        ('R2', 'waist_yaw', 'pelvis', [0.0, waist[1] - 0.035, waist[2] - 0.03], 0.034),
+        ('R3', 'neck_yaw', 'torso', [0.0, neck[1] - 0.035, neck[2] - 0.02], 0.022),
+        ('R4', 'shoulder_yaw', 'upper_arm', [shoulder_x, shoulder_y - 0.05, 0.0], 0.024),
+        ('R5', 'forearm_roll', 'forearm', [shoulder_x, elbow_y - 0.04, 0.0], 0.02),
+    ]
+    actuators = []
+    center_joints = ('waist_pitch', 'waist_roll', 'neck_pitch')
+    for number, joint, sign, points in leg:
+        for side in SIDES:
+            mirror = 1.0 if side == 'left' else -1.0
+            moved = [[link if link in center else f'{side}_{link}', [mirror * xyz[0], xyz[1], xyz[2]]] for link, xyz in points]
+            joint_name = joint if joint in center_joints else f'{side}_{joint}'
+            actuator_sign = sign
+            if joint == 'waist_roll' and side == 'right':
+                actuator_sign = -1  # наклон вправо — правый привод
+            actuators.append({'id': f'{number}{"L" if side == "left" else "R"}', 'number': number, 'name': lin[number][1],
+                              'joint': joint_name, 'sign': actuator_sign, 'side': side, 'points': moved})
+    rotaries = []
+    for label, joint, link, point, radius in rotary:
+        sides = ('center',) if joint in ('waist_yaw', 'neck_yaw') else SIDES
+        for side in sides:
+            mirror = -1.0 if side == 'right' else 1.0
+            rotaries.append({'id': label + ('' if side == 'center' else ('L' if side == 'left' else 'R')), 'label': label,
+                             'joint': joint if side == 'center' else f'{side}_{joint}', 'side': side,
+                             'link': link if link in center else f'{side}_{link}',
+                             'point': [mirror * point[0], point[1], point[2]], 'radius': radius})
+    visuals = dict(center)
+    for side_name in SIDES:
+        mirror = 1.0 if side_name == 'left' else -1.0
+        for link, items in limbs.items():
+            visuals[f'{side_name}_{link}'] = [mirror_item(item, mirror) for item in items]
+    return visuals, actuators, rotaries
+
+
+def mirror_item(item, mirror):
+    def flip(xyz):
+        return [mirror * xyz[0], xyz[1], xyz[2]]
+    kind = item[0]
+    if kind == 'capsule':
+        return (kind, flip(item[1]), flip(item[2]), item[3])
+    if kind in ('ellipsoid', 'box'):
+        return (kind, flip(item[1]), item[2])
+    return (kind, flip(item[1]), item[2])
+
+
+# ---------------------------------------------------------------- модель
+
+class Robot:
+    def __init__(self):
+        self.scheme = json.load(open(os.path.join(REPO, 'data', 'robot_extended.json')))
+        self.model = pin.buildModelFromUrdf(os.path.join(REPO, 'data', 'robot_extended.urdf'), pin.JointModelFreeFlyer())
+        self.data = self.model.createData()
+        self.geometry = self.scheme['geometry']
+        self.hip_height = self.geometry['hipHeight']
+        self.joint_names = [self.model.names[index] for index in range(2, self.model.njoints)]
+        self.index_q = {name: self.model.joints[self.model.getJointId(name)].idx_q for name in self.joint_names}
+        self.index_v = {name: self.model.joints[self.model.getJointId(name)].idx_v for name in self.joint_names}
+        self.frame = {frame.name: index for index, frame in enumerate(self.model.frames)}
+        self.leg_joints = {side: [f'{side}_{name}' for name in ('hip_yaw', 'hip_roll', 'hip_pitch', 'knee_pitch',
+                                                                  'ankle_pitch', 'ankle_roll')] for side in SIDES}
+        limits = {joint['name']: joint['limitsDeg'] for joint in self.scheme['joints']}
+        self.limits = limits
+        self.effort = {joint['name']: joint['requirement']['torqueNm'] for joint in self.scheme['joints']}
+        q = self.neutral()
+        pin.framesForwardKinematics(self.model, self.data, q)
+        # начала звеньев в нулевой позе, оси skeleton26
+        self.origin = {name: ROS_TO_SKELETON @ self.data.oMf[self.frame[name]].translation for name in VISUAL_LINKS}
+
+    def neutral(self):
+        q = pin.neutral(self.model)
+        q[2] = self.hip_height
+        return q
+
+    def set_joint(self, q, name, degrees):
+        q[self.index_q[name]] = math.radians(degrees)
+
+    def solve_leg(self, q, side, target, iterations=400):
+        """Суставы ноги: рамка стопы (голеностоп) в заданную позу target (SE3, мир ROS)."""
+        frame = self.frame[f'{side}_foot']
+        columns = [self.index_v[name] for name in self.leg_joints[side]]
+        rows = [self.index_q[name] for name in self.leg_joints[side]]
+        for _ in range(iterations):
+            pin.forwardKinematics(self.model, self.data, q)
+            pin.updateFramePlacement(self.model, self.data, frame)
+            error = pin.log6(self.data.oMf[frame].actInv(target)).vector
+            if numpy.linalg.norm(error) < 1e-9:
+                break
+            jacobian = pin.computeFrameJacobian(self.model, self.data, q, frame, pin.LOCAL)[:, columns]
+            step = jacobian.T @ numpy.linalg.solve(jacobian @ jacobian.T + 1e-6 * numpy.eye(6), error)
+            length = numpy.linalg.norm(step)
+            if length > 0.2:
+                step *= 0.2 / length
+            q[rows] += step
+            q[rows] = numpy.arctan2(numpy.sin(q[rows]), numpy.cos(q[rows]))
+            knee = self.index_q[f'{side}_knee_pitch']
+            q[knee] = max(q[knee], math.radians(0.5))  # колено не переразгибается
+        return float(numpy.linalg.norm(error))
+
+    def solve_leg_point(self, q, side, point, iterations=200):
+        """Голеностоп в точку point (мир ROS) отведением, сгибанием бедра и коленом; остальные суставы ноги заданы."""
+        frame = self.frame[f'{side}_foot']
+        names = [f'{side}_hip_roll', f'{side}_hip_pitch', f'{side}_knee_pitch']
+        columns = [self.index_v[name] for name in names]
+        rows = [self.index_q[name] for name in names]
+        for _ in range(iterations):
+            pin.forwardKinematics(self.model, self.data, q)
+            pin.updateFramePlacement(self.model, self.data, frame)
+            error = point - self.data.oMf[frame].translation
+            if numpy.linalg.norm(error) < 1e-10:
+                break
+            jacobian = pin.computeFrameJacobian(self.model, self.data, q, frame, pin.LOCAL_WORLD_ALIGNED)[:3, columns]
+            step = jacobian.T @ numpy.linalg.solve(jacobian @ jacobian.T + 1e-6 * numpy.eye(3), error)
+            length = numpy.linalg.norm(step)
+            if length > 0.2:
+                step *= 0.2 / length
+            q[rows] += step
+            knee = self.index_q[f'{side}_knee_pitch']
+            q[knee] = max(q[knee], math.radians(0.5))
+        return float(numpy.linalg.norm(error))
+
+
+# ---------------------------------------------------------------- ходьба
+
+WALK = {
+    'speed': 0.93,      # м/с (3,35 км/ч)
+    'cycle': 1.00,      # с, двойной шаг (120 шагов в минуту)
+    'stance': 0.62,     # доля опоры
+    'heelRocker': 0.12,  # от касания пяткой до опоры на всю стопу
+    'heelRise': 0.32,   # начало подъёма пятки
+    'heelStrikeDeg': 12.0,  # носок стопы поднят при касании
+    'toeOffDeg': -50.0,     # носок опущен при отрыве
+    'midSwingDeg': 4.0,
+    'midSwingAnkleDeg': 5.0,  # угол голеностопа в середине переноса
+    'clearance': 0.065,  # подъём голеностопа в переносе сверх прямой, м
+    'clearanceSkew': 0.5,  # <1: подъём раньше середины переноса
+    'sway': 0.02,       # боковое смещение таза в первом приближении, м (далее — по модели маятника)
+    'pelvisYawDeg': 4.0,
+    'pelvisRollDeg': 3.0,
+    'trunkLeanDeg': -4.0,
+    'armSwingDeg': 15.0,
+    'armMeanDeg': -3.0,
+    'elbowDeg': (22.0, 10.0),  # среднее и размах сгибания локтя
+    'minKneeDeg': 4.0,
+    'maxDorsiDeg': 16.0,  # тыльное сгибание, после которого поднимается пятка
+    'toeOffRate': -580.0,  # °/с: скорость поворота стопы при отрыве носка
+    'heelAhead': 0.20,
+    'copTravel': 0.19,  # путь центра давления по стопе за опору: от пятки до головок плюсневых + 3 см
+    'copLateral': 0.95,  # центр давления чуть ближе к средней линии, чем голеностоп
+    'comHeight': 0.95,  # высота центра масс для модели маятника, м
+    'bounce': 0.025,    # размах вертикального движения таза, м
+    'bouncePeak': 0.25,  # фаза наибольшей высоты таза (середина опоры)
+}
+
+
+def hermite(start, start_rate, end, end_rate, share, duration):
+    """Кубическая кривая Эрмита: значения и скорости (в секунду) на концах, share от 0 до 1."""
+    s2, s3 = share * share, share * share * share
+    return ((2 * s3 - 3 * s2 + 1) * start + (s3 - 2 * s2 + share) * start_rate * duration
+            + (-2 * s3 + 3 * s2) * end + (s3 - s2) * end_rate * duration)
+
+
+def foot_pose(robot, phase, params, start_x, lateral):
+    """Поза стопы одной ноги по её фазе (0 — касание пяткой). Возвращает (голеностоп в мире ROS, подъём носка °,
+    угол пальцев °). Подъём пятки ускоряется к отрыву, перенос начинается с той же скоростью стопы."""
+    sole_z = -robot.geometry['ankleHeight']
+    heel = numpy.array([robot.geometry['sole']['heel'], 0.0, sole_z])
+    ball = numpy.array([robot.geometry['mtp'][2], 0.0, sole_z])
+    cycle = params['cycle']
+    stride = params['speed'] * cycle
+    up0, toe_off = params['heelStrikeDeg'], params['toeOffDeg']
+    heel_world = numpy.array([start_x, lateral, 0.0])
+
+    def ankle_from(pivot_world, pivot_local, up):
+        return pivot_world - rotation_y(math.radians(-up)) @ pivot_local
+    flat_ankle = heel_world - heel
+    ball_world = flat_ankle + ball
+    rise = params['stance'] - params['heelRise']
+    if phase < params['heelRocker']:
+        up = up0 * (1 - smooth(phase / params['heelRocker']))
+        return ankle_from(heel_world, heel, up), up, 0.0
+    if phase < params['heelRise']:
+        return flat_ankle.copy(), 0.0, 0.0
+    if phase < params['stance']:
+        share = (phase - params['heelRise']) / rise
+        up = toe_off * share * share
+        return ankle_from(ball_world, ball, up), up, up
+    # перенос: от отрыва носка до следующего касания пяткой
+    swing_time = (1 - params['stance']) * cycle
+    share = (phase - params['stance']) / (1 - params['stance'])
+    rate = params['toeOffRate']  # °/с в момент отрыва
+    start = ankle_from(ball_world, ball, toe_off)
+    epsilon = 1e-4
+    start_velocity = (start - ankle_from(ball_world, ball, toe_off - rate * epsilon)) / epsilon
+    end = ankle_from(heel_world + [stride, 0.0, 0.0], heel, up0)
+    ankle = numpy.array([hermite(start[axis], start_velocity[axis], end[axis], 0.0, share, swing_time) for axis in range(3)])
+    ankle[2] += params['clearance'] * math.sin(math.pi * share ** params['clearanceSkew']) ** 2
+    if share < 0.45:
+        up = hermite(toe_off, rate, params['midSwingDeg'], 0.0, share / 0.45, 0.45 * swing_time)
+    else:
+        up = params['midSwingDeg'] + (up0 - params['midSwingDeg']) * smooth((share - 0.45) / 0.55)
+    toes = hermite(toe_off, rate, 0.0, 0.0, min(share / 0.3, 1.0), 0.3 * swing_time) if share < 0.3 else 0.0
+    return ankle, up, toes
+
+
+def contact_weights(samples, params):
+    """Доля веса на каждой стопе: в двойной опоре вес плавно переходит на ногу, коснувшуюся опоры."""
+    result = []
+    for phase, _, _ in samples:
+        if phase < params['heelRocker']:
+            right = smooth(phase / params['heelRocker'])
+        elif phase < 0.5:
+            right = 1.0
+        elif phase < 0.5 + params['heelRocker']:
+            right = 1.0 - smooth((phase - 0.5) / params['heelRocker'])
+        else:
+            right = 0.0
+        result.append({'right': right, 'left': 1.0 - right})
+    return result
+
+
+def build_walk(robot, samples, params, lateral, reach, cycle):
+    """Конфигурации по следам стоп и положению таза (samples[i][1] — x, y, рыскание, крен таза)."""
+    # высота таза: наибольшая допустимая по длине ног, сглаженная (5 гармоник), с запасом
+    allowed = []
+    for phase, base, feet in samples:
+        rotation = rotation_rpy(base['roll'], 0.0, base['yaw'])
+        limit = []
+        for side in SIDES:
+            if params['heelRise'] <= feet[side][3] < 0.85:
+                continue  # нога с поднимающейся пяткой и в начале переноса не ограничивает высоту таза
+            hip = rotation @ numpy.array([0.0, lateral[side], 0.0])
+            ankle = feet[side][0]
+            horizontal = (base['x'] + hip[0] - ankle[0]) ** 2 + (base['y'] + hip[1] - ankle[1]) ** 2
+            limit.append(ankle[2] + math.sqrt(max(reach ** 2 - horizontal, 0.0)) - hip[2])
+        allowed.append(min(limit) if limit else float('inf'))
+    allowed = numpy.array(allowed)
+    # таз выше всего в середине опоры, ниже всего в двойной опоре; средняя высота — наибольшая допустимая
+    phases = numpy.arange(len(allowed)) / len(allowed)
+    wave = params['bounce'] / 2 * numpy.cos(4 * math.pi * (phases - params['bouncePeak']))
+    height = wave + float((allowed - wave).min())
+    feet_targets = [dict(feet) for _, _, feet in samples]
+    # конфигурации
+    configurations, contacts = [], []
+    q = robot.neutral()
+    for side in SIDES:  # начальное приближение: колено чуть согнуто
+        robot.set_joint(q, f'{side}_knee_pitch', 15.0)
+        robot.set_joint(q, f'{side}_hip_pitch', 8.0)
+        robot.set_joint(q, f'{side}_ankle_pitch', 7.0)
+    worst = 0.0
+    for index, (phase, base, feet) in enumerate(samples):
+        q = q.copy()
+        rotation = rotation_rpy(base['roll'], 0.0, base['yaw'])
+        q[0:3] = [base['x'], base['y'], height[index]]
+        q[3:7] = pin.Quaternion(rotation).coeffs()
+        yaw_deg, roll_deg = math.degrees(base['yaw']), math.degrees(base['roll'])
+        waist_yaw = -1.6 * yaw_deg
+        robot.set_joint(q, 'waist_yaw', waist_yaw)
+        robot.set_joint(q, 'waist_roll', -roll_deg)
+        robot.set_joint(q, 'waist_pitch', params['trunkLeanDeg'])
+        robot.set_joint(q, 'neck_yaw', -(yaw_deg + waist_yaw))
+        robot.set_joint(q, 'neck_pitch', -params['trunkLeanDeg'])
+        swing = math.cos(2 * math.pi * phase)  # 1 — правая нога впереди
+        elbow_mean, elbow_range = params['elbowDeg']
+        for side, sign in (('left', 1.0), ('right', -1.0)):
+            robot.set_joint(q, f'{side}_shoulder_pitch', params['armMeanDeg'] + sign * params['armSwingDeg'] * swing)
+            robot.set_joint(q, f'{side}_shoulder_roll', 6.0)
+            robot.set_joint(q, f'{side}_elbow_pitch', elbow_mean + sign * elbow_range / 2 * swing)
+            robot.set_joint(q, f'{side}_forearm_roll', 85.0)
+            robot.set_joint(q, f'{side}_hand_grip', 20.0)
+            robot.set_joint(q, f'{side}_toe_pitch', feet_targets[index][side][2])
+        configurations.append(q)
+    # опора: стопа в заданной позе; обход кадров от касания пяткой, чтобы решение шло непрерывно.
+    # Пятка поднимается, когда тыльное сгибание дошло до предела (params['maxDorsiDeg']): стопа поворачивается
+    # вокруг головок плюсневых костей; после касания другой ногой — к отрыву носка с заданной скоростью.
+    sole_z = -robot.geometry['ankleHeight']
+    ball_local = numpy.array([robot.geometry['mtp'][2], 0.0, sole_z])
+    heel_local = numpy.array([robot.geometry['sole']['heel'], 0.0, sole_z])
+    step_time = cycle / len(samples)
+    for side in SIDES:
+        order = sorted(range(len(samples)), key=lambda index: samples[index][2][side][3])
+        rows = [robot.index_q[name] for name in robot.leg_joints[side]]
+        ankle_row = robot.index_q[f'{side}_ankle_pitch']
+        guess = configurations[order[0]][rows].copy()
+        lifted, history = 0.0, []
+        for index in order:
+            ankle, up, toes, leg_phase, heel_x = feet_targets[index][side]
+            if leg_phase >= params['stance']:
+                break
+            q = configurations[index]
+            ball_world = numpy.array([heel_x, lateral[side], 0.0]) - heel_local + ball_local
+
+            def solve(angle, point=None):
+                q[rows] = guess
+                if point is None:  # поворот вокруг головок плюсневых костей
+                    point = ball_world - rotation_y(math.radians(-angle)) @ ball_local
+                error = robot.solve_leg(q, side, pin.SE3(rotation_y(math.radians(-angle)), point))
+                return error, point
+            if params['heelRocker'] <= leg_phase < 0.5:
+                angle = lifted
+                error, point = solve(angle)
+                if math.degrees(q[ankle_row]) > params['maxDorsiDeg']:
+                    low, high = params['toeOffDeg'], lifted
+                    for _ in range(30):
+                        middle = (low + high) / 2
+                        solve(middle)
+                        if math.degrees(q[ankle_row]) > params['maxDorsiDeg']:
+                            high = middle
+                        else:
+                            low = middle
+                    angle = low
+                    error, point = solve(angle)
+                lifted = angle
+                history.append(angle)
+                ankle, up, toes = point, angle, angle
+            elif leg_phase >= 0.5:
+                start = history[-1] if history else 0.0
+                rate = (history[-1] - history[-2]) / step_time if len(history) > 1 else 0.0
+                share = (leg_phase - 0.5) / (params['stance'] - 0.5)
+                up = hermite(start, rate, params['toeOffDeg'], params['toeOffRate'], share, (params['stance'] - 0.5) * cycle)
+                ankle = ball_world - rotation_y(math.radians(-up)) @ ball_local
+                toes = up
+                error, _ = solve(up)
+            else:
+                error, _ = solve(up, ankle)
+            feet_targets[index][side] = (ankle, up, toes, leg_phase, heel_x)
+            robot.set_joint(q, f'{side}_toe_pitch', toes)
+            worst = max(worst, error)
+            guess = q[rows].copy()
+    # перенос: голеностоп по траектории, угол голеностопа — кривая между значениями при отрыве и касании
+    count = len(samples)
+    step_time = cycle / count
+    for side in SIDES:
+        leg_phases = [feet[side][3] for _, _, feet in samples]
+        swing_frames = [index for index in range(count) if leg_phases[index] >= params['stance']]
+        swing_frames.sort(key=lambda index: leg_phases[index])
+        last_stance = (swing_frames[0] - 1) % count
+        first_stance = (swing_frames[-1] + 1) % count
+        names = ['ankle_pitch', 'ankle_roll', 'hip_yaw']
+        rows = {name: robot.index_q[f'{side}_{name}'] for name in names}
+
+        def value(index, name):
+            return configurations[index % count][rows[name]]
+        start = {name: value(last_stance, name) for name in names}
+        start_rate = {name: (value(last_stance, name) - value(last_stance - 1, name)) / step_time for name in names}
+        end = {name: value(first_stance, name) for name in names}
+        end_rate = {name: (value(first_stance + 1, name) - value(first_stance, name)) / step_time for name in names}
+        duration = len(swing_frames) * step_time + step_time
+        previous = configurations[last_stance].copy()
+        for order, index in enumerate(swing_frames):
+            share = (order + 1) / (len(swing_frames) + 1)
+            q = configurations[index]
+            leg_rows = [robot.index_q[name] for name in robot.leg_joints[side]]
+            q[leg_rows] = previous[leg_rows]
+            for name in ('ankle_roll', 'hip_yaw'):
+                q[rows[name]] = hermite(start[name], start_rate[name], end[name], end_rate[name], share, duration)
+            middle = math.radians(params['midSwingAnkleDeg'])
+            if share < 0.5:
+                angle = hermite(start['ankle_pitch'], start_rate['ankle_pitch'], middle, 0.0, share / 0.5, duration / 2)
+            else:
+                angle = hermite(middle, 0.0, end['ankle_pitch'], end_rate['ankle_pitch'], (share - 0.5) / 0.5, duration / 2)
+            q[rows['ankle_pitch']] = angle
+            worst = max(worst, robot.solve_leg_point(q, side, samples[index][2][side][0]))
+            previous = q.copy()
+    return configurations, contacts, worst
+
+
+def walk(robot, frames=200):
+    params = WALK
+    cycle, speed = params['cycle'], params['speed']
+    stride = speed * cycle
+    half = robot.geometry['pelvisHalfWidth']
+    thigh, shank = robot.geometry['thigh'], robot.geometry['shank']
+    reach = math.sqrt(thigh ** 2 + shank ** 2 + 2 * thigh * shank * math.cos(math.radians(params['minKneeDeg'])))
+    offsets = {'right': 0.0, 'left': 0.5}
+    lateral = {'left': half, 'right': -half}
+    samples = []
+    for index in range(frames):
+        phase = index / frames
+        time = phase * cycle
+        base = {'x': speed * time, 'y': -params['sway'] * math.sin(2 * math.pi * phase),
+                'yaw': math.radians(params['pelvisYawDeg']) * math.cos(2 * math.pi * phase),
+                'roll': -math.radians(params['pelvisRollDeg']) * math.sin(2 * math.pi * phase)}
+        feet = {side: (None, None, None, (phase - offsets[side]) % 1.0) for side in SIDES}
+        samples.append((phase, base, feet))
+    # следы непрерывны: x пятки правой — 0, 1·stride, ...; левой — stride/2 + k·stride
+    fixed = []
+    for phase, base, feet in samples:
+        corrected = {}
+        for side in SIDES:
+            leg_phase = feet[side][3]
+            contact = (phase - leg_phase) % 1.0  # фаза касания этой ногой, 0 или 0.5
+            heel_x = contact * stride if phase >= contact else (contact - 1.0) * stride
+            heel_x += params['heelAhead']  # пятка касается впереди таза
+            ankle, up, toes = foot_pose(robot, leg_phase, params, heel_x, lateral[side])
+            corrected[side] = (ankle, up, toes, leg_phase, heel_x)
+        fixed.append((phase, base, corrected))
+    samples = fixed
+    contacts = contact_weights(samples, params)
+    # центр масс по модели перевёрнутого маятника: центр давления идёт от пятки к пальцам опорной стопы,
+    # в двойной опоре — между стопами по весам; таз двигается так, чтобы центр масс шёл по решению
+    pressure = numpy.zeros((frames, 2))
+    for index, (phase, base, feet) in enumerate(samples):
+        for side in SIDES:
+            leg_phase = feet[side][3]
+            if contacts[index][side] <= 0.0:
+                continue
+            heel_x = feet[side][4]
+            along = heel_x + min(leg_phase, params['stance']) / params['stance'] * params['copTravel']
+            pressure[index] += contacts[index][side] * numpy.array([along, lateral[side] * params['copLateral']])
+    times = numpy.arange(frames) / frames * cycle
+    omega2 = 9.81 / params['comHeight']
+    target = numpy.zeros((frames, 2))
+    for axis in range(2):
+        trend = speed * times if axis == 0 else 0.0
+        spectrum = numpy.fft.rfft(pressure[:, axis] - trend)
+        frequency = 2 * math.pi * numpy.arange(len(spectrum)) / cycle
+        target[:, axis] = numpy.fft.irfft(spectrum * omega2 / (frequency ** 2 + omega2), frames) + trend
+    base_x = numpy.array([base['x'] for _, base, _ in samples])
+    base_y = numpy.array([base['y'] for _, base, _ in samples])
+    for _ in range(4):
+        for index, (_, base, _) in enumerate(samples):
+            base['x'], base['y'] = float(base_x[index]), float(base_y[index])
+        configurations, _, worst = build_walk(robot, samples, params, lateral, reach, cycle)
+        centers = numpy.array([pin.centerOfMass(robot.model, robot.data, q)[:2] for q in configurations])
+        base_x += target[:, 0] - centers[:, 0]
+        base_y += target[:, 1] - centers[:, 1]
+    for index, (_, base, _) in enumerate(samples):
+        base['x'], base['y'] = float(base_x[index]), float(base_y[index])
+    configurations, _, worst = build_walk(robot, samples, params, lateral, reach, cycle)
+    phases = []
+    for phase, _, _ in samples:
+        if phase < params['heelRocker']:
+            phases.append('двойная опора, вес на правую')
+        elif phase < 0.5:
+            phases.append('опора на правую, левая в переносе')
+        elif phase < 0.5 + params['heelRocker']:
+            phases.append('двойная опора, вес на левую')
+        else:
+            phases.append('опора на левую, правая в переносе')
+    note = (f'Скорость {speed:.2f} м/с, двойной шаг {stride:.2f} м за {cycle:.2f} с ({120 / cycle:.0f} шагов в минуту)'
+            .replace('.', ',') + '.')
+    method = [
+        'Стопа в опоре не скользит: касание пяткой, перекат на всю стопу, подъём пятки с поворотом вокруг головок '
+        'плюсневых костей, пальцы стопы остаются на опоре. Суставы ног — обратная кинематика по положению стопы.',
+        'Таз движется так, чтобы центр масс шёл по модели перевёрнутого маятника: центр давления проходит по стопе от '
+        'пятки к пальцам, в двойной опоре — между стопами. Вертикальный размах таза задан.',
+        'Корпус поворачивается навстречу тазу, руки машут в противофазе ногам, голова смотрит вперёд.',
+        'Моменты — обратная динамика (Pinocchio). Кинематика сглажена до 6 гармоник цикла, как фильтр 6 Гц в анализе '
+        'походки. Полная реакция опоры — из изменения количества движения; в двойной опоре сила делится между стопами '
+        'плавно по фазе шага.',
+    ]
+    return {'name': 'walk', 'title': 'Ходьба 0,93 м/с (3,35 км/ч)', 'note': note, 'method': method, 'cycle': cycle, 'advance': stride,
+            'configurations': configurations, 'contacts': contacts, 'phases': phases, 'ikError': worst,
+            'params': params}
+
+
+# ---------------------------------------------------------------- динамика
+
+HARMONICS = 6  # фильтр кинематики перед обратной динамикой: 6 гармоник цикла (6 Гц при цикле 1 с)
+
+
+def filtered(robot, motion):
+    """Углы суставов и положение таза без высоких гармоник (как фильтр 6–10 Гц в анализе походки)."""
+    configurations = numpy.array(motion['configurations'])
+    count = len(configurations)
+    trend = numpy.arange(count) / count * motion['advance']
+    result = configurations.copy()
+    columns = [0, 1, 2] + [robot.index_q[name] for name in robot.joint_names]
+    for column in columns:
+        values = configurations[:, column] - (trend if column == 0 else 0.0)
+        spectrum = numpy.fft.rfft(values)
+        spectrum[HARMONICS + 1:] = 0
+        result[:, column] = numpy.fft.irfft(spectrum, count) + (trend if column == 0 else 0.0)
+    return [row for row in result]
+
+
+def derivatives(robot, motion, configurations=None):
+    configurations = configurations if configurations is not None else motion['configurations']
+    count = len(configurations)
+    step = motion['cycle'] / count
+
+    def at(index):
+        q = configurations[index % count].copy()
+        q[0] += motion['advance'] * (index // count)
+        return q
+    velocities, accelerations = [], []
+    for index in range(count):
+        before, now, after = at(index - 1), at(index), at(index + 1)
+        forward = pin.difference(robot.model, now, after)
+        backward = pin.difference(robot.model, before, now)
+        velocities.append((forward + backward) / (2 * step))
+        accelerations.append((forward - backward) / step ** 2)
+    return velocities, accelerations
+
+
+def dynamics(robot, motion):
+    """Обратная динамика. Полная реакция опоры — из изменения количества движения; сила делится между стопами
+    по весам фазы, центры давления — ближайшие к опорным точкам стоп при равновесии моментов."""
+    model, data = robot.model, robot.data
+    smoothed = filtered(robot, motion)
+    velocities, accelerations = derivatives(robot, motion, smoothed)
+    mtp_forward = robot.geometry['mtp'][2]
+    heel_back = robot.geometry['sole']['heel']
+    mass = pin.computeTotalMass(model)
+    gravity = numpy.array([0.0, 0.0, -9.81])
+    result = []
+    for q, v, a, weights in zip(smoothed, velocities, accelerations, motion['contacts']):
+        tau = pin.rnea(model, data, q, v, a).copy()
+        pin.computeCentroidalMomentumTimeVariation(model, data, q, v, a)
+        pin.framesForwardKinematics(model, data, q)
+        pin.computeJointJacobians(model, data, q)
+        center = data.com[0].copy()
+        force_total = data.dhg.linear - mass * gravity
+        moment_total = data.dhg.angular.copy()  # о центре масс
+        loaded = [side for side in SIDES if weights[side] > 1e-6]
+        forces = {side: weights[side] * force_total for side in loaded}
+        # опорная точка стопы: середина между пяткой и головками плюсневых, на полу
+        nominal = {}
+        for side in loaded:
+            foot = data.oMf[robot.frame[f'{side}_foot']]
+            point = foot.act(numpy.array([(heel_back + mtp_forward) / 2, 0.0, -robot.geometry['ankleHeight']]))
+            point[2] = 0.0
+            nominal[side] = point
+        rest = moment_total - sum(numpy.cross(nominal[side] - center, forces[side]) for side in loaded)
+        # смещения центров давления δ: Σ δy·Fz = rest_x, Σ −δx·Fz = rest_y; минимум Σ |δ|²/w
+        matrix = numpy.zeros((2, 2 * len(loaded)))
+        scale = numpy.zeros(2 * len(loaded))
+        for index, side in enumerate(loaded):
+            vertical = forces[side][2]
+            matrix[0, 2 * index + 1] = vertical
+            matrix[1, 2 * index] = -vertical
+            scale[2 * index: 2 * index + 2] = math.sqrt(weights[side])
+        scaled = matrix * scale
+        shift = scale * (scaled.T @ numpy.linalg.solve(scaled @ scaled.T + 1e-9 * numpy.eye(2), rest[:2]))
+        cops, wrenches, frames, jacobians = {}, {}, {}, {}
+        twist = rest[2]
+        for index, side in enumerate(loaded):
+            delta = numpy.array([shift[2 * index], shift[2 * index + 1], 0.0])
+            cops[side] = nominal[side] + delta
+            twist -= (numpy.cross(delta, forces[side]))[2]
+        for side in loaded:
+            foot = data.oMf[robot.frame[f'{side}_foot']]
+            along = (foot.rotation.T @ (cops[side] - foot.translation))[0]
+            frames[side] = 'toes' if along > mtp_forward else 'foot'
+            link = data.oMf[robot.frame[f'{side}_{frames[side]}']]
+            moment = numpy.array([0.0, 0.0, weights[side] * twist]) + numpy.cross(cops[side] - link.translation, forces[side])
+            wrenches[side] = numpy.concatenate([forces[side], moment])
+            jacobians[side] = pin.getFrameJacobian(model, data, robot.frame[f'{side}_{frames[side]}'], pin.LOCAL_WORLD_ALIGNED)
+        residual = tau[:6].copy()
+        joint_tau = tau[6:].copy()
+        for side in loaded:
+            residual -= jacobians[side][:, :6].T @ wrenches[side]
+            joint_tau -= jacobians[side][:, 6:].T @ wrenches[side]
+        result.append({'tau': joint_tau, 'wrenches': wrenches, 'cops': cops, 'frames': frames, 'v': v,
+                       'residual': float(numpy.abs(residual).max())})
+    return result
+
+
+# ---------------------------------------------------------------- вывод
+
+def skeleton_pose(placement):
+    rotation = ROS_TO_SKELETON @ placement.rotation @ ROS_TO_SKELETON.T
+    position = ROS_TO_SKELETON @ placement.translation
+    quaternion = pin.Quaternion(rotation)
+    return [round(float(value), 5) for value in (*position, quaternion.x, quaternion.y, quaternion.z, quaternion.w)]
+
+
+def export(robot, motion, results, visuals, actuators, rotaries):
+    model, data = robot.model, robot.data
+    joint_names = robot.joint_names
+    frames_out = []
+    for q, result, weights, phase in zip(motion['configurations'], results, motion['contacts'], motion['phases']):
+        pin.framesForwardKinematics(model, data, q)
+        links = [skeleton_pose(data.oMf[robot.frame[name]]) for name in VISUAL_LINKS]
+        angles = [round(math.degrees(q[robot.index_q[name]]), 2) for name in joint_names]
+        torques = [round(float(result['tau'][robot.index_v[name] - 6]), 2) for name in joint_names]
+        powers = [round(float(result['tau'][robot.index_v[name] - 6] * result['v'][robot.index_v[name]]), 1)
+                  for name in joint_names]
+        ground = {}
+        for side in SIDES:
+            wrench = result['wrenches'].get(side)
+            cop = result['cops'].get(side)
+            if wrench is None or cop is None:
+                ground[side] = None
+                continue
+            ground[side] = {'force': [round(float(value), 1) for value in ROS_TO_SKELETON @ wrench[:3]],
+                            'cop': [round(float(value), 4) for value in ROS_TO_SKELETON @ cop],
+                            'onToes': result['frames'][side] == 'toes'}
+        frames_out.append({'links': links, 'angles': angles, 'torques': torques, 'powers': powers, 'ground': ground,
+                           'phase': phase})
+
+    def local(link, xyz):
+        return [round(float(value), 5) for value in numpy.array(xyz) - robot.origin[link]]
+    visuals_out = {}
+    for link, items in visuals.items():
+        converted = []
+        for item in items:
+            if item[0] == 'capsule':
+                converted.append({'type': 'capsule', 'a': local(link, item[1]), 'b': local(link, item[2]), 'radius': item[3]})
+            elif item[0] == 'sphere':
+                converted.append({'type': 'sphere', 'center': local(link, item[1]), 'radius': item[2]})
+            else:
+                converted.append({'type': item[0], 'center': local(link, item[1]), 'size': list(item[2])})
+        visuals_out[link] = converted
+    actuators_out = []
+    for actuator in actuators:
+        points = [[link, local(link, xyz)] for link, xyz in actuator['points']]
+        actuators_out.append(dict(actuator, points=points, effort=robot.effort[actuator['joint']]))
+    rotaries_out = [dict(item, point=local(item['link'], item['point']), effort=robot.effort[item['joint']]) for item in rotaries]
+    return {'title': motion['title'], 'name': motion['name'], 'note': motion['note'], 'method': motion['method'],
+            'cycle': motion['cycle'], 'advance': motion['advance'],
+            'links': VISUAL_LINKS, 'joints': joint_names, 'effort': [robot.effort[name] for name in joint_names],
+            'limits': [robot.limits[name] for name in joint_names], 'frames': frames_out}, visuals_out, actuators_out, rotaries_out
+
+
+def check(robot, motion, results):
+    """Проверки: скольжение стопы в опоре, пределы суставов, реакция опоры, центр давления."""
+    model, data = robot.model, robot.data
+    mass = pin.computeTotalMass(model)
+    report = {'ikErrorMax': motion['ikError']}
+    # скольжение: точка под головками плюсневых костей у ноги в опоре (вес > 0,5)
+    positions = {side: [] for side in SIDES}
+    for q, weights in zip(motion['configurations'], motion['contacts']):
+        pin.framesForwardKinematics(model, data, q)
+        for side in SIDES:
+            positions[side].append((weights[side], data.oMf[robot.frame[f'{side}_sole']].translation.copy(),
+                                    data.oMf[robot.frame[f'{side}_toes']].translation.copy()))
+    lowest = min(min(item[1][2], item[2][2]) for side in SIDES for item in positions[side])
+    report['lowestContactFrameZ'] = round(float(lowest), 4)
+    out_of_range = []
+    for name in robot.joint_names:
+        low, high = robot.limits[name]
+        values = [math.degrees(q[robot.index_q[name]]) for q in motion['configurations']]
+        if min(values) < low - 0.5 or max(values) > high + 0.5:
+            out_of_range.append((name, round(min(values), 1), round(max(values), 1), [low, high]))
+    report['outOfLimits'] = out_of_range
+    vertical = numpy.array([sum(result['wrenches'][side][2] for side in result['wrenches']) for result in results])
+    report['verticalForceBW'] = [round(float(vertical.min() / (mass * 9.81)), 3), round(float(vertical.max() / (mass * 9.81)), 3)]
+    negative = sum(1 for result in results for side, wrench in result['wrenches'].items() if wrench[2] < 0)
+    report['negativeNormalForce'] = negative
+    # центр давления в пределах подошвы (вдоль стопы от пятки до кончика пальцев, поперёк ±ширины)
+    sole = robot.geometry['sole']
+    outside = 0
+    for q, result in zip(motion['configurations'], results):
+        pin.framesForwardKinematics(model, data, q)
+        for side, cop in result['cops'].items():
+            if cop is None:
+                continue
+            foot = data.oMf[robot.frame[f'{side}_foot']]
+            local = foot.rotation.T @ (cop - foot.translation)
+            if not (sole['heel'] - 0.01 <= local[0] <= sole['toe'] + 0.01 and abs(local[1]) <= sole['width']):
+                outside += 1
+    report['copOutsideFoot'] = outside
+    report['baseResidualMax'] = round(max(result['residual'] for result in results), 6)
+    peaks = {}
+    for name in robot.joint_names:
+        values = [float(result['tau'][robot.index_v[name] - 6]) for result in results]
+        powers = [float(result['tau'][robot.index_v[name] - 6] * result['v'][robot.index_v[name]]) for result in results]
+        peaks[name] = {'min': round(min(values), 1), 'max': round(max(values), 1), 'powerMax': round(max(powers), 1),
+                       'powerMin': round(min(powers), 1)}
+    report['torques'] = peaks
+    angles = {}
+    for name in ('right_hip_pitch', 'right_knee_pitch', 'right_ankle_pitch', 'right_toe_pitch'):
+        values = [math.degrees(q[robot.index_q[name]]) for q in motion['configurations']]
+        angles[name] = [round(min(values), 1), round(max(values), 1)]
+    report['angles'] = angles
+    heights = [q[2] for q in motion['configurations']]
+    report['pelvisHeight'] = [round(min(heights), 4), round(max(heights), 4)]
+    # средняя положительная механическая мощность всех суставов
+    positive = [sum(max(0.0, float(result['tau'][index] * result['v'][index + 6])) for index in range(len(robot.joint_names)))
+                for result in results]
+    report['positivePowerMeanW'] = round(float(numpy.mean(positive)), 1)
+    return report
+
+
+def main():
+    robot = Robot()
+    visuals, actuators, rotaries = body_geometry(robot.scheme)
+    motion = walk(robot)
+    results = dynamics(robot, motion)
+    report = check(robot, motion, results)
+    motion_out, visuals_out, actuators_out, rotaries_out = export(robot, motion, results, visuals, actuators, rotaries)
+    payload = {'about': 'Движения расширенной схемы робота skeleton26 (tools/robot_motion.py). Оси skeleton26: X — влево, '
+                        'Y — вверх, Z — вперёд, метры. links: положение и кватернион (x, y, z, qx, qy, qz, qw) звеньев; '
+                        'angles — углы суставов, °; torques — моменты, Н·м; powers — мощности, Вт; ground — реакция опоры, Н, '
+                        'и центр давления.',
+               'mass': round(pin.computeTotalMass(robot.model), 3), 'links': motion_out.pop('links'),
+               'joints': motion_out.pop('joints'), 'effort': motion_out.pop('effort'), 'limits': motion_out.pop('limits'),
+               'visuals': visuals_out, 'actuators': actuators_out,
+               'rotaries': rotaries_out, 'motions': [dict(motion_out, check=report)]}
+    with open(os.path.join(REPO, 'data', 'robot_motion.json'), 'w') as target:
+        json.dump(payload, target, ensure_ascii=False, separators=(',', ':'))
+    printable = dict(report)
+    torques = printable.pop('torques')
+    print(json.dumps(printable, ensure_ascii=False))
+    for name, value in torques.items():
+        if not name.startswith('left'):
+            print(f'  {name:22} {value}')
+
+
+if __name__ == '__main__':
+    main()
