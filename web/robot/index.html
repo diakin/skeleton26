@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skeleton26 — движения робота</title>
+<meta name="claude:search" content="Трёхмерная анимация человекообразного робота-скелета: ходьба с приводами на местах мышц, тягами на местах сухожилий и стрелками реакции опоры. Можно остановить, прокрутить фазу шага, сменить вид и посмотреть моменты в суставах и график за цикл.">
+<!--
+  skeleton26: расширенная схема робота (33 степени свободы), движения и нагрузки приводов.
+  Программа и данные: CC0 1.0 или MIT (на выбор). Three.js: MIT License, © 2010-2024 three.js authors.
+  Исходники: https://github.com/diakin/skeleton26 (tools/robot_motion.py, web/robot/).
+-->
+<style>
+  :root { --panel: #262b31; --panel2: #2d333a; --text: #e6e2da; --muted: #9aa3ad; --accent: #e8a33a; --line: #3a414a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1d2126; color: var(--text); font: 13px/1.4 system-ui, "Segoe UI", Arial, sans-serif; }
+  #app { display: grid; grid-template-columns: 270px 1fr 340px; grid-template-rows: 1fr 190px; height: 100vh; }
+  #left { grid-row: 1 / 3; background: var(--panel); overflow-y: auto; padding: 10px 12px; border-right: 1px solid var(--line); }
+  #right { grid-row: 1 / 3; grid-column: 3; background: var(--panel); overflow-y: auto; padding: 10px 12px; border-left: 1px solid var(--line); }
+  #viewport { position: relative; overflow: hidden; grid-column: 2; }
+  #viewport canvas { display: block; }
+  #chartBox { grid-column: 2; background: #20252b; border-top: 1px solid var(--line); position: relative; }
+  #chart { width: 100%; height: 100%; display: block; }
+  #phase { position: absolute; left: 10px; top: 8px; color: #cfd6de; background: #0008; padding: 3px 8px; border-radius: 4px; font-size: 12px; pointer-events: none; }
+  #hint { position: absolute; left: 10px; bottom: 8px; color: var(--muted); font-size: 11px; pointer-events: none; }
+  h3 { margin: 14px 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .brand { font-size: 16px; margin-bottom: 4px; }
+  .muted { color: var(--muted); }
+  .note { font-size: 11px; color: var(--muted); }
+  select { width: 100%; padding: 6px 8px; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+  button { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; cursor: pointer; font: inherit; }
+  button:hover, button.on { border-color: var(--accent); }
+  label.option { display: block; padding: 2px 0; cursor: pointer; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .value { color: var(--accent); font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  td { padding: 2px 3px; vertical-align: middle; }
+  td.name { color: var(--text); white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; width: 34px; color: #cfd6de; }
+  td.cell { width: 52px; }
+  table { table-layout: fixed; }
+  td.name { width: 112px; overflow: hidden; text-overflow: ellipsis; }
+  .bar { position: relative; height: 9px; background: #1b1f24; border-radius: 2px; width: 100%; }
+  .bar .fill { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+  .bar .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #556; }
+  .legend span { display: inline-block; width: 12px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .stat { display: flex; justify-content: space-between; font-size: 12px; padding: 1px 0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <div class="brand">Движения робота</div>
+    <div class="note">Расширенная схема skeleton26: 33 степени свободы, человеческие массы звеньев, приводы на местах мышц.</div>
+    <h3>Движение</h3>
+    <select id="motion"></select>
+    <div class="note" id="motionNote"></div>
+    <h3>Воспроизведение</h3>
+    <div class="buttons">
+      <button id="play">❚❚ Пауза</button>
+      <button id="step">Кадр ▸</button>
+    </div>
+    <div>Скорость: <span class="value" id="speedValue">0,5×</span></div>
+    <input type="range" id="speed" min="0.05" max="1.5" step="0.05" value="0.5">
+    <div>Фаза цикла: <span class="value" id="phaseValue">0 %</span></div>
+    <input type="range" id="scrub" min="0" max="1" step="0.001" value="0">
+    <h3>Вид</h3>
+    <div class="buttons">
+      <button data-view="side">Сбоку</button>
+      <button data-view="front">Спереди</button>
+      <button data-view="three">3/4</button>
+      <button data-view="back">Сзади</button>
+    </div>
+    <label class="option"><input type="checkbox" id="follow" checked> Камера идёт за роботом</label>
+    <h3>Показать</h3>
+    <label class="option"><input type="checkbox" id="showBones" checked> Кости</label>
+    <label class="option"><input type="checkbox" id="showActuators" checked> Линейные приводы</label>
+    <label class="option"><input type="checkbox" id="showTendons" checked> Тяги и блоки</label>
+    <label class="option"><input type="checkbox" id="showRotary" checked> Вращательные приводы</label>
+    <label class="option"><input type="checkbox" id="showGround" checked> Реакция опоры</label>
+    <h3>Цвет привода</h3>
+    <div class="legend note">
+      <div><span style="background:#8a8f96"></span>не нагружен (тянет антагонист)</div>
+      <div><span style="background:#d9542f"></span>тянет; яркость — момент в суставе к требованию из ROBOT_EXTENDED.md</div>
+      <div><span style="background:#4f8fd8"></span>реакция опоры (стрелка — сила, основание — центр давления)</div>
+    </div>
+    <h3>Как получено</h3>
+    <div class="note" id="method"></div>
+  </div>
+  <div id="viewport"><div id="phase"></div><div id="hint">Мышь: вращение, колесо — масштаб, правая кнопка — сдвиг</div></div>
+  <div id="chartBox"><canvas id="chart"></canvas></div>
+  <div id="right">
+    <h3>Моменты в суставах, Н·м</h3>
+    <div class="note">Полоса: момент к требованию привода (половина ширины — 100 %); правее середины — положительный момент (сгибание, отведение, поворот внутрь, тыльное сгибание).</div>
+    <table id="torques"></table>
+    <h3>За цикл</h3>
+    <div id="summary"></div>
+  </div>
+</div>
+<script>/*DATA*/</script>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

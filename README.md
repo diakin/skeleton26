@@ -35,6 +35,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 - Свободное движение (сальто, подтягивание, стойка на руках, удар по мячу, вращение, приземление):
   какие суставы добавить к схеме, моменты, скорости и мощности приводов, энергетика:
   [docs/ROBOT_MOTIONS.md](docs/ROBOT_MOTIONS.md).
+- Анимация движений робота (пока ходьба): приводы на местах мышц, моменты в суставах, реакция опоры —
+  страница `web/dist/robot_motion.html`, описание [docs/ROBOT_WALK.md](docs/ROBOT_WALK.md).
 - Расширенная схема — 33 степени свободы: корпус, шея, поворот плеча, пронация, кисть, хват, пальцы
   стопы; звенья de Leva, требования к приводам в URDF: [docs/ROBOT_EXTENDED.md](docs/ROBOT_EXTENDED.md).
 
@@ -42,6 +44,8 @@ joints move within their ranges, full detail of hand and foot. Runs in a browser
 
 **Открыть:** скачать [web/dist/skeleton26.html](web/dist/skeleton26.html) и открыть двойным
 щелчком — без сервера и без интернета.
+В клоне репозитория то же открывает [index.html](index.html) в корне — он нужен и как главный
+файл проекта в unIDE (тип WebSite, папка — корень репозитория).
 
 ![skeleton26](docs/viewer_main.png)
 
