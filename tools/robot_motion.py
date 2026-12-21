@@ -782,14 +782,17 @@ RUN = {
     'trunkInertia': 3.0,  # кг·м², верхняя часть тела относительно поясницы (для уравновешивания)
     'trunkRollInertia': 3.0,  # то же для наклона вбок
     'sideBalance': True,  # уравновешивать и вбок (наклон корпуса в сторону)
+    'armBalance': True,   # мах рук гасит момент вокруг вертикали (свободный момент на стопе)
+    'armHarmonics': 8,    # до какой гармоники цикла меняется мах рук
+    'armAbductionDeg': 8.0,  # отведение рук в среднем
     'sideBand': 0.015,    # м: центр давления поперёк может отходить от середины стопы на столько без поправки
     'balanceGain': 0.7,
     'balanceRounds': 4,
     'levelRounds': 2,
     'trackBase': True,
     'trackRounds': 2,
-    'armSwingDeg': 30.0,
-    'armMeanDeg': -20.0,
+    'armSwingDeg': 30.0,  # начальный размах; уравновешивание его меняет
+    'armMeanDeg': -5.0,   # среднее положение плеча: с размахом рук около ±53° не выходит за предел −60°
     'elbowDeg': (85.0, 20.0),
 }
 
@@ -876,6 +879,7 @@ class RunBuilder(WalkBuilder):
         super().__init__(robot, params, template, frames)
         self.trunk = numpy.zeros(frames)  # добавка к наклону корпуса вперёд, °
         self.trunk_roll = numpy.zeros(frames)  # добавка к наклону корпуса вбок (угол waist_roll), °
+        self.arm_swing = numpy.zeros(frames)  # добавка к маху рук в плече: левая вперёд, правая назад, °
         self.offset = numpy.tile([0.0, 0.0, 0.08], (frames, 1))  # центр масс относительно таза
 
     def solve_tracked(self, targets):
@@ -896,12 +900,14 @@ class RunBuilder(WalkBuilder):
         lean = params['trunkLeanDeg'] + self.trunk[index]
         set_upper(robot, q, {'waist_yaw': -1.6 * math.degrees(yaw), 'waist_roll': -math.degrees(roll) + self.trunk_roll[index],
                              'waist_pitch': lean, 'neck_yaw': 0.6 * math.degrees(yaw), 'neck_pitch': -lean,
-                             'shoulder_roll': 8.0, 'forearm_roll': 70.0, 'hand_grip': 40.0})
+                             'forearm_roll': 70.0, 'hand_grip': 40.0})
         elbow_mean, elbow_range = params['elbowDeg']
         swing = math.sin(2 * math.pi * (phase - stance / 2))
         for side, sign in (('left', 1.0), ('right', -1.0)):  # рука вперёд вместе с противоположной ногой
-            robot.set_joint(q, f'{side}_shoulder_pitch', params['armMeanDeg'] - sign * params['armSwingDeg'] * swing)
+            robot.set_joint(q, f'{side}_shoulder_pitch',
+                            params['armMeanDeg'] - sign * params['armSwingDeg'] * swing + sign * self.arm_swing[index])
             robot.set_joint(q, f'{side}_elbow_pitch', elbow_mean - sign * elbow_range / 2 * swing)
+            robot.set_joint(q, f'{side}_shoulder_roll', params['armAbductionDeg'])
 
 
 def run(robot, frames=200, template=None):
@@ -958,7 +964,8 @@ def run(robot, frames=200, template=None):
         if local < contact:
             pressure[index] = (0.0 if time < step_time else step) + cop_profile(params, local / contact)
             pressure_side[index] = builder.lateral['right' if time < step_time else 'left']
-    balance, balance_side = [], []
+    balance, balance_side, balance_yaw = [], [], []
+    arm_columns = {f'{side}_shoulder_pitch': robot.index_v[f'{side}_shoulder_pitch'] for side in SIDES}
     motion = {'configurations': None, 'cycle': cycle, 'advance': stride, 'harmonics': 8}
     # путь центра масс без высоких гармоник — тот, что увидит обратная динамика после сглаживания
     smooth_targets = targets.copy()
@@ -991,11 +998,17 @@ def run(robot, frames=200, template=None):
         velocities, accelerations = derivatives(robot, motion, smoothed)
         error = numpy.zeros(frames)  # вокруг поперечной оси (наклон вперёд-назад)
         error_side = numpy.zeros(frames)  # вокруг продольной оси (наклон вбок)
+        error_yaw = numpy.zeros(frames)  # вокруг вертикали: свободный момент, который должна дать стопа
+        swing_effect = []
         for index, (q, v, a) in enumerate(zip(smoothed, velocities, accelerations)):
+            # момент количества движения вокруг вертикали от маха рук (на 1 рад/с) — по центроидальной матрице
+            centroidal = pin.computeCentroidalMap(robot.model, robot.data, q)
+            swing_effect.append(centroidal[5, arm_columns['left_shoulder_pitch']]
+                                - centroidal[5, arm_columns['right_shoulder_pitch']])
             pin.computeCentroidalMomentumTimeVariation(robot.model, robot.data, q, v, a)
             center = robot.data.com[0]
             force = robot.data.dhg.linear + mass_total * numpy.array([0.0, 0.0, 9.81])
-            wanted = wanted_side = 0.0
+            wanted = wanted_side = wanted_yaw = 0.0
             if not numpy.isnan(pressure[index]):  # момент реакции относительно центра масс, центр давления на полу
                 wanted = -center[2] * force[0] - (pressure[index] - center[0]) * force[2]
                 # поперёк центр давления может гулять по ширине стопы ±sideBand; поправляется только выход за это
@@ -1003,22 +1016,29 @@ def run(robot, frames=200, template=None):
                 band = params['sideBand']
                 target = min(max(actual, pressure_side[index] - band), pressure_side[index] + band)
                 wanted_side = (target - center[1]) * force[2] + center[2] * force[1]
+                # вокруг вертикали — только момент силы, приложенной в центре давления, без свободного момента
+                wanted_yaw = (pressure[index] - center[0]) * force[1] - (target - center[1]) * force[0]
             error[index] = robot.data.dhg.angular[1] - wanted
             error_side[index] = robot.data.dhg.angular[0] - wanted_side
+            error_yaw[index] = robot.data.dhg.angular[2] - wanted_yaw
         balance.append(float(numpy.abs(error).max()))
         balance_side.append(float(numpy.abs(error_side).max()))
+        balance_yaw.append(float(numpy.abs(error_yaw).max()))
         frequency = 2 * math.pi * numpy.arange(frames // 2 + 1) / cycle
 
-        def trunk_step(values, inertia):
-            """Добавка к углу корпуса, при которой изменение момента количества движения гасит ошибку."""
+        def trunk_step(values, inertia, last=8):
+            """Добавка к углу (корпуса или рук), при которой изменение момента количества движения гасит ошибку;
+            inertia — момент количества движения на 1 рад/с со знаком."""
             spectrum = numpy.fft.rfft(values)
             spectrum[0] = 0.0
             spectrum[1:] = spectrum[1:] / (inertia * frequency[1:] ** 2)
-            spectrum[9:] = 0.0
+            spectrum[last + 1:] = 0.0
             return math.degrees(1.0) * params['balanceGain'] * numpy.fft.irfft(spectrum, frames)
         builder.trunk += trunk_step(error, params['trunkInertia'])
         if params['sideBalance']:  # ось waist_roll направлена назад (−x), поэтому знак обратный
             builder.trunk_roll -= trunk_step(error_side, params['trunkRollInertia'])
+        if params['armBalance']:  # мах рук вперёд-назад гасит момент вокруг вертикали
+            builder.arm_swing += trunk_step(error_yaw, float(numpy.mean(swing_effect)), params['armHarmonics'])
     centers = numpy.array([center_of_mass(robot, q) for q in configurations])
     note = (f'Скорость {speed:.1f} м/с ({speed * 3.6:.1f} км/ч), двойной шаг {stride:.2f} м за {cycle:.2f} с '
             f'({120 / cycle:.0f} шагов в минуту), опора {contact:.2f} с, полёт {step_time - contact:.2f} с'.replace('.', ',') + '.')
@@ -1043,6 +1063,8 @@ def run(robot, frames=200, template=None):
             'extra': {'balanceErrorNm': [round(value, 1) for value in balance],
                       'trunkPitchDeg': [round(float(builder.trunk.min()), 1), round(float(builder.trunk.max()), 1)],
                       'balanceSideErrorNm': [round(value, 1) for value in balance_side],
+                      'balanceYawErrorNm': [round(value, 1) for value in balance_yaw],
+                      'armSwingDeg': [round(float(builder.arm_swing.min()), 1), round(float(builder.arm_swing.max()), 1)],
                       'trunkRollDeg': [round(float(builder.trunk_roll.min()), 1), round(float(builder.trunk_roll.max()), 1)],
                       'peakForceBW': round(peak / (mass_total * 9.81), 3), 'touchdownSpeed': round(float(touchdown[2]), 3),
                       'comMid': round(float(params['comMid']), 4),
